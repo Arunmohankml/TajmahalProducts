@@ -3,7 +3,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { motion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import {
   Search,
   User,
@@ -51,6 +51,9 @@ export function Navbar() {
   const currentIndicator = hoveredNav || activeKey;
 
   const hasTransparentHero = pathname === "/" || pathname === "/contact";
+  // Keep navbar height independent of hover/dropdown states so hovering near the bottom edge
+  // cannot shrink the header out from under the cursor and cause a hover flicker loop.
+  const isCompactHeight = !hasTransparentHero || scrolled;
   const isTransparent =
     hasTransparentHero &&
     !scrolled &&
@@ -102,7 +105,7 @@ export function Navbar() {
         setExploreOpen(false);
         setCollectionsOpen(false);
       }}
-      className={`transition-all duration-300 ease-out w-full ${
+      className={`transition-[background-color,color,border-color,box-shadow] duration-300 ease-out w-full ${
         hasTransparentHero ? "fixed top-0 left-0 right-0 z-50" : "sticky top-0 z-40"
       } ${
         isTransparent
@@ -114,8 +117,8 @@ export function Navbar() {
     >
       {/* Top Navbar Row */}
       <div
-        className={`w-full flex items-center transition-all duration-300 ${
-          isTransparent ? "h-16 sm:h-20" : "h-14 sm:h-16"
+        className={`w-full flex items-center transition-[height] duration-300 ease-out ${
+          isCompactHeight ? "h-14 sm:h-16" : "h-16 sm:h-20"
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between w-full">
@@ -305,20 +308,29 @@ export function Navbar() {
               }`}
               title="Select Language"
               aria-label="Select Language"
+              aria-expanded={langOpen}
             >
               <Globe className={`w-3.5 h-3.5 stroke-[1.8] flex-shrink-0 ${isTransparent ? "text-white" : "text-[#0F2C59]"}`} />
               <span className="font-semibold uppercase text-[11px] tracking-wider leading-none">
                 {currentOption.code}
               </span>
               <ChevronDown
-                className={`w-3 h-3 stroke-[2] transition-transform duration-200 ${
+                className={`w-3 h-3 stroke-[2] transition-transform duration-300 ease-out ${
                   langOpen ? "rotate-180" : ""
                 } ${isTransparent ? "text-white/80" : "text-zinc-500"}`}
               />
             </button>
 
-            {langOpen && (
-              <div className="dropdown-smooth absolute top-full right-0 mt-2 w-56 bg-white text-[#1C1C1C] border border-[#EBEBEB] shadow-2xl rounded-xl py-2 z-50 overflow-hidden animate-in fade-in zoom-in-95 duration-150">
+            <AnimatePresence>
+              {langOpen && (
+                <motion.div
+                  initial={{ opacity: 0, y: -10, scale: 0.96 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: -8, scale: 0.96 }}
+                  transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+                  style={{ transformOrigin: "top right" }}
+                  className="absolute top-full right-0 mt-2 w-56 bg-white text-[#1C1C1C] border border-[#EBEBEB] shadow-2xl rounded-xl py-2 z-50 overflow-hidden"
+                >
                 <div className="flex items-center justify-between px-3.5 py-1.5 border-b border-zinc-100 mb-1">
                   <span className="text-[10px] uppercase font-semibold text-[#767676] tracking-wider">
                     Select Language
@@ -368,8 +380,9 @@ export function Navbar() {
                     );
                   })}
                 </div>
-              </div>
-            )}
+                </motion.div>
+              )}
+            </AnimatePresence>
           </div>
 
           {/* Search Button */}
@@ -834,7 +847,7 @@ export function Navbar() {
 
       {/* Mobile Navigation Drawer - Full-width dropdown overlay below header */}
       <div
-        className={`lg:hidden absolute top-full left-0 right-0 w-full bg-white border-b border-[#EBEBEB] overflow-y-auto max-h-[calc(100vh-3.5rem)] sm:max-h-[calc(100vh-4rem)] transition-all duration-300 ease-out shadow-2xl z-50 ${
+        className={`lg:hidden absolute top-full left-0 right-0 w-full bg-white border-b border-[#EBEBEB] overflow-y-auto ${isCompactHeight ? "max-h-[calc(100vh-3.5rem)] sm:max-h-[calc(100vh-4rem)]" : "max-h-[calc(100vh-4rem)] sm:max-h-[calc(100vh-5rem)]"} transition-all duration-300 ease-out shadow-2xl z-50 ${
           mobileOpen
             ? "opacity-100 py-6 px-6 visible pointer-events-auto"
             : "opacity-0 py-0 px-6 max-h-0 invisible pointer-events-none"
@@ -982,7 +995,7 @@ export function Navbar() {
       {mobileOpen && (
         <div
           onClick={() => setMobileOpen(false)}
-          className="lg:hidden fixed inset-0 top-14 sm:top-16 bg-black/40 backdrop-blur-xs z-40 transition-opacity"
+          className={`lg:hidden fixed inset-0 ${isCompactHeight ? "top-14 sm:top-16" : "top-16 sm:top-20"} bg-black/40 backdrop-blur-xs z-40 transition-opacity`}
           aria-hidden="true"
         />
       )}

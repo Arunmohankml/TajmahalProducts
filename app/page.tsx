@@ -500,7 +500,7 @@ export default function HomePage() {
             {COMPANY_PROFILE.certifications.map((c) => (
               <div
                 key={c.id}
-                className="p-5 border border-[#EBEBEB] bg-[#F8F9FA] flex flex-col items-center text-center space-y-3"
+                className="p-4 flex flex-col items-center text-center space-y-3"
               >
                 <div className="h-14 w-28 relative flex items-center justify-center">
                   <img
