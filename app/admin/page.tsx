@@ -2,7 +2,6 @@
 
 import React, { useEffect, useState, useMemo, useRef } from "react";
 import { createPortal } from "react-dom";
-import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Package,
@@ -12,15 +11,9 @@ import {
   Edit2,
   Check,
   X,
-  ExternalLink,
-  Sparkles,
   RotateCcw,
-  SlidersHorizontal,
-  Image as ImageIcon,
   UploadCloud,
   Link as LinkIcon,
-  Camera,
-  CheckCircle2,
 } from "lucide-react";
 import { CarpetProduct, COLLECTIONS_DATA } from "@/lib/tajmahal_data";
 import { tajmahalDb } from "@/lib/tajmahal_db";
@@ -35,7 +28,10 @@ export default function AdminProductsPage() {
   const [saveSuccess, setSaveSuccess] = useState<string>("");
   const [imageInputMode, setImageInputMode] = useState<"upload" | "url">("upload");
   const [isUploading, setIsUploading] = useState(false);
+  const [uploadError, setUploadError] = useState("");
   const [isMounted, setIsMounted] = useState(false);
+  const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
+  const [confirmReset, setConfirmReset] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -65,11 +61,12 @@ export default function AdminProductsPage() {
 
   const filteredProducts = useMemo(() => {
     return products.filter((p) => {
+      const q = search.toLowerCase();
       const matchesSearch =
-        p.title.toLowerCase().includes(search.toLowerCase()) ||
-        p.order_code.toLowerCase().includes(search.toLowerCase()) ||
-        p.color.toLowerCase().includes(search.toLowerCase()) ||
-        p.collection_name.toLowerCase().includes(search.toLowerCase());
+        p.title.toLowerCase().includes(q) ||
+        p.order_code.toLowerCase().includes(q) ||
+        p.color.toLowerCase().includes(q) ||
+        p.collection_name.toLowerCase().includes(q);
 
       const matchesCollection =
         selectedCollection === "all" || p.collection_id === selectedCollection;
@@ -78,9 +75,15 @@ export default function AdminProductsPage() {
     });
   }, [products, search, selectedCollection]);
 
+  const featuredCount = useMemo(
+    () => products.filter((p) => p.is_featured).length,
+    [products]
+  );
+
   const processUploadedFile = async (file: File) => {
+    setUploadError("");
     if (!file.type.startsWith("image/")) {
-      alert("Please upload a valid image file (JPEG, PNG, WEBP).");
+      setUploadError("Please choose a valid photo file (JPG, PNG, or WEBP).");
       return;
     }
     setIsUploading(true);
@@ -88,20 +91,18 @@ export default function AdminProductsPage() {
       let processedDataUrl = "";
       try {
         const imageCompression = (await import("browser-image-compression")).default;
-        const options = {
+        const compressed = await imageCompression(file, {
           maxSizeMB: 0.6,
           maxWidthOrHeight: 1280,
           useWebWorker: false,
-        };
-        const compressed = await imageCompression(file, options);
+        });
         processedDataUrl = await new Promise((resolve, reject) => {
           const reader = new FileReader();
           reader.onload = () => resolve(reader.result as string);
           reader.onerror = reject;
           reader.readAsDataURL(compressed);
         });
-      } catch (e) {
-        // Fallback direct read
+      } catch {
         processedDataUrl = await new Promise((resolve, reject) => {
           const reader = new FileReader();
           reader.onload = () => resolve(reader.result as string);
@@ -113,7 +114,7 @@ export default function AdminProductsPage() {
       setEditingProduct((prev) => (prev ? { ...prev, image_url: processedDataUrl } : null));
     } catch (err) {
       console.error("Image upload failed:", err);
-      alert("Unable to process image from device.");
+      setUploadError("Could not read that photo. Please try another file.");
     } finally {
       setIsUploading(false);
     }
@@ -127,19 +128,20 @@ export default function AdminProductsPage() {
   };
 
   const handleOpenAdd = () => {
+    setUploadError("");
     setEditingProduct({
       id: "",
       title: "",
       collection_id: "kazzak",
       collection_name: "Kazzak",
-      order_code: `TM-BESPOKE-${Date.now().toString().slice(-4)}`,
+      order_code: `TM-${Date.now().toString().slice(-4)}`,
       color: "Ruby red & cream",
-      size: "8x10 ft (Customizable)",
+      size: "Custom & Standard (5x7 to 12x15 ft)",
       material: "100% Hand-Spun Wool",
       weave: "Hand-Knotted",
       finish: "Hand-Washed, Natural Sheen",
-      style: "Caucasian Tribal Geometric",
-      description: "Handcrafted master weave made by skilled artisans in Bhadohi, India.",
+      style: "Traditional",
+      description: "Handcrafted rug woven by master artisans in Bhadohi, India.",
       image_url: "/images/kazzak/kazzak_01.jpg",
       is_featured: false,
       stock_status: "Available to Order",
@@ -149,8 +151,9 @@ export default function AdminProductsPage() {
   };
 
   const handleOpenEdit = (prod: CarpetProduct) => {
+    setUploadError("");
     setEditingProduct({ ...prod });
-    setImageInputMode(prod.image_url?.startsWith("data:") ? "upload" : "upload");
+    setImageInputMode("upload");
     setIsEditing(true);
   };
 
@@ -162,21 +165,19 @@ export default function AdminProductsPage() {
     const collName = collMeta ? collMeta.name : "Custom";
 
     if (editingProduct.id) {
-      // Update existing
       await tajmahalDb.updateProduct(editingProduct.id, {
         ...editingProduct,
         collection_name: collName,
       });
-      setSaveSuccess(`Updated "${editingProduct.title}" successfully.`);
+      setSaveSuccess(`Saved changes to "${editingProduct.title}".`);
     } else {
-      // Add new
       await tajmahalDb.addProduct({
         title: editingProduct.title,
         collection_id: editingProduct.collection_id || "kazzak",
         collection_name: collName,
         order_code: editingProduct.order_code || `TM-${Date.now().toString().slice(-6)}`,
         color: editingProduct.color || "Multi-tone",
-        size: editingProduct.size || "Bespoke dimensions",
+        size: editingProduct.size || "Custom dimensions",
         material: editingProduct.material || "100% Wool",
         weave: editingProduct.weave || "Hand-Knotted",
         finish: editingProduct.finish || "Hand-Washed",
@@ -186,7 +187,7 @@ export default function AdminProductsPage() {
         is_featured: Boolean(editingProduct.is_featured),
         stock_status: editingProduct.stock_status || "Available to Order",
       });
-      setSaveSuccess(`Added "${editingProduct.title}" to catalogue.`);
+      setSaveSuccess(`Added "${editingProduct.title}" to your website.`);
     }
 
     setIsEditing(false);
@@ -196,76 +197,121 @@ export default function AdminProductsPage() {
   };
 
   const handleDelete = async (id: string, title: string) => {
-    if (confirm(`Are you sure you want to remove "${title}" from the catalogue?`)) {
-      await tajmahalDb.deleteProduct(id);
-      await loadProducts();
-    }
+    await tajmahalDb.deleteProduct(id);
+    setConfirmDeleteId(null);
+    setSaveSuccess(`Removed "${title}".`);
+    setTimeout(() => setSaveSuccess(""), 4000);
+    await loadProducts();
   };
 
   const handleResetCatalog = async () => {
-    if (confirm("Reset catalogue to default 55 authentic factory pieces? Any custom pieces will be replaced.")) {
-      await tajmahalDb.resetProductsToDefault();
-      await loadProducts();
-      setSaveSuccess("Catalogue restored to factory default.");
-      setTimeout(() => setSaveSuccess(""), 4000);
-    }
+    await tajmahalDb.resetProductsToDefault();
+    setConfirmReset(false);
+    await loadProducts();
+    setSaveSuccess("Restored the original 55 carpets.");
+    setTimeout(() => setSaveSuccess(""), 4000);
   };
 
   return (
-    <div className="space-y-6">
-      {/* Page Title & Controls */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-5 rounded-2xl border border-[#C6A25E]/20 shadow-xs">
+    <div className="space-y-5">
+      {/* Top Header & Main Action */}
+      <div className="bg-white border border-black/15 p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h1 className="font-serif text-2xl sm:text-3xl font-semibold text-[#0F1713]">
-            Catalogue & Product Management
+          <h1 className="text-xl sm:text-2xl font-semibold text-black">
+            Manage Carpets
           </h1>
-          <p className="text-xs text-[#6B6152] mt-1">
-            Manage hand-knotted and hand-tufted carpet pieces ({products.length} total pieces in portfolio)
+          <p className="text-xs sm:text-sm text-black mt-1">
+            Add new carpets, change photos or details, and choose what appears on your website.
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
-          <button
-            onClick={handleResetCatalog}
-            className="px-3.5 py-2 rounded-xl bg-[#F7F1E1] hover:bg-[#EFE3C9] text-xs text-[#201C15] font-medium border border-[#C6A25E]/30 transition-colors flex items-center space-x-1.5"
-            title="Restore original pieces"
-          >
-            <RotateCcw className="w-3.5 h-3.5 text-[#C6A25E]" />
-            <span>Restore Defaults</span>
-          </button>
+          {!confirmReset ? (
+            <button
+              type="button"
+              onClick={() => setConfirmReset(true)}
+              className="px-4 py-2.5 bg-white hover:bg-black text-black hover:text-white border border-black/25 hover:border-black text-xs font-medium transition-colors flex items-center space-x-1.5"
+            >
+              <RotateCcw className="w-3.5 h-3.5" />
+              <span>Reset Default 55</span>
+            </button>
+          ) : (
+            <div className="flex items-center space-x-2 border border-black bg-white px-3 py-1.5 text-xs">
+              <span className="font-semibold text-black">Reset all?</span>
+              <button
+                type="button"
+                onClick={handleResetCatalog}
+                className="px-2.5 py-1 bg-black text-white font-semibold"
+              >
+                Yes
+              </button>
+              <button
+                type="button"
+                onClick={() => setConfirmReset(false)}
+                className="px-2.5 py-1 border border-black text-black font-medium"
+              >
+                No
+              </button>
+            </div>
+          )}
 
           <button
+            type="button"
             onClick={handleOpenAdd}
-            className="px-4 py-2 rounded-xl bg-[#1F4E3D] hover:bg-[#0C2A20] text-xs text-[#F7F1E1] font-semibold transition-colors flex items-center space-x-1.5 shadow-sm"
+            className="px-5 py-2.5 bg-black hover:bg-white text-white hover:text-black border border-black text-xs font-semibold uppercase tracking-[0.12em] transition-colors flex items-center space-x-1.5"
           >
-            <Plus className="w-4 h-4 text-[#C6A25E]" />
+            <Plus className="w-4 h-4" />
             <span>Add New Carpet</span>
           </button>
         </div>
       </div>
 
+      {/* Quick Numbers Strip */}
+      <div className="grid grid-cols-3 gap-3 sm:gap-4">
+        <div className="bg-white border border-black/15 p-3.5 sm:p-4">
+          <div className="text-xs font-medium text-black">Total Carpets</div>
+          <div className="text-xl sm:text-2xl font-semibold text-black mt-1">{products.length}</div>
+        </div>
+        <div className="bg-white border border-black/15 p-3.5 sm:p-4">
+          <div className="text-xs font-medium text-black">Featured</div>
+          <div className="text-xl sm:text-2xl font-semibold text-black mt-1">{featuredCount}</div>
+        </div>
+        <div className="bg-white border border-black/15 p-3.5 sm:p-4">
+          <div className="text-xs font-medium text-black">Categories</div>
+          <div className="text-xl sm:text-2xl font-semibold text-black mt-1">
+            {Object.keys(COLLECTIONS_DATA).length}
+          </div>
+        </div>
+      </div>
+
+      {/* Status Notice */}
       {saveSuccess && (
-        <div className="p-3.5 bg-emerald-50 border border-emerald-300 rounded-xl text-emerald-800 text-xs font-medium flex items-center justify-between">
+        <div className="p-3.5 bg-black text-white text-xs sm:text-sm font-medium flex items-center justify-between">
           <div className="flex items-center space-x-2">
-            <Check className="w-4 h-4 text-emerald-600" />
+            <Check className="w-4 h-4 flex-shrink-0" />
             <span>{saveSuccess}</span>
           </div>
-          <button onClick={() => setSaveSuccess("")} className="text-emerald-700 hover:text-emerald-900">
-            <X className="w-3.5 h-3.5" />
+          <button
+            type="button"
+            onClick={() => setSaveSuccess("")}
+            className="p-1 text-white hover:opacity-75"
+            aria-label="Dismiss"
+          >
+            <X className="w-4 h-4" />
           </button>
         </div>
       )}
 
-      {/* Search and Filters */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-white p-4 rounded-xl border border-[#C6A25E]/20">
+      {/* Simple Search & Category Filter */}
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-white p-4 border border-black/15">
         <div className="relative sm:col-span-2">
-          <Search className="w-4 h-4 absolute left-3 top-3 text-[#6B6152]" />
+          <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-black" />
           <input
             type="text"
-            placeholder="Search by carpet title, code (TM-KZK-01), color, or collection..."
+            placeholder="Search by carpet name, code, or color..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full pl-9 pr-4 py-2 rounded-lg bg-[#F7F1E1]/50 border border-[#C6A25E]/30 text-xs text-[#201C15] focus:outline-none focus:border-[#C6A25E]"
+            className="w-full pl-10 pr-4 py-2.5 bg-white border border-black/25 text-sm text-black focus:outline-none focus:border-black"
           />
         </div>
 
@@ -273,9 +319,9 @@ export default function AdminProductsPage() {
           <select
             value={selectedCollection}
             onChange={(e) => setSelectedCollection(e.target.value)}
-            className="w-full px-3 py-2 rounded-lg bg-[#F7F1E1]/50 border border-[#C6A25E]/30 text-xs text-[#201C15] focus:outline-none focus:border-[#C6A25E]"
+            className="w-full px-3.5 py-2.5 bg-white border border-black/25 text-sm text-black focus:outline-none focus:border-black"
           >
-            <option value="all">All Collections ({products.length})</option>
+            <option value="all">All Categories ({products.length})</option>
             {Object.values(COLLECTIONS_DATA).map((col) => (
               <option key={col.id} value={col.id}>
                 {col.name} ({products.filter((p) => p.collection_id === col.id).length})
@@ -286,163 +332,275 @@ export default function AdminProductsPage() {
       </div>
 
       {/* Product List */}
-      <div className="bg-white rounded-2xl border border-[#C6A25E]/20 overflow-hidden shadow-xs">
-        {loading ? (
-          <div className="p-12 text-center text-xs text-[#6B6152]">Loading catalogue pieces...</div>
-        ) : filteredProducts.length === 0 ? (
-          <div className="p-12 text-center text-xs text-[#6B6152]">
-            No carpets match the search or filter criteria.
-          </div>
-        ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs">
-              <thead className="bg-[#182620] text-[#E8D39D] font-medium border-b border-[#C6A25E]/30">
-                <tr>
-                  <th className="py-3 px-3 sm:px-4">Preview</th>
-                  <th className="py-3 px-3 sm:px-4">
-                    <span className="sm:hidden">Carpet</span>
-                    <span className="hidden sm:inline">Carpet Title & Code</span>
-                  </th>
-                  <th className="py-3 px-4 hidden md:table-cell">Collection</th>
-                  <th className="py-3 px-4 hidden sm:table-cell">Colorway & Specs</th>
-                  <th className="py-3 px-4 hidden lg:table-cell">Size / Dimensions</th>
-                  <th className="py-3 px-3 sm:px-4">Status</th>
-                  <th className="py-3 px-3 sm:px-4 text-right">Actions</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[#C6A25E]/15">
-                {filteredProducts.map((p) => (
-                  <tr key={p.id} className="hover:bg-[#F7F1E1]/40 transition-colors">
-                    <td className="py-3 px-4">
-                      <div className="w-12 h-16 relative rounded overflow-hidden border border-[#C6A25E]/30 bg-zinc-100 flex-shrink-0">
-                        <img
-                          src={p.image_url}
-                          alt={p.title}
-                          className="w-full h-full object-cover"
-                        />
-                      </div>
-                    </td>
-                    <td className="py-3 px-4">
-                      <div className="font-semibold text-[#0F1713] text-sm">{p.title}</div>
-                      <div className="font-mono text-[12.5px] text-[#C6A25E] mt-0.5">{p.order_code}</div>
+      {loading ? (
+        <div className="bg-white border border-black/15 p-12 text-center text-sm text-black">
+          Loading carpets...
+        </div>
+      ) : filteredProducts.length === 0 ? (
+        <div className="bg-white border border-black/15 p-12 text-center text-sm text-black">
+          No carpets match your search. Try clearing the search box or choosing &ldquo;All Categories&rdquo;.
+        </div>
+      ) : (
+        <>
+          {/* Mobile Friendly Cards */}
+          <div className="grid grid-cols-1 gap-3 md:hidden">
+            {filteredProducts.map((p) => (
+              <div
+                key={p.id}
+                className="bg-white border border-black/15 p-4 space-y-3"
+              >
+                <div className="flex items-start space-x-3.5">
+                  <div className="w-16 h-20 border border-black/15 bg-[#F5F5F5] overflow-hidden flex-shrink-0">
+                    <img
+                      src={p.image_url}
+                      alt={p.title}
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                  <div className="min-w-0 flex-1 space-y-1">
+                    <div className="font-semibold text-sm text-black leading-snug">
+                      {p.title}
+                    </div>
+                    <div className="text-xs text-black">
+                      Code: {p.order_code} · {p.collection_name}
+                    </div>
+                    <div className="text-xs text-black">
+                      {p.color}
+                    </div>
+                    <div className="flex flex-wrap items-center gap-1.5 pt-1">
+                      <span className="px-2 py-0.5 border border-black/25 text-xs text-black">
+                        {p.stock_status}
+                      </span>
                       {p.is_featured && (
-                        <span className="inline-block px-1.5 py-0.5 rounded text-[12px] font-bold bg-[#C6A25E]/15 text-[#9E7E3C] mt-1 uppercase">
+                        <span className="px-2 py-0.5 bg-black text-white text-xs font-semibold">
                           Featured
                         </span>
                       )}
-                    </td>
-                    <td className="py-3 px-4 hidden md:table-cell">
-                      <span className="px-2.5 py-1 rounded-full bg-[#1F4E3D]/10 text-[#1F4E3D] font-medium text-[12.5px]">
-                        {p.collection_name}
-                      </span>
-                    </td>
-                    <td className="py-3 px-4 hidden sm:table-cell text-[#6B6152]">
-                      <div className="text-[#201C15] font-medium">{p.color}</div>
-                      <div className="text-[12.5px] text-[#6B6152]">{p.weave} · {p.material}</div>
-                    </td>
-                    <td className="py-3 px-4 hidden lg:table-cell text-[#6B6152] text-[12.5px]">
-                      {p.size}
-                    </td>
-                    <td className="py-3 px-4">
-                      <span className="px-2 py-0.5 rounded text-[11.5px] font-medium bg-zinc-100 text-zinc-700">
-                        {p.stock_status}
-                      </span>
-                    </td>
-                    <td className="py-3 px-4 text-right">
-                      <div className="flex items-center justify-end space-x-1.5">
-                        <button
-                          onClick={() => handleOpenEdit(p)}
-                          className="p-1.5 rounded-lg hover:bg-[#F7F1E1] text-[#1F4E3D] border border-transparent hover:border-[#C6A25E]/30 transition-colors"
-                          title="Edit Details"
-                        >
-                          <Edit2 className="w-3.5 h-3.5" />
-                        </button>
-                        <button
-                          onClick={() => handleDelete(p.id, p.title)}
-                          className="p-1.5 rounded-lg hover:bg-red-50 text-red-600 transition-colors"
-                          title="Delete Carpet"
-                        >
-                          <Trash2 className="w-3.5 h-3.5" />
-                        </button>
-                      </div>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        )}
-      </div>
+                    </div>
+                  </div>
+                </div>
 
-      {/* Add / Edit Modal: 100% Fullscreen Dedicated Studio View (Rendered directly into document.body) */}
-      {isMounted && isEditing && editingProduct && createPortal(
-        <div className="fixed inset-0 top-0 left-0 right-0 bottom-0 w-screen h-[100dvh] z-[99999] bg-white flex flex-col overflow-hidden m-0 p-0 rounded-none shadow-none animate-in fade-in duration-150">
-          {/* Sticky Header */}
-          <div className="flex items-center justify-between px-6 sm:px-8 py-2.5 sm:py-3 border-b border-zinc-200 bg-white flex-shrink-0">
-            <div className="flex items-center space-x-3 min-w-0">
-                <div className="w-8 h-8 rounded-lg bg-[#0F2C59]/10 text-[#0F2C59] flex items-center justify-center flex-shrink-0">
+                {confirmDeleteId === p.id ? (
+                  <div className="flex items-center justify-between gap-2 pt-3 border-t border-black/10">
+                    <span className="text-xs font-semibold text-black">Remove this carpet?</span>
+                    <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => handleDelete(p.id, p.title)}
+                        className="px-3.5 py-2 bg-black text-white text-xs font-semibold"
+                      >
+                        Yes, Remove
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setConfirmDeleteId(null)}
+                        className="px-3.5 py-2 border border-black text-black text-xs font-medium"
+                      >
+                        Cancel
+                      </button>
+                    </div>
+                  </div>
+                ) : (
+                  <div className="grid grid-cols-2 gap-2.5 pt-3 border-t border-black/10">
+                    <button
+                      type="button"
+                      onClick={() => handleOpenEdit(p)}
+                      className="py-2.5 px-3 border border-black text-black hover:bg-black hover:text-white text-xs font-semibold transition-colors flex items-center justify-center space-x-1.5"
+                    >
+                      <Edit2 className="w-3.5 h-3.5" />
+                      <span>Edit</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setConfirmDeleteId(p.id)}
+                      className="py-2.5 px-3 border border-black/30 text-black hover:border-black hover:bg-black hover:text-white text-xs font-medium transition-colors flex items-center justify-center space-x-1.5"
+                    >
+                      <Trash2 className="w-3.5 h-3.5" />
+                      <span>Delete</span>
+                    </button>
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+
+          {/* Clean Desktop Table */}
+          <div className="hidden md:block bg-white border border-black/15 overflow-hidden">
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-xs">
+                <thead className="bg-[#111111] text-white font-semibold border-b border-black">
+                  <tr>
+                    <th className="py-3.5 px-4">Photo</th>
+                    <th className="py-3.5 px-4">Carpet Name &amp; Code</th>
+                    <th className="py-3.5 px-4">Category</th>
+                    <th className="py-3.5 px-4">Colors &amp; Make</th>
+                    <th className="py-3.5 px-4 hidden lg:table-cell">Sizes</th>
+                    <th className="py-3.5 px-4">Status</th>
+                    <th className="py-3.5 px-4 text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-black/10">
+                  {filteredProducts.map((p) => (
+                    <tr key={p.id} className="hover:bg-[#FAFAFA] transition-colors">
+                      <td className="py-3.5 px-4">
+                        <div className="w-12 h-16 border border-black/15 bg-[#F5F5F5] overflow-hidden flex-shrink-0">
+                          <img
+                            src={p.image_url}
+                            alt={p.title}
+                            className="w-full h-full object-cover"
+                          />
+                        </div>
+                      </td>
+                      <td className="py-3.5 px-4">
+                        <div className="font-semibold text-black text-sm">{p.title}</div>
+                        <div className="text-xs text-black mt-0.5">{p.order_code}</div>
+                        {p.is_featured && (
+                          <span className="inline-block px-2 py-0.5 bg-black text-white text-xs font-semibold mt-1">
+                            Featured
+                          </span>
+                        )}
+                      </td>
+                      <td className="py-3.5 px-4">
+                        <span className="px-2.5 py-1 border border-black/25 text-black font-medium text-xs">
+                          {p.collection_name}
+                        </span>
+                      </td>
+                      <td className="py-3.5 px-4 text-black">
+                        <div className="font-medium text-black">{p.color}</div>
+                        <div className="text-xs text-black mt-0.5">{p.weave} · {p.material}</div>
+                      </td>
+                      <td className="py-3.5 px-4 hidden lg:table-cell text-black text-xs">
+                        {p.size}
+                      </td>
+                      <td className="py-3.5 px-4">
+                        <span className="px-2.5 py-1 border border-black/20 text-xs font-medium text-black">
+                          {p.stock_status}
+                        </span>
+                      </td>
+                      <td className="py-3.5 px-4 text-right">
+                        {confirmDeleteId === p.id ? (
+                          <div className="inline-flex items-center gap-1.5">
+                            <button
+                              type="button"
+                              onClick={() => handleDelete(p.id, p.title)}
+                              className="px-2.5 py-1.5 bg-black text-white text-xs font-semibold"
+                            >
+                              Delete
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => setConfirmDeleteId(null)}
+                              className="px-2.5 py-1.5 border border-black text-black text-xs font-medium"
+                            >
+                              Cancel
+                            </button>
+                          </div>
+                        ) : (
+                          <div className="inline-flex items-center space-x-2">
+                            <button
+                              type="button"
+                              onClick={() => handleOpenEdit(p)}
+                              className="px-3 py-1.5 border border-black text-black hover:bg-black hover:text-white text-xs font-semibold transition-colors inline-flex items-center space-x-1"
+                            >
+                              <Edit2 className="w-3.5 h-3.5" />
+                              <span>Edit</span>
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => setConfirmDeleteId(p.id)}
+                              className="p-2 border border-black/25 text-black hover:border-black hover:bg-black hover:text-white transition-colors"
+                              title="Delete Carpet"
+                              aria-label="Delete Carpet"
+                            >
+                              <Trash2 className="w-3.5 h-3.5" />
+                            </button>
+                          </div>
+                        )}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </>
+      )}
+
+      {/* Fullscreen Add / Edit Carpet Modal */}
+      {isMounted &&
+        isEditing &&
+        editingProduct &&
+        createPortal(
+          <div className="fixed inset-0 w-screen h-[100dvh] z-[99999] bg-white text-black flex flex-col overflow-hidden">
+            {/* Modal Header */}
+            <div className="flex items-center justify-between px-4 sm:px-8 py-3.5 border-b border-black/15 bg-white flex-shrink-0">
+              <div className="flex items-center space-x-3 min-w-0">
+                <div className="w-9 h-9 bg-black text-white flex items-center justify-center flex-shrink-0">
                   <Package className="w-4 h-4" />
                 </div>
                 <div className="min-w-0">
-                  <h2 className="text-base sm:text-lg font-semibold text-[#1C1C1C] truncate">
-                    {editingProduct.id ? "Edit Carpet Piece" : "Add Handcrafted Carpet"}
+                  <h2 className="text-base sm:text-lg font-semibold text-black truncate">
+                    {editingProduct.id ? "Edit Carpet Details" : "Add New Carpet"}
                   </h2>
-                  <p className="text-[11.5px] sm:text-[12.5px] text-[#767676] truncate font-mono">
-                    {editingProduct.order_code || "Tajmahal Heritage Loom"}
+                  <p className="text-xs text-black truncate">
+                    {editingProduct.order_code || "New Carpet Entry"}
                   </p>
                 </div>
               </div>
               <button
                 type="button"
                 onClick={() => setIsEditing(false)}
-                className="p-1.5 rounded-full hover:bg-zinc-100 text-zinc-500 hover:text-[#1C1C1C] transition-colors"
+                className="p-2 border border-black/20 hover:bg-black hover:text-white text-black transition-colors"
                 aria-label="Close"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            {/* Form Container */}
+            {/* Modal Form */}
             <form onSubmit={handleSave} className="flex-1 flex flex-col min-h-0 overflow-hidden">
-              {/* Scrollable Body with NO SCROLLBAR */}
-              <div className="flex-1 overflow-y-auto no-scrollbar p-4 sm:p-5 lg:p-6">
-                <div className="max-w-[1700px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
-                  {/* Left Column: Specifications & Metadata (7 cols) */}
-                  <div className="lg:col-span-7 space-y-3 sm:space-y-3.5">
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div className="flex-1 overflow-y-auto no-scrollbar p-4 sm:p-6 lg:p-8 bg-[#FAFAFA]">
+                <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+                  {/* Left: Simple Carpet Details */}
+                  <div className="lg:col-span-7 bg-white border border-black/15 p-4 sm:p-6 space-y-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
-                        <label className="block text-[12.5px] font-semibold uppercase tracking-wider text-[#1C1C1C] mb-1">
-                          Carpet Piece Title *
+                        <label className="block text-xs font-semibold text-black mb-1.5">
+                          Carpet Name *
                         </label>
                         <input
                           type="text"
                           required
                           value={editingProduct.title || ""}
-                          onChange={(e) => setEditingProduct({ ...editingProduct, title: e.target.value })}
-                          className="w-full px-3 py-1.5 sm:py-2 rounded-lg bg-zinc-50/80 border border-zinc-300 text-xs text-[#1C1C1C] focus:bg-white focus:outline-none focus:border-[#0F2C59] transition-all placeholder-zinc-400"
-                          placeholder="e.g. Gabbeh: Denim Blue & Tan Tribal"
+                          onChange={(e) =>
+                            setEditingProduct({ ...editingProduct, title: e.target.value })
+                          }
+                          className="w-full px-3.5 py-2.5 bg-white border border-black/25 text-sm text-black focus:outline-none focus:border-black"
+                          placeholder="e.g. Kazzak Burgundy & Ivory"
                         />
                       </div>
 
                       <div>
-                        <label className="block text-[12.5px] font-semibold uppercase tracking-wider text-[#1C1C1C] mb-1">
-                          Order Code / SKU *
+                        <label className="block text-xs font-semibold text-black mb-1.5">
+                          Product Code *
                         </label>
                         <input
                           type="text"
                           required
                           value={editingProduct.order_code || ""}
-                          onChange={(e) => setEditingProduct({ ...editingProduct, order_code: e.target.value })}
-                          className="w-full px-3 py-1.5 sm:py-2 rounded-lg bg-zinc-50/80 border border-zinc-300 text-xs text-[#1C1C1C] focus:bg-white focus:outline-none focus:border-[#0F2C59] transition-all placeholder-zinc-400 font-mono"
-                          placeholder="e.g. TM-GBH-01"
+                          onChange={(e) =>
+                            setEditingProduct({ ...editingProduct, order_code: e.target.value })
+                          }
+                          className="w-full px-3.5 py-2.5 bg-white border border-black/25 text-sm text-black focus:outline-none focus:border-black"
+                          placeholder="e.g. TM-KZK-03"
                         />
                       </div>
                     </div>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
-                        <label className="block text-[12.5px] font-semibold uppercase tracking-wider text-[#1C1C1C] mb-1">
-                          Collection *
+                        <label className="block text-xs font-semibold text-black mb-1.5">
+                          Category *
                         </label>
                         <select
                           value={editingProduct.collection_id || "kazzak"}
@@ -450,151 +608,180 @@ export default function AdminProductsPage() {
                             setEditingProduct({
                               ...editingProduct,
                               collection_id: e.target.value,
-                              collection_name: COLLECTIONS_DATA[e.target.value]?.name || e.target.value,
+                              collection_name:
+                                COLLECTIONS_DATA[e.target.value]?.name || e.target.value,
                             })
                           }
-                          className="w-full px-3 py-1.5 sm:py-2 rounded-lg bg-zinc-50/80 border border-zinc-300 text-xs text-[#1C1C1C] focus:bg-white focus:outline-none focus:border-[#0F2C59] transition-all"
+                          className="w-full px-3.5 py-2.5 bg-white border border-black/25 text-sm text-black focus:outline-none focus:border-black"
                         >
                           {Object.values(COLLECTIONS_DATA).map((col) => (
                             <option key={col.id} value={col.id}>
-                              {col.name} ({col.weave})
+                              {col.name}
                             </option>
                           ))}
                         </select>
                       </div>
 
                       <div>
-                        <label className="block text-[12.5px] font-semibold uppercase tracking-wider text-[#1C1C1C] mb-1">
-                          Colorway *
+                        <label className="block text-xs font-semibold text-black mb-1.5">
+                          Main Colors *
                         </label>
                         <input
                           type="text"
                           value={editingProduct.color || ""}
-                          onChange={(e) => setEditingProduct({ ...editingProduct, color: e.target.value })}
-                          className="w-full px-3 py-1.5 sm:py-2 rounded-lg bg-zinc-50/80 border border-zinc-300 text-xs text-[#1C1C1C] focus:bg-white focus:outline-none focus:border-[#0F2C59] transition-all placeholder-zinc-400"
-                          placeholder="e.g. Denim Blue, Tan & Natural Ochre"
+                          onChange={(e) =>
+                            setEditingProduct({ ...editingProduct, color: e.target.value })
+                          }
+                          className="w-full px-3.5 py-2.5 bg-white border border-black/25 text-sm text-black focus:outline-none focus:border-black"
+                          placeholder="e.g. Red, Cream & Navy"
                         />
                       </div>
                     </div>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                       <div>
-                        <label className="block text-[12.5px] font-semibold uppercase tracking-wider text-[#1C1C1C] mb-1">
-                          Weave Technique
+                        <label className="block text-xs font-semibold text-black mb-1.5">
+                          How It&apos;s Made
                         </label>
                         <input
                           type="text"
                           value={editingProduct.weave || ""}
-                          onChange={(e) => setEditingProduct({ ...editingProduct, weave: e.target.value })}
-                          className="w-full px-3 py-1.5 sm:py-2 rounded-lg bg-zinc-50/80 border border-zinc-300 text-xs text-[#1C1C1C] focus:bg-white focus:outline-none focus:border-[#0F2C59] transition-all placeholder-zinc-400"
-                          placeholder="Hand-Knotted / Hand-Woven"
+                          onChange={(e) =>
+                            setEditingProduct({ ...editingProduct, weave: e.target.value })
+                          }
+                          className="w-full px-3.5 py-2.5 bg-white border border-black/25 text-sm text-black focus:outline-none focus:border-black"
+                          placeholder="Hand-Knotted"
                         />
                       </div>
 
                       <div>
-                        <label className="block text-[12.5px] font-semibold uppercase tracking-wider text-[#1C1C1C] mb-1">
+                        <label className="block text-xs font-semibold text-black mb-1.5">
                           Material
                         </label>
                         <input
                           type="text"
                           value={editingProduct.material || ""}
-                          onChange={(e) => setEditingProduct({ ...editingProduct, material: e.target.value })}
-                          className="w-full px-3 py-1.5 sm:py-2 rounded-lg bg-zinc-50/80 border border-zinc-300 text-xs text-[#1C1C1C] focus:bg-white focus:outline-none focus:border-[#0F2C59] transition-all placeholder-zinc-400"
-                          placeholder="100% Hand-Spun Wool"
+                          onChange={(e) =>
+                            setEditingProduct({ ...editingProduct, material: e.target.value })
+                          }
+                          className="w-full px-3.5 py-2.5 bg-white border border-black/25 text-sm text-black focus:outline-none focus:border-black"
+                          placeholder="100% Pure Wool"
                         />
                       </div>
 
                       <div>
-                        <label className="block text-[12.5px] font-semibold uppercase tracking-wider text-[#1C1C1C] mb-1">
-                          Standard Sizes
+                        <label className="block text-xs font-semibold text-black mb-1.5">
+                          Availability
                         </label>
-                        <input
-                          type="text"
-                          value={editingProduct.size || ""}
-                          onChange={(e) => setEditingProduct({ ...editingProduct, size: e.target.value })}
-                          className="w-full px-3 py-1.5 sm:py-2 rounded-lg bg-zinc-50/80 border border-zinc-300 text-xs text-[#1C1C1C] focus:bg-white focus:outline-none focus:border-[#0F2C59] transition-all placeholder-zinc-400"
-                          placeholder="Bespoke / Standard (6x9, 8x10, 9x12 ft)"
-                        />
+                        <select
+                          value={editingProduct.stock_status || "Available to Order"}
+                          onChange={(e) =>
+                            setEditingProduct({ ...editingProduct, stock_status: e.target.value })
+                          }
+                          className="w-full px-3.5 py-2.5 bg-white border border-black/25 text-sm text-black focus:outline-none focus:border-black"
+                        >
+                          <option value="Available to Order">Available to Order</option>
+                          <option value="Ready to Ship">Ready to Ship</option>
+                          <option value="Custom Size Only">Custom Size Only</option>
+                        </select>
                       </div>
                     </div>
 
                     <div>
-                      <label className="block text-[12.5px] font-semibold uppercase tracking-wider text-[#1C1C1C] mb-1">
-                        Description & Craft Notes
+                      <label className="block text-xs font-semibold text-black mb-1.5">
+                        Available Sizes
                       </label>
-                      <textarea
-                        rows={2}
-                        value={editingProduct.description || ""}
-                        onChange={(e) => setEditingProduct({ ...editingProduct, description: e.target.value })}
-                        className="w-full px-3 py-1.5 sm:py-2 rounded-lg bg-zinc-50/80 border border-zinc-300 text-xs text-[#1C1C1C] focus:bg-white focus:outline-none focus:border-[#0F2C59] transition-all placeholder-zinc-400 leading-relaxed"
-                        placeholder="Artisanal description, provenance, and weaving notes..."
+                      <input
+                        type="text"
+                        value={editingProduct.size || ""}
+                        onChange={(e) =>
+                          setEditingProduct({ ...editingProduct, size: e.target.value })
+                        }
+                        className="w-full px-3.5 py-2.5 bg-white border border-black/25 text-sm text-black focus:outline-none focus:border-black"
+                        placeholder="e.g. Custom & Standard (5x7 to 12x15 ft)"
                       />
                     </div>
 
-                    <div className="flex items-center space-x-3 pt-0.5">
-                      <label className="flex items-center space-x-2 text-xs text-[#1C1C1C] cursor-pointer font-medium select-none">
+                    <div>
+                      <label className="block text-xs font-semibold text-black mb-1.5">
+                        About This Carpet
+                      </label>
+                      <textarea
+                        rows={3}
+                        value={editingProduct.description || ""}
+                        onChange={(e) =>
+                          setEditingProduct({ ...editingProduct, description: e.target.value })
+                        }
+                        className="w-full px-3.5 py-2.5 bg-white border border-black/25 text-sm text-black focus:outline-none focus:border-black leading-relaxed"
+                        placeholder="Write a short description for buyers..."
+                      />
+                    </div>
+
+                    <div className="pt-1">
+                      <label className="inline-flex items-center space-x-2.5 text-sm text-black cursor-pointer font-medium select-none">
                         <input
                           type="checkbox"
                           checked={Boolean(editingProduct.is_featured)}
-                          onChange={(e) => setEditingProduct({ ...editingProduct, is_featured: e.target.checked })}
-                          className="w-3.5 h-3.5 rounded text-[#0F2C59] focus:ring-[#0F2C59] border-zinc-300"
+                          onChange={(e) =>
+                            setEditingProduct({ ...editingProduct, is_featured: e.target.checked })
+                          }
+                          className="w-4 h-4 accent-black border-black"
                         />
-                        <span>Mark as Featured in public storefront</span>
+                        <span>Show in Homepage Featured Collection</span>
                       </label>
                     </div>
                   </div>
 
-                  {/* Right Column: Imagery & Visual Asset Management (5 cols) */}
-                  <div className="lg:col-span-5 space-y-3 bg-zinc-50/70 p-3.5 sm:p-4 rounded-xl border border-zinc-200">
+                  {/* Right: Photo Upload */}
+                  <div className="lg:col-span-5 bg-white border border-black/15 p-4 sm:p-6 space-y-4">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <label className="block text-[12.5px] font-semibold uppercase tracking-wider text-[#1C1C1C]">
-                        Carpet Imagery *
+                      <label className="block text-xs font-semibold text-black">
+                        Carpet Photo *
                       </label>
 
-                      {/* Cool Animated Segmented Toggle Switch */}
-                      <div className="relative inline-flex p-0.5 bg-white rounded-full border border-zinc-200 shadow-xs">
+                      <div className="inline-flex border border-black">
                         <button
                           type="button"
                           onClick={() => setImageInputMode("upload")}
-                          className={`relative z-10 px-3 py-1 text-[12px] font-semibold rounded-full transition-colors duration-200 flex items-center space-x-1.5 ${
-                            imageInputMode === "upload" ? "text-white" : "text-zinc-600 hover:text-zinc-900"
+                          className={`px-3 py-1.5 text-xs font-semibold flex items-center space-x-1.5 transition-colors ${
+                            imageInputMode === "upload"
+                              ? "bg-black text-white"
+                              : "bg-white text-black"
                           }`}
                         >
-                          <UploadCloud className="w-3 h-3" />
-                          <span>Upload Device</span>
+                          <UploadCloud className="w-3.5 h-3.5" />
+                          <span>Upload Photo</span>
                         </button>
-
                         <button
                           type="button"
                           onClick={() => setImageInputMode("url")}
-                          className={`relative z-10 px-3 py-1 text-[12px] font-semibold rounded-full transition-colors duration-200 flex items-center space-x-1.5 ${
-                            imageInputMode === "url" ? "text-white" : "text-zinc-600 hover:text-zinc-900"
+                          className={`px-3 py-1.5 text-xs font-semibold flex items-center space-x-1.5 border-l border-black transition-colors ${
+                            imageInputMode === "url"
+                              ? "bg-black text-white"
+                              : "bg-white text-black"
                           }`}
                         >
-                          <LinkIcon className="w-3 h-3" />
-                          <span>Image URL</span>
+                          <LinkIcon className="w-3.5 h-3.5" />
+                          <span>Paste Link</span>
                         </button>
-
-                        <motion.div
-                          layoutId="imageSourcePill"
-                          transition={{ type: "spring", stiffness: 450, damping: 32 }}
-                          className={`absolute top-0.5 bottom-0.5 rounded-full bg-[#0F2C59] shadow-sm ${
-                            imageInputMode === "upload" ? "left-0.5 right-[50%]" : "left-[50%] right-0.5"
-                          }`}
-                        />
                       </div>
                     </div>
 
-                    {/* Mode 1: Upload from Device */}
+                    {uploadError && (
+                      <div className="p-3 border-2 border-black bg-white text-black text-xs font-medium">
+                        {uploadError}
+                      </div>
+                    )}
+
                     <AnimatePresence mode="wait">
                       {imageInputMode === "upload" ? (
                         <motion.div
                           key="upload-section"
-                          initial={{ opacity: 0, y: 6 }}
+                          initial={{ opacity: 0, y: 4 }}
                           animate={{ opacity: 1, y: 0 }}
-                          exit={{ opacity: 0, y: -6 }}
-                          transition={{ duration: 0.2 }}
-                          className="space-y-2.5"
+                          exit={{ opacity: 0, y: -4 }}
+                          transition={{ duration: 0.15 }}
+                          className="space-y-3"
                         >
                           <input
                             ref={fileInputRef}
@@ -604,7 +791,6 @@ export default function AdminProductsPage() {
                             onChange={handleFileUpload}
                           />
 
-                          {/* Interactive Dropzone */}
                           <div
                             onClick={() => fileInputRef.current?.click()}
                             onDragOver={(e) => {
@@ -618,74 +804,60 @@ export default function AdminProductsPage() {
                                 processUploadedFile(e.dataTransfer.files[0]);
                               }
                             }}
-                            className={`border-2 border-dashed rounded-xl p-3 sm:p-3.5 text-center cursor-pointer transition-all duration-200 group ${
-                              editingProduct.image_url && editingProduct.image_url.startsWith("data:")
-                                ? "border-emerald-400 bg-emerald-50/20"
-                                : "border-zinc-300 hover:border-[#0F2C59] bg-white hover:bg-zinc-50"
-                            }`}
+                            className="border-2 border-dashed border-black/30 hover:border-black p-4 text-center cursor-pointer transition-colors bg-[#FAFAFA]"
                           >
                             {isUploading ? (
-                              <div className="py-6 flex flex-col items-center space-y-2">
-                                <div className="w-7 h-7 border-2 border-[#0F2C59] border-t-transparent rounded-full animate-spin" />
-                                <span className="text-xs text-[#767676]">Optimizing image for device storage...</span>
+                              <div className="py-8 flex flex-col items-center space-y-2">
+                                <div className="w-7 h-7 border-2 border-black border-t-transparent rounded-full animate-spin" />
+                                <span className="text-xs text-black font-medium">
+                                  Preparing photo...
+                                </span>
                               </div>
                             ) : editingProduct.image_url ? (
-                              <div className="flex flex-col items-center text-center gap-2">
-                                <div className="h-44 sm:h-48 w-auto aspect-[3/4] relative rounded-lg overflow-hidden border border-zinc-200 shadow-sm bg-zinc-100 flex items-center justify-center mx-auto">
+                              <div className="flex flex-col items-center text-center gap-3">
+                                <div className="h-48 sm:h-56 w-auto aspect-[3/4] border border-black/15 overflow-hidden bg-white">
                                   <img
                                     src={editingProduct.image_url}
-                                    alt="Attached Preview"
+                                    alt="Preview"
                                     className="w-full h-full object-cover"
                                   />
                                 </div>
-                                <div className="space-y-1 w-full">
-                                  <div className="inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full text-[12.5px] font-semibold bg-emerald-100 text-emerald-800">
-                                    <Check className="w-2.5 h-2.5" />
-                                    <span>Image Attached & Ready</span>
-                                  </div>
-                                  <p className="text-[12.5px] text-[#1C1C1C] font-semibold truncate">
-                                    Attached from device storage / camera
-                                  </p>
-                                  <div className="pt-1 flex justify-center gap-2">
-                                    <button
-                                      type="button"
-                                      onClick={(e) => {
-                                        e.stopPropagation();
-                                        fileInputRef.current?.click();
-                                      }}
-                                      className="px-3 py-1 text-xs rounded-md bg-white border border-zinc-300 text-zinc-700 hover:bg-zinc-100 font-medium transition-colors shadow-xs"
-                                    >
-                                      Change Photo
-                                    </button>
-                                    <button
-                                      type="button"
-                                      onClick={(e) => {
-                                        e.stopPropagation();
-                                        setEditingProduct({ ...editingProduct, image_url: "" });
-                                      }}
-                                      className="px-3 py-1 text-xs rounded-md bg-red-50 border border-red-200 text-red-600 hover:bg-red-100 font-medium transition-colors"
-                                    >
-                                      Remove
-                                    </button>
-                                  </div>
+                                <div className="flex flex-wrap justify-center gap-2">
+                                  <button
+                                    type="button"
+                                    onClick={(e) => {
+                                      e.stopPropagation();
+                                      fileInputRef.current?.click();
+                                    }}
+                                    className="px-4 py-2 text-xs bg-black text-white hover:bg-white hover:text-black border border-black font-semibold transition-colors"
+                                  >
+                                    Change Photo
+                                  </button>
+                                  <button
+                                    type="button"
+                                    onClick={(e) => {
+                                      e.stopPropagation();
+                                      setEditingProduct({ ...editingProduct, image_url: "" });
+                                    }}
+                                    className="px-4 py-2 text-xs bg-white border border-black/30 text-black hover:border-black font-medium transition-colors"
+                                  >
+                                    Remove Photo
+                                  </button>
                                 </div>
                               </div>
                             ) : (
-                              <div className="py-4 flex flex-col items-center space-y-2">
-                                <div className="w-10 h-10 rounded-full bg-white border border-zinc-200 shadow-xs flex items-center justify-center text-[#0F2C59] group-hover:scale-110 transition-transform">
-                                  <UploadCloud className="w-5 h-5 stroke-[1.5]" />
+                              <div className="py-8 flex flex-col items-center space-y-3">
+                                <div className="w-11 h-11 bg-black text-white flex items-center justify-center">
+                                  <UploadCloud className="w-5 h-5" />
                                 </div>
-                                <div className="space-y-0.5">
-                                  <p className="text-xs font-semibold text-[#1C1C1C]">
-                                    Tap to choose photo or drag & drop image here
+                                <div className="space-y-1">
+                                  <p className="text-sm font-semibold text-black">
+                                    Tap to pick a photo from your phone or computer
                                   </p>
-                                  <p className="text-[11.5px] text-[#767676]">
-                                    Supports camera capture, JPG, PNG & WEBP
+                                  <p className="text-xs text-black">
+                                    Supports JPG, PNG, or WEBP
                                   </p>
                                 </div>
-                                <span className="inline-block mt-1 px-3 py-1.5 rounded-md text-[12px] font-semibold bg-[#0F2C59] text-white shadow-xs">
-                                  Choose from Device
-                                </span>
                               </div>
                             )}
                           </div>
@@ -693,29 +865,33 @@ export default function AdminProductsPage() {
                       ) : (
                         <motion.div
                           key="url-section"
-                          initial={{ opacity: 0, y: 6 }}
+                          initial={{ opacity: 0, y: 4 }}
                           animate={{ opacity: 1, y: 0 }}
-                          exit={{ opacity: 0, y: -6 }}
-                          transition={{ duration: 0.2 }}
-                          className="space-y-2.5"
+                          exit={{ opacity: 0, y: -4 }}
+                          transition={{ duration: 0.15 }}
+                          className="space-y-3"
                         >
-                          <div className="space-y-2">
-                            <input
-                              type="text"
-                              required
-                              value={editingProduct.image_url || ""}
-                              onChange={(e) => setEditingProduct({ ...editingProduct, image_url: e.target.value })}
-                              className="w-full px-3 py-1.5 sm:py-2 rounded-lg bg-white border border-zinc-300 text-xs text-[#1C1C1C] focus:bg-white focus:outline-none focus:border-[#0F2C59] transition-all placeholder-zinc-400 font-mono"
-                              placeholder="e.g. /images/kazzak/kazzak_01.jpg or https://..."
-                            />
-                            {editingProduct.image_url && (
-                              <div className="h-44 sm:h-48 w-auto aspect-[3/4] mx-auto rounded-lg border border-zinc-200 overflow-hidden bg-white shadow-sm flex items-center justify-center">
-                                <img src={editingProduct.image_url} alt="Preview" className="w-full h-full object-cover" />
-                              </div>
-                            )}
-                          </div>
-                          <p className="text-[12px] text-[#767676]">
-                            Enter a relative image path (/hmc_assets/...) or an external HTTPS URL.
+                          <input
+                            type="text"
+                            required
+                            value={editingProduct.image_url || ""}
+                            onChange={(e) =>
+                              setEditingProduct({ ...editingProduct, image_url: e.target.value })
+                            }
+                            className="w-full px-3.5 py-2.5 bg-white border border-black/25 text-sm text-black focus:outline-none focus:border-black"
+                            placeholder="/images/kazzak/kazzak_01.jpg or https://..."
+                          />
+                          {editingProduct.image_url && (
+                            <div className="h-48 sm:h-56 w-auto aspect-[3/4] mx-auto border border-black/15 overflow-hidden bg-white">
+                              <img
+                                src={editingProduct.image_url}
+                                alt="Preview"
+                                className="w-full h-full object-cover"
+                              />
+                            </div>
+                          )}
+                          <p className="text-xs text-black">
+                            Paste an image link or folder path above.
                           </p>
                         </motion.div>
                       )}
@@ -724,18 +900,18 @@ export default function AdminProductsPage() {
                 </div>
               </div>
 
-              {/* Sticky Footer Action Bar */}
-              <div className="px-6 sm:px-8 py-2.5 sm:py-3 border-t border-zinc-200 bg-[#F8F9FA] flex items-center justify-end space-x-3 flex-shrink-0">
+              {/* Sticky Footer */}
+              <div className="px-4 sm:px-8 py-3.5 border-t border-black/15 bg-white flex items-center justify-end space-x-3 flex-shrink-0">
                 <button
                   type="button"
                   onClick={() => setIsEditing(false)}
-                  className="px-4 py-2 rounded-lg border border-zinc-300 hover:bg-white text-xs font-semibold uppercase tracking-wider text-zinc-700 transition-colors"
+                  className="px-5 py-2.5 border border-black/30 hover:border-black text-xs font-semibold text-black transition-colors"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 rounded-lg bg-[#0F2C59] hover:bg-[#0A1C38] text-white text-xs font-semibold uppercase tracking-wider transition-all shadow-md hover:shadow-lg flex items-center space-x-2"
+                  className="px-6 py-2.5 bg-black hover:bg-white text-white hover:text-black border border-black text-xs font-semibold uppercase tracking-[0.12em] transition-colors flex items-center space-x-2"
                 >
                   <Check className="w-4 h-4" />
                   <span>Save Carpet</span>

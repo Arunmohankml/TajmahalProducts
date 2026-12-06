@@ -80,7 +80,7 @@ export function InquiryModal() {
             <h2 className="text-xl sm:text-2xl font-normal uppercase tracking-[0.14em] text-[#1C1C1C]">
               {product.title}
             </h2>
-            <p className="text-xs text-[#767676]">
+            <p className="text-xs text-[#1C1C1C]">
               REF: {product.order_code} · {product.collection_name} · {product.weave}
             </p>
           </div>
@@ -96,13 +96,13 @@ export function InquiryModal() {
             </div>
             <div className="text-xs space-y-1 min-w-0 flex-1 justify-center flex flex-col">
               <div className="text-[#1C1C1C]">
-                <span className="text-[#767676]">Colorway:</span> <strong className="font-medium">{product.color}</strong>
+                <span className="text-[#1C1C1C]">Colorway:</span> <strong className="font-medium">{product.color}</strong>
               </div>
               <div className="text-[#1C1C1C]">
-                <span className="text-[#767676]">Material:</span> <span>{product.material}</span>
+                <span className="text-[#1C1C1C]">Material:</span> <span>{product.material}</span>
               </div>
               <div className="text-[#1C1C1C]">
-                <span className="text-[#767676]">Standard Size:</span> <span>{product.size}</span>
+                <span className="text-[#1C1C1C]">Standard Size:</span> <span>{product.size}</span>
               </div>
               <div className="text-[12.5px] text-[#0F2C59] font-medium pt-1">
                 Pricing & Freight: Quoted on Request
@@ -113,7 +113,7 @@ export function InquiryModal() {
           {/* Optional Inputs */}
           <div className="space-y-3.5">
             <div>
-              <label className="block text-[12.5px] uppercase tracking-wider text-[#767676] mb-1">
+              <label className="block text-[12.5px] uppercase tracking-wider text-[#1C1C1C] mb-1">
                 Custom Dimensions (Optional)
               </label>
               <input
@@ -126,7 +126,7 @@ export function InquiryModal() {
             </div>
 
             <div>
-              <label className="block text-[12.5px] uppercase tracking-wider text-[#767676] mb-1">
+              <label className="block text-[12.5px] uppercase tracking-wider text-[#1C1C1C] mb-1">
                 Project Notes / Special Instructions (Optional)
               </label>
               <input
@@ -210,7 +210,7 @@ export function InquiryModal() {
           </div>
 
           {/* Footer Coordinates */}
-          <div className="pt-4 border-t border-[#EBEBEB] flex flex-wrap items-center justify-between text-[12.5px] text-[#767676] gap-2">
+          <div className="pt-4 border-t border-[#EBEBEB] flex flex-wrap items-center justify-between text-[12.5px] text-[#1C1C1C] gap-2">
             <div className="flex items-center space-x-1.5">
               <Phone className="w-3.5 h-3.5 text-[#0F2C59]" />
               <span>Direct Desk: <strong className="text-[#1C1C1C]">+91 82995 01435</strong></span>

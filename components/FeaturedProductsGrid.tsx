@@ -29,7 +29,7 @@ export const FeaturedProductsGrid: React.FC = () => {
           <h2 className="text-3xl sm:text-4xl font-semibold text-zinc-950 tracking-tight">
             Featured Living Ecosystems
           </h2>
-          <p className="text-sm text-zinc-500 font-normal mt-1">
+          <p className="text-sm text-[#1C1C1C] font-normal mt-1">
             Carefully balanced botanicals potted in museum-grade high-transparency glass.
           </p>
         </div>

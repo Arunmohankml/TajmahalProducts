@@ -84,7 +84,7 @@ export default function FounderBiographyPage() {
       <section className="relative bg-[#F8F9FA] border-b border-[#EBEBEB] pt-8 sm:pt-10 pb-12 sm:pb-16 text-center overflow-hidden">
         <div className="max-w-4xl mx-auto px-4 space-y-4 relative z-10">
           {/* Breadcrumbs */}
-          <div className="flex items-center justify-center space-x-2 text-[12px] uppercase tracking-[0.2em] text-[#767676] pb-1">
+          <div className="flex items-center justify-center space-x-2 text-[12px] uppercase tracking-[0.2em] text-[#1C1C1C] pb-1">
             <Link href="/" className="hover:text-[#1C1C1C] transition-colors">
               Home
             </Link>
@@ -100,7 +100,7 @@ export default function FounderBiographyPage() {
             Late Haji Jalil Ahmad Ansari
           </h1>
 
-          <p className="text-xs sm:text-sm text-[#767676] max-w-2xl mx-auto leading-relaxed pt-1">
+          <p className="text-xs sm:text-sm text-[#1C1C1C] max-w-2xl mx-auto leading-relaxed pt-1">
             Six decades of ancestral loom mastery, institutional leadership, and the enduring foundation of Tajmahal Products in Bhadohi, India.
           </p>
         </div>
@@ -130,12 +130,12 @@ export default function FounderBiographyPage() {
                   <div className="text-[11.5px] uppercase tracking-[0.22em] text-[#0F2C59] font-medium">
                     Master Craftsman & Founder · Tajmahal Products
                   </div>
-                  <p className="text-[12.5px] text-[#767676] font-mono pt-1">
+                  <p className="text-[12.5px] text-[#1C1C1C] font-mono pt-1">
                     Bhadohi, Uttar Pradesh, India
                   </p>
                 </div>
 
-                <div className="mt-3 pt-3 border-t border-[#EBEBEB] grid grid-cols-2 gap-2 text-center text-[12px] uppercase tracking-wider text-[#767676]">
+                <div className="mt-3 pt-3 border-t border-[#EBEBEB] grid grid-cols-2 gap-2 text-center text-[12px] uppercase tracking-wider text-[#1C1C1C]">
                   <div className="p-2 bg-[#F8F9FA]">
                     <span className="block font-semibold text-[#1C1C1C]">6th Gen</span>
                     <span>Lineage</span>
@@ -160,7 +160,7 @@ export default function FounderBiographyPage() {
                 <div className="w-16 h-0.5 bg-[#0F2C59]" />
               </div>
 
-              <div className="space-y-4 text-xs sm:text-sm text-[#4a4a4a] leading-relaxed sm:leading-loose">
+              <div className="space-y-4 text-xs sm:text-sm text-[#1C1C1C] leading-relaxed sm:leading-loose">
                 <p>
                   Born into a revered family of hereditary Bhadohi weavers, Late Haji Jalil Ahmad Ansari spent his earliest childhood amidst the rhythmic click of timber beaters and the melodic chants of the Talim. In an era where many entered the carpet industry as purely commercial brokers, Mr. Ansari was, first and foremost, a true artisan.
                 </p>
@@ -187,7 +187,7 @@ export default function FounderBiographyPage() {
                 <h3 className="text-base sm:text-lg font-normal uppercase tracking-[0.14em] text-[#1C1C1C]">
                   Complete Mastery Across Every Production Phase
                 </h3>
-                <p className="text-xs text-[#767676] leading-relaxed">
+                <p className="text-xs text-[#1C1C1C] leading-relaxed">
                   Unlike conventional factory owners, Mr. Ansari was universally respected across Bhadohi because he could step onto any loom and weave alongside his master craftsmen.
                 </p>
 
@@ -203,7 +203,7 @@ export default function FounderBiographyPage() {
                       <h4 className="text-xs font-semibold uppercase tracking-wider text-[#1C1C1C]">
                         {cs.title}
                       </h4>
-                      <p className="text-[13px] text-[#767676] leading-relaxed">
+                      <p className="text-[13px] text-[#1C1C1C] leading-relaxed">
                         {cs.text}
                       </p>
                     </div>
@@ -224,7 +224,7 @@ export default function FounderBiographyPage() {
             <h2 className="text-2xl sm:text-4xl font-normal uppercase tracking-[0.14em] text-[#1C1C1C]">
               Decades of Leadership in Indian Carpet Trade
             </h2>
-            <p className="text-xs sm:text-sm text-[#767676] leading-relaxed">
+            <p className="text-xs sm:text-sm text-[#1C1C1C] leading-relaxed">
               Beyond his own looms, Late Haji Jalil Ahmad Ansari dedicated his life to organizing the Indian handmade carpet industry, defending weavers&apos; rights, and securing India&apos;s preeminent reputation in global commerce.
             </p>
           </div>
@@ -258,7 +258,7 @@ export default function FounderBiographyPage() {
                   </h3>
 
                   {/* Organization */}
-                  <div className="text-xs sm:text-[14.5px] font-medium tracking-wide text-[#F3E5AB] drop-shadow-sm">
+                  <div className="text-xs sm:text-[13.5px] font-medium tracking-wide text-[#F3E5AB] drop-shadow-sm">
                     {role.organization}
                   </div>
 
@@ -266,7 +266,7 @@ export default function FounderBiographyPage() {
                   <div className="w-12 h-px bg-white/30 my-1" />
 
                   {/* Description */}
-                  <p className="text-xs sm:text-[14.5px] text-zinc-100 leading-relaxed font-normal pt-1 drop-shadow-sm">
+                  <p className="text-xs sm:text-[13.5px] text-zinc-100 leading-relaxed font-normal pt-1 drop-shadow-sm">
                     {role.description}
                   </p>
                 </div>
@@ -289,10 +289,10 @@ export default function FounderBiographyPage() {
               <h2 className="text-2xl sm:text-4xl font-normal uppercase tracking-[0.14em] text-[#1C1C1C] leading-tight">
                 Carrying the Torch into the Modern Architectural Era
               </h2>
-              <p className="text-xs sm:text-sm text-[#4a4a4a] leading-relaxed sm:leading-loose">
+              <p className="text-xs sm:text-sm text-[#1C1C1C] leading-relaxed sm:leading-loose">
                 Today, the sixth generation of the Ansari family oversees Tajmahal Products, guided by the immutable tenets instilled by Late Haji Jalil Ahmad Ansari: unhurried craftsmanship, honest raw materials, and an unwavering loyalty to the weaving families of Bhadohi.
               </p>
-              <p className="text-xs sm:text-sm text-[#4a4a4a] leading-relaxed sm:leading-loose">
+              <p className="text-xs sm:text-sm text-[#1C1C1C] leading-relaxed sm:leading-loose">
                 While our design archive now encompasses contemporary minimalist textures, high-pile Moroccan Berber pieces, and bespoke hospitality commissions, every rug continues to be knotted by hand in our certified Label STEP workshops. The discipline of the master founder lives on in every knot we tie.
               </p>
 
@@ -345,7 +345,7 @@ export default function FounderBiographyPage() {
           <h3 className="text-lg sm:text-xl font-normal uppercase tracking-[0.16em] text-[#1C1C1C]">
             Honor the Craft. Discover the Rugs.
           </h3>
-          <p className="text-xs text-[#767676] leading-relaxed">
+          <p className="text-xs text-[#1C1C1C] leading-relaxed">
             Every piece in our collection is an authentic reflection of Late Haji Jalil Ahmad Ansari&apos;s life work and Bhadohi&apos;s weaving history.
           </p>
           <div className="pt-2">

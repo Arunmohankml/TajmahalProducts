@@ -60,13 +60,13 @@ export function ShortlistDrawer() {
                 <Bookmark className="w-6 h-6" />
               </div>
               <p className="text-base uppercase tracking-[0.12em] text-[#1C1C1C]">Your Shortlist is Empty</p>
-              <p className="text-xs text-[#767676] max-w-xs mx-auto leading-relaxed">
+              <p className="text-xs text-[#1C1C1C] max-w-xs mx-auto leading-relaxed">
                 Explore our collections and shortlist pieces to request a combined bespoke quotation for your interior architecture project.
               </p>
             </div>
           ) : (
             <>
-              <div className="flex items-center justify-between text-xs text-[#767676] pb-2 border-b border-[#EBEBEB]">
+              <div className="flex items-center justify-between text-xs text-[#1C1C1C] pb-2 border-b border-[#EBEBEB]">
                 <span className="uppercase tracking-wider text-[12.5px]">Selected Carpet Designs</span>
                 <button
                   onClick={clearShortlist}
@@ -95,7 +95,7 @@ export function ShortlistDrawer() {
                         {item.title}
                       </h4>
                       <p className="text-[12.5px] font-mono text-[#0F2C59]">{item.order_code}</p>
-                      <p className="text-[12.5px] text-[#767676]">{item.collection_name} · {item.weave}</p>
+                      <p className="text-[12.5px] text-[#1C1C1C]">{item.collection_name} · {item.weave}</p>
                       <p className="text-[12.5px] text-[#1C1C1C]">{item.color}</p>
                     </div>
 
@@ -111,7 +111,7 @@ export function ShortlistDrawer() {
               </div>
 
               <div className="pt-3">
-                <label className="block text-[12.5px] uppercase tracking-wider text-[#767676] mb-1.5">
+                <label className="block text-[12.5px] uppercase tracking-wider text-[#1C1C1C] mb-1.5">
                   Optional Project Dimensions / Room Notes
                 </label>
                 <textarea

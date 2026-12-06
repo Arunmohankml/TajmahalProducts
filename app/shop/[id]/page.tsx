@@ -84,7 +84,7 @@ export default function CarpetDetailPage() {
 
   if (!product) {
     return (
-      <div className="py-24 text-center text-xs uppercase tracking-widest text-[#767676]">
+      <div className="py-24 text-center text-xs uppercase tracking-widest text-[#1C1C1C]">
         Loading carpet details...
       </div>
     );
@@ -123,15 +123,14 @@ export default function CarpetDetailPage() {
   const whatsAppLink = createWhatsAppInquiryLink(product, customSize, clientNotes);
   const emailLink = createEmailInquiryLink(product, customSize, clientNotes);
 
-  const displayName = product.title.toUpperCase();
-  const displaySize = product.size.toUpperCase();
-  const displayColl = product.collection_name.toUpperCase();
-  const displayColor = product.color.toUpperCase();
+  const displayName = product.title;
+  const displaySize = product.size;
+  const displayColl = product.collection_name;
 
   return (
     <div className="bg-white text-[#1C1C1C] min-h-screen">
       {/* Breadcrumb Bar */}
-      <div className="border-b border-[#EBEBEB] py-3.5 px-4 sm:px-6 lg:px-8 text-xs text-[#767676]">
+      <div className="border-b border-[#EBEBEB] py-3.5 px-4 sm:px-6 lg:px-8 text-xs text-[#1C1C1C]">
         <div className="max-w-7xl mx-auto flex items-center justify-between">
           <Link
             href="/shop"
@@ -200,14 +199,11 @@ export default function CarpetDetailPage() {
                     }}
                   />
                   <div className="absolute inset-0 rounded-full border border-white/40 pointer-events-none" />
-                  <div className="absolute bottom-2.5 left-1/2 -translate-x-1/2 bg-black/85 text-white text-[12px] uppercase tracking-wider px-2.5 py-0.5 rounded-full font-mono backdrop-blur-sm pointer-events-none shadow">
-                    2.6× Weave Zoom
-                  </div>
                 </div>
               )}
             </div>
 
-            <p className="text-xs text-[#767676] text-center italic">
+            <p className="text-xs text-[#1C1C1C] text-center italic">
               Photographed under natural ambient light · Handcrafted in Bhadohi, India
             </p>
           </div>
@@ -219,7 +215,7 @@ export default function CarpetDetailPage() {
                 Handmade Carpet · Ref: {product.order_code}
               </div>
 
-              <h1 className="text-2xl sm:text-3xl lg:text-[32px] font-normal uppercase tracking-[0.12em] text-[#1C1C1C] leading-tight">
+              <h1 className="text-2xl sm:text-3xl lg:text-[32px] font-normal tracking-[0.02em] text-[#1C1C1C] leading-snug">
                 {displayName} | {displaySize} | {displayColl}
               </h1>
 
@@ -227,7 +223,7 @@ export default function CarpetDetailPage() {
                 Price on Request
               </div>
 
-              <p className="text-sm sm:text-[16.5px] text-[#4A4A4A] leading-relaxed pt-2">
+              <p className="text-sm sm:text-[15.5px] text-[#1C1C1C] leading-relaxed pt-2">
                 {product.description}
               </p>
             </div>
@@ -240,27 +236,27 @@ export default function CarpetDetailPage() {
 
               <dl className="grid grid-cols-2 gap-x-6 gap-y-3.5 text-sm text-[#1C1C1C]">
                 <div>
-                  <dt className="text-[#666666] text-xs uppercase tracking-wider font-medium">Weave Technique</dt>
+                  <dt className="text-[#1C1C1C] text-xs uppercase tracking-wider font-medium">Weave Technique</dt>
                   <dd className="font-semibold text-sm pt-0.5 text-[#1C1C1C]">{product.weave}</dd>
                 </div>
 
                 <div>
-                  <dt className="text-[#666666] text-xs uppercase tracking-wider font-medium">Material</dt>
+                  <dt className="text-[#1C1C1C] text-xs uppercase tracking-wider font-medium">Material</dt>
                   <dd className="font-semibold text-sm pt-0.5 text-[#1C1C1C]">{product.material}</dd>
                 </div>
 
                 <div>
-                  <dt className="text-[#666666] text-xs uppercase tracking-wider font-medium">Colorway</dt>
+                  <dt className="text-[#1C1C1C] text-xs uppercase tracking-wider font-medium">Colorway</dt>
                   <dd className="font-semibold text-sm pt-0.5 text-[#1C1C1C]">{product.color}</dd>
                 </div>
 
                 <div>
-                  <dt className="text-[#666666] text-xs uppercase tracking-wider font-medium">Finish / Wash</dt>
+                  <dt className="text-[#1C1C1C] text-xs uppercase tracking-wider font-medium">Finish / Wash</dt>
                   <dd className="font-semibold text-sm pt-0.5 text-[#1C1C1C]">{product.finish}</dd>
                 </div>
 
                 <div className="col-span-2 pt-2 border-t border-zinc-200">
-                  <dt className="text-[#666666] text-xs uppercase tracking-wider font-medium">Dimensions</dt>
+                  <dt className="text-[#1C1C1C] text-xs uppercase tracking-wider font-medium">Dimensions</dt>
                   <dd className="font-bold text-base sm:text-lg pt-0.5 text-[#0F2C59]">{product.size}</dd>
                 </div>
               </dl>
@@ -368,7 +364,7 @@ export default function CarpetDetailPage() {
             </div>
 
             {/* Authenticity Guarantee Note */}
-            <div className="pt-4 border-t border-[#EBEBEB] text-xs sm:text-sm text-[#666666] flex items-start space-x-2.5">
+            <div className="pt-4 border-t border-[#EBEBEB] text-xs sm:text-sm text-[#1C1C1C] flex items-start space-x-2.5">
               <ShieldCheck className="w-4 h-4 text-[#0F2C59] flex-shrink-0 mt-0.5" />
               <span>
                 Export-certified handmade rug from Bhadohi, India. Accompanied by official Certificate of Authenticity and CEPC clearance documents.

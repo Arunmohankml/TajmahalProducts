@@ -69,7 +69,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({ isOpen, onClose }) => {
                 </div>
                 <div>
                   <h4 className="text-base font-semibold text-zinc-900">Your basket is empty</h4>
-                  <p className="text-xs text-zinc-500 mt-1 max-w-xs">
+                  <p className="text-xs text-[#1C1C1C] mt-1 max-w-xs">
                     Explore our living closed terrariums, botanical vessels, and aquatic kits.
                   </p>
                 </div>

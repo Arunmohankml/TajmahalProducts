@@ -38,7 +38,7 @@ export const StudioReviewsSection: React.FC = () => {
         <h2 className="text-3xl sm:text-4xl font-semibold text-zinc-950 tracking-tight">
           Crafted for modern, thoughtful interiors
         </h2>
-        <p className="text-sm text-zinc-500">
+        <p className="text-sm text-[#1C1C1C]">
           How our living glass biotopes transform desks, credenzas, and studio offices across India.
         </p>
       </div>
@@ -69,7 +69,7 @@ export const StudioReviewsSection: React.FC = () => {
             <div className="pt-4 border-t border-zinc-200/60 flex items-center justify-between">
               <div>
                 <p className="text-sm font-bold text-zinc-900 tracking-tight">{rev.name}</p>
-                <p className="text-xs text-zinc-500">{rev.role}</p>
+                <p className="text-xs text-[#1C1C1C]">{rev.role}</p>
               </div>
               <span className="text-[12.5px] font-mono font-medium text-zinc-400">
                 {rev.product}

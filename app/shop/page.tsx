@@ -120,14 +120,11 @@ function ShopContent() {
       {/* =========================================================================
           2. THE ATELIER COMPENDIUM HEADER
          ========================================================================= */}
-      <section className="py-12 sm:py-16 text-center max-w-4xl mx-auto px-4 space-y-3">
-        <div className="text-[11.5px] sm:text-[12.5px] uppercase tracking-[0.28em] text-[#0F2C59] font-semibold">
-          Museum-Grade Weaves · Bhadohi Atelier
-        </div>
+      <section className="py-10 sm:py-14 text-center max-w-4xl mx-auto px-4 space-y-4">
         <h2 className="text-xl sm:text-3xl font-normal uppercase tracking-[0.18em] text-[#1C1C1C]">
           The Atelier Compendium
         </h2>
-        <p className="text-xs sm:text-sm text-[#767676] leading-relaxed max-w-3xl mx-auto">
+        <p className="text-xs sm:text-sm text-[#1C1C1C] leading-relaxed max-w-3xl mx-auto">
           Every rug in our portfolio is a singular testament to human patience, hand-knotted by master artisans in Bhadohi. From the dense, imperial knotting of our Mughal Super heritage collection to the expressive raw abrash of our hand-spun Gabbeh and Moroccan high-pile weaves, discover living heirlooms designed to anchor discerning architectural spaces.
         </p>
       </section>
@@ -168,13 +165,13 @@ function ShopContent() {
             </div>
 
             {/* Center: Products Count */}
-            <div className="text-xs uppercase tracking-[0.18em] text-[#767676] font-medium">
+            <div className="text-xs uppercase tracking-[0.18em] text-[#1C1C1C] font-medium">
               {filteredProducts.length} Products
             </div>
 
             {/* Right: Sort By Dropdown */}
             <div className="flex items-center space-x-2 text-xs uppercase tracking-wider">
-              <span className="hidden sm:inline text-[#767676]">Sort By</span>
+              <span className="hidden sm:inline text-[#1C1C1C]">Sort By</span>
               <select
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value as any)}
@@ -216,7 +213,7 @@ function ShopContent() {
                   <ChevronDown className={`w-3.5 h-3.5 transition-transform ${openSpaces ? "rotate-180" : ""}`} />
                 </button>
                 {openSpaces && (
-                  <div className="space-y-2 pt-2 text-[#767676] normal-case">
+                  <div className="space-y-2 pt-2 text-[#1C1C1C] normal-case">
                     {["All Collections", "Gabbeh", "Kazzak", "Tufted", "Moroccan", "Mughal", "Mughal Super"].map((col) => {
                       const colKey = col === "All Collections" ? "all" : col.toLowerCase().replace(" ", "-");
                       return (
@@ -246,7 +243,7 @@ function ShopContent() {
                   <ChevronDown className={`w-3.5 h-3.5 transition-transform ${openMaterial ? "rotate-180" : ""}`} />
                 </button>
                 {openMaterial && (
-                  <div className="space-y-2 pt-2 text-[#767676] normal-case">
+                  <div className="space-y-2 pt-2 text-[#1C1C1C] normal-case">
                     {["All Materials", "Wool", "Silk", "Wool-Blend"].map((mat) => {
                       const matKey = mat === "All Materials" ? "all" : mat;
                       return (
@@ -276,7 +273,7 @@ function ShopContent() {
                   <ChevronDown className={`w-3.5 h-3.5 transition-transform ${openColors ? "rotate-180" : ""}`} />
                 </button>
                 {openColors && (
-                  <div className="space-y-2 pt-2 text-[#767676] normal-case">
+                  <div className="space-y-2 pt-2 text-[#1C1C1C] normal-case">
                     {["All Colors", "Red", "Cream", "Navy", "Charcoal", "Gold", "Ivory"].map((col) => {
                       const colKey = col === "All Colors" ? "all" : col;
                       return (
@@ -306,7 +303,7 @@ function ShopContent() {
                   <ChevronDown className={`w-3.5 h-3.5 transition-transform ${openWeave ? "rotate-180" : ""}`} />
                 </button>
                 {openWeave && (
-                  <div className="space-y-2 pt-2 text-[#767676] normal-case">
+                  <div className="space-y-2 pt-2 text-[#1C1C1C] normal-case">
                     {["All Weaves", "Hand-Knotted", "Hand-Tufted"].map((w) => {
                       const wKey = w === "All Weaves" ? "all" : w;
                       return (
@@ -332,7 +329,7 @@ function ShopContent() {
                ========================================================================= */}
             <main className="flex-1 min-w-0">
               {loading ? (
-                <div className="py-24 text-center text-xs uppercase tracking-widest text-[#767676]">
+                <div className="py-24 text-center text-xs uppercase tracking-widest text-[#1C1C1C]">
                   Loading carpet catalogue...
                 </div>
               ) : filteredProducts.length === 0 ? (
@@ -364,7 +361,7 @@ function ShopContent() {
                 <span className="w-8 h-8 flex items-center justify-center border-b-2 border-[#1C1C1C]">1</span>
                 <span className="w-8 h-8 flex items-center justify-center text-[#767676] hover:text-[#1C1C1C] cursor-pointer">2</span>
                 <span className="w-8 h-8 flex items-center justify-center text-[#767676] hover:text-[#1C1C1C] cursor-pointer">3</span>
-                <span className="text-[#767676]">...</span>
+                <span className="text-[#1C1C1C]">...</span>
                 <span className="w-8 h-8 flex items-center justify-center text-[#767676] hover:text-[#1C1C1C] cursor-pointer">5</span>
                 <span className="text-[#767676] hover:text-[#1C1C1C] cursor-pointer">›</span>
               </div>
@@ -391,7 +388,7 @@ function ShopContent() {
                   <button
                     key={col}
                     onClick={() => { setSelectedCollection(col); setMobileFilterOpen(false); }}
-                    className={`block py-1 ${selectedCollection === col ? "text-[#0F2C59] font-bold" : "text-[#767676]"}`}
+                    className={`block py-1 ${selectedCollection === col ? "text-[#0F2C59] font-bold" : "text-[#1C1C1C]"}`}
                   >
                     {col}
                   </button>

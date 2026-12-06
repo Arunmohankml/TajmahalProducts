@@ -100,7 +100,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
             </h3>
           </Link>
 
-          <p className="text-xs text-zinc-500 line-clamp-2 leading-relaxed">
+          <p className="text-xs text-[#1C1C1C] line-clamp-2 leading-relaxed">
             {product.description}
           </p>
         </div>

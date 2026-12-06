@@ -13,6 +13,8 @@ import {
   Award,
   Globe,
   Sparkles,
+  ChevronLeft,
+  ChevronRight,
 } from "lucide-react";
 import {
   COMPANY_PROFILE,
@@ -25,15 +27,79 @@ import { useShortlist } from "@/context/ShortlistContext";
 import { useLanguage } from "@/context/LanguageContext";
 import { HOMEPAGE_FEATURED_BLOGS } from "@/lib/seo_blogs_data";
 
+const HERO_SLIDES = [
+  {
+    src: "/hmc_assets/handmadecarept---Connection-with-Customers.jpg",
+    alt: "Artisans knotting and beating wool on the upright loom",
+    objectPosition: "center center",
+  },
+  {
+    src: "/hmc_assets/hmc-new2.jpg",
+    alt: "Master weaver crafting traditional carpet in Bhadohi",
+    objectPosition: "center 25%",
+  },
+  {
+    src: "/hmc_assets/hedaer85.jpg",
+    alt: "Natural vegetal-dyed highland wool yarn skeins",
+    objectPosition: "center center",
+  },
+  {
+    src: "/hmc_assets/hmc-header-image.jpg",
+    alt: "Artisans finishing an heirloom carpet in natural sunlight",
+    objectPosition: "center center",
+  },
+];
+
+const ATELIER_SLIDES = [
+  {
+    src: "/images/site/tajmahal_master_loom.jpg",
+    alt: "Master craftsman hand-knotting traditional carpet on vertical loom in Bhadohi",
+    objectPosition: "center 35%",
+  },
+  {
+    src: "/hmc_assets/DSC07389_copy_f1e575ae-d027-4d87-bc22-7418dcadfcb5.jpg",
+    alt: "Master weavers working side by side on upright timber loom",
+    objectPosition: "center 25%",
+  },
+  {
+    src: "/hmc_assets/HMC3Aa.jpg",
+    alt: "Senior master artisan inspecting finished hand-knotted wool carpet",
+    objectPosition: "center 25%",
+  },
+  {
+    src: "/hmc_assets/HMC1A.jpg",
+    alt: "Artisan preparing natural cotton warp threads on wooden reel",
+    objectPosition: "center center",
+  },
+];
+
 export default function HomePage() {
   const { t } = useLanguage();
   const [products, setProducts] = useState<CarpetProduct[]>([]);
   const [activeTab, setActiveTab] = useState<"traditional" | "modern">("traditional");
+  const [heroIndex, setHeroIndex] = useState(0);
+  const [atelierIndex, setAtelierIndex] = useState(0);
+  const [atelierPaused, setAtelierPaused] = useState(false);
   const { openInquiryModal } = useShortlist();
 
   useEffect(() => {
     loadCatalog();
   }, []);
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setHeroIndex((prev) => (prev + 1) % HERO_SLIDES.length);
+    }, 3800);
+    return () => window.clearInterval(timer);
+  }, [heroIndex]);
+
+  useEffect(() => {
+    if (atelierPaused) return;
+    const timer = window.setInterval(() => {
+      setAtelierIndex((prev) => (prev + 1) % ATELIER_SLIDES.length);
+    }, 3600);
+    return () => window.clearInterval(timer);
+  }, [atelierIndex, atelierPaused]);
 
   const loadCatalog = async () => {
     const list = await tajmahalDb.getProducts();
@@ -53,16 +119,38 @@ export default function HomePage() {
       {/* =========================================================================
           1. ARCHIVAL HERO SECTION
          ========================================================================= */}
-      <section className="relative w-full min-h-[680px] sm:min-h-[780px] lg:min-h-[820px] flex items-center justify-center overflow-hidden bg-[#1C1C1C] pt-24 sm:pt-32 pb-14 sm:pb-20">
-        {/* Loom Video / Image Background */}
-        <div className="absolute inset-0">
-          <img
-            src="/hmc_assets/handmadecarept---Connection-with-Customers.jpg"
-            alt="Artisans at the Loom"
-            className="w-full h-full object-cover filter brightness-[0.72] contrast-105"
-          />
+      <section className="relative w-full h-svh min-h-[540px] max-h-[920px] flex items-center justify-center overflow-hidden bg-[#1C1C1C] pt-20 sm:pt-24 pb-16 sm:pb-20">
+        {/* Cycling Crossfade Background Carousel */}
+        <div className="absolute inset-0 overflow-hidden">
+          {HERO_SLIDES.map((slide, idx) => {
+            const isActive = idx === heroIndex;
+            return (
+              <motion.div
+                key={slide.src}
+                initial={false}
+                animate={{
+                  opacity: isActive ? 1 : 0,
+                  scale: isActive ? 1.03 : 1,
+                }}
+                transition={{
+                  opacity: { duration: 1.1, ease: "easeInOut" },
+                  scale: { duration: 4.4, ease: "easeOut" },
+                }}
+                className="absolute inset-0"
+                style={{ zIndex: isActive ? 1 : 0 }}
+                aria-hidden={!isActive}
+              >
+                <img
+                  src={slide.src}
+                  alt={slide.alt}
+                  style={{ objectPosition: slide.objectPosition }}
+                  className="w-full h-full object-cover filter brightness-[0.70] contrast-105"
+                />
+              </motion.div>
+            );
+          })}
         </div>
-        <div className="absolute inset-0 bg-black/35" />
+        <div className="absolute inset-0 z-[2] bg-black/35" />
 
         <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 text-center text-white space-y-7">
           <div className="space-y-3.5 max-w-4xl mx-auto">
@@ -83,6 +171,36 @@ export default function HomePage() {
               {t("hero_btn_explore")}
             </Link>
           </div>
+        </div>
+
+        {/* Clean Minimal Photo Indicator Dots */}
+        <div
+          className="absolute bottom-6 sm:bottom-8 left-1/2 -translate-x-1/2 z-20 flex items-center gap-1.5"
+          role="tablist"
+          aria-label="Hero showcase slides"
+        >
+          {HERO_SLIDES.map((slide, idx) => {
+            const isActive = idx === heroIndex;
+            return (
+              <button
+                key={slide.src}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                aria-label={`View slide ${idx + 1}`}
+                onClick={() => setHeroIndex(idx)}
+                className="p-1.5 cursor-pointer group focus:outline-none"
+              >
+                <span
+                  className={`block h-1.5 rounded-full transition-all duration-500 ease-out ${
+                    isActive
+                      ? "w-6 bg-white shadow-sm"
+                      : "w-1.5 bg-white/45 group-hover:bg-white/80"
+                  }`}
+                />
+              </button>
+            );
+          })}
         </div>
       </section>
 
@@ -150,7 +268,7 @@ export default function HomePage() {
               <div className="text-xs uppercase tracking-[0.2em] font-semibold text-[#1C1C1C]">
                 High-Altitude Fleece Grading
               </div>
-              <p className="text-xs text-[#767676] leading-relaxed">
+              <p className="text-xs text-[#1C1C1C] leading-relaxed">
                 Hand-sorting raw mountain fleece rich in natural lanolin, ensuring our spun yarns offer inherent soil resilience and a supple, velvet touch.
               </p>
             </div>
@@ -159,7 +277,7 @@ export default function HomePage() {
               <div className="text-xs uppercase tracking-[0.2em] font-semibold text-[#1C1C1C]">
                 Knot Density & Talim Chants
               </div>
-              <p className="text-xs text-[#767676] leading-relaxed">
+              <p className="text-xs text-[#1C1C1C] leading-relaxed">
                 Guided by the melodic recitation of the Talim, master artisans hand-tie up to 400 Persian knots per square inch on upright timber looms.
               </p>
             </div>
@@ -168,7 +286,7 @@ export default function HomePage() {
               <div className="text-xs uppercase tracking-[0.2em] font-semibold text-[#1C1C1C]">
                 Botanical Wash & Sun Oxidation
               </div>
-              <p className="text-xs text-[#767676] leading-relaxed">
+              <p className="text-xs text-[#1C1C1C] leading-relaxed">
                 Conditioned in botanical herb baths and cured under the open Bhadohi sun, producing an organic patina that enriches over decades of living.
               </p>
             </div>
@@ -179,61 +297,123 @@ export default function HomePage() {
       {/* =========================================================================
           3. ARTISANAL MASTERY & LOOM HERITAGE BANNER
          ========================================================================= */}
-      <section>
-        {/* Master Artisan Banner (Elevated Architectural Luxury Showcase with Original Photography) */}
-        <div className="relative w-full min-h-[580px] sm:min-h-[650px] lg:min-h-[700px] flex items-center justify-center overflow-hidden bg-[#1C1C1C]">
-          <img
-            src="/images/site/tajmahal_master_loom.jpg"
-            alt="Master craftsman hand-knotting traditional rug on vertical loom in Bhadohi"
-            className="absolute inset-0 w-full h-full object-cover object-[center_35%] filter brightness-[0.80] contrast-105"
-          />
-          {/* Dual-layered cinematic vignette for depth and high text legibility */}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/50 to-black/35" />
+      <section className="py-14 sm:py-20 bg-[#F8F9FA] border-b border-[#EBEBEB]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+            {/* Left Column: Editorial Headline, Blended Heritage Copy & CTAs */}
+            <div className="lg:col-span-7 text-center lg:text-left">
+              <div className="space-y-4">
+                <h3 className="text-xl sm:text-2xl lg:text-[25px] font-normal uppercase tracking-[0.07em] sm:tracking-[0.09em] text-[#1C1C1C] leading-snug max-w-xl mx-auto lg:mx-0">
+                  <span className="block">Generational Artistry</span>
+                  <span className="block">in Every Hand-Tied Knot</span>
+                </h3>
+                <p className="text-xs sm:text-sm text-[#1C1C1C] max-w-2xl mx-auto lg:mx-0 leading-relaxed font-normal">
+                  Established in 1967, our Government-recognised Star Export House and Label STEP fair-trade atelier weaves 100% hand-knotted and hand-tufted rugs, tying hundreds of thousands of individual knots by hand over months of exacting discipline to preserve India&apos;s most revered carpet-weaving heritage.
+                </p>
+              </div>
 
-          <div className="relative z-10 w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-white py-16 sm:py-20 flex flex-col items-center">
-            <div className="space-y-4 max-w-4xl mx-auto">
-              <h3 className="text-xl sm:text-3xl md:text-4xl lg:text-5xl font-normal uppercase tracking-[0.08em] sm:tracking-[0.14em] text-white leading-tight sm:leading-[1.25]">
-                <span className="block">Generational Artistry</span>
-                <span className="block">in Every Hand-Tied Knot</span>
-              </h3>
-              <p className="text-xs sm:text-sm text-zinc-200 max-w-2xl mx-auto leading-relaxed font-normal">
-                Hundreds of thousands of individual knots tied by hand over months of exacting discipline, preserving India&apos;s most revered carpet-weaving heritage.
-              </p>
+              {/* Action Buttons */}
+              <div className="mt-7 sm:mt-8 flex flex-wrap items-center justify-center lg:justify-start gap-4">
+                <Link
+                  href="/founder"
+                  className="btn-fill-dark-to-stroke px-7 sm:px-8 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] shadow-sm inline-block"
+                >
+                  Discover Founder Lineage
+                </Link>
+                <Link
+                  href="/shop"
+                  className="btn-stroke-dark px-7 sm:px-8 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] inline-block"
+                >
+                  Browse Masterpieces
+                </Link>
+              </div>
             </div>
 
-            {/* Action Buttons */}
-            <div className="mt-8 sm:mt-10 flex flex-wrap items-center justify-center gap-4">
-              <Link
-                href="/founder"
-                className="btn-fill-white-to-stroke px-8 sm:px-9 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] shadow-xl inline-block"
+            {/* Right Column: Auto-Cycling Atelier Craft Carousel with Arrows & Dots */}
+            <div className="lg:col-span-5">
+              <div
+                className="relative w-full aspect-[4/3] overflow-hidden bg-zinc-200 border border-[#E5E5E5] select-none group"
+                onMouseEnter={() => setAtelierPaused(true)}
+                onMouseLeave={() => setAtelierPaused(false)}
               >
-                Discover Founder Lineage
-              </Link>
-              <Link
-                href="/shop"
-                className="btn-stroke-white px-8 sm:px-9 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] backdrop-blur-sm inline-block"
-              >
-                Browse Masterpieces
-              </Link>
-            </div>
+                {ATELIER_SLIDES.map((slide, idx) => {
+                  const isActive = idx === atelierIndex;
+                  return (
+                    <motion.div
+                      key={slide.src}
+                      initial={false}
+                      animate={{
+                        opacity: isActive ? 1 : 0,
+                        scale: isActive ? 1.03 : 1,
+                      }}
+                      transition={{
+                        opacity: { duration: 0.9, ease: "easeInOut" },
+                        scale: { duration: 4.2, ease: "easeOut" },
+                      }}
+                      className="absolute inset-0"
+                      style={{ zIndex: isActive ? 1 : 0 }}
+                      aria-hidden={!isActive}
+                    >
+                      <img
+                        src={slide.src}
+                        alt={slide.alt}
+                        style={{ objectPosition: slide.objectPosition }}
+                        className="w-full h-full object-cover"
+                      />
+                    </motion.div>
+                  );
+                })}
 
-            {/* Refined Architectural Stats Ribbon with balanced vertical spacing above and below divider */}
-            <div className="w-full max-w-4xl mx-auto mt-10 sm:mt-12 pt-10 sm:pt-12 border-t border-white/20 grid grid-cols-2 sm:grid-cols-4 gap-y-8 gap-x-6 sm:gap-x-10 text-center items-start">
-              <div className="flex flex-col items-center">
-                <div className="text-xl sm:text-2xl font-normal text-white tracking-wider">1967</div>
-                <div className="text-[12.5px] uppercase tracking-[0.16em] text-zinc-300 mt-1.5 font-medium">Established Lineage</div>
-              </div>
-              <div className="flex flex-col items-center">
-                <div className="text-xl sm:text-2xl font-normal text-white tracking-wider">100%</div>
-                <div className="text-[12.5px] uppercase tracking-[0.16em] text-zinc-300 mt-1.5 font-medium">Hand-Knotted &amp; Tufted</div>
-              </div>
-              <div className="flex flex-col items-center">
-                <div className="text-xl sm:text-2xl font-normal text-white tracking-wider">Star</div>
-                <div className="text-[12.5px] uppercase tracking-[0.16em] text-zinc-300 mt-1.5 font-medium">Govt Export House</div>
-              </div>
-              <div className="flex flex-col items-center">
-                <div className="text-xl sm:text-2xl font-normal text-white tracking-wider">Label STEP</div>
-                <div className="text-[12.5px] uppercase tracking-[0.16em] text-zinc-300 mt-1.5 font-medium">Ethical Fair Trade</div>
+                {/* Subtle bottom gradient for crisp dot contrast */}
+                <div className="absolute inset-x-0 bottom-0 h-20 z-[2] bg-gradient-to-t from-black/40 to-transparent pointer-events-none" />
+
+                {/* Left & Right Subtle Light-White Arrows (appear on image hover on desktop) */}
+                <button
+                  type="button"
+                  onClick={() => setAtelierIndex((prev) => (prev - 1 + ATELIER_SLIDES.length) % ATELIER_SLIDES.length)}
+                  aria-label="Previous atelier photo"
+                  className="absolute left-3 top-1/2 -translate-y-1/2 z-20 w-8 h-8 rounded-full bg-white/30 hover:bg-white/55 text-[#1C1C1C] border border-white/35 backdrop-blur-md flex items-center justify-center opacity-75 md:opacity-0 md:group-hover:opacity-100 transition-all duration-300 hover:scale-105 cursor-pointer"
+                >
+                  <ChevronLeft className="w-4 h-4 stroke-[2]" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setAtelierIndex((prev) => (prev + 1) % ATELIER_SLIDES.length)}
+                  aria-label="Next atelier photo"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 z-20 w-8 h-8 rounded-full bg-white/30 hover:bg-white/55 text-[#1C1C1C] border border-white/35 backdrop-blur-md flex items-center justify-center opacity-75 md:opacity-0 md:group-hover:opacity-100 transition-all duration-300 hover:scale-105 cursor-pointer"
+                >
+                  <ChevronRight className="w-4 h-4 stroke-[2]" />
+                </button>
+
+                {/* Bottom Indicator Dots */}
+                <div
+                  className="absolute bottom-3 left-1/2 -translate-x-1/2 z-20 flex items-center gap-1"
+                  role="tablist"
+                  aria-label="Atelier showcase slides"
+                >
+                  {ATELIER_SLIDES.map((slide, idx) => {
+                    const isActive = idx === atelierIndex;
+                    return (
+                      <button
+                        key={slide.src}
+                        type="button"
+                        role="tab"
+                        aria-selected={isActive}
+                        aria-label={`View atelier slide ${idx + 1}`}
+                        onClick={() => setAtelierIndex(idx)}
+                        className="p-1 cursor-pointer group/dot focus:outline-none"
+                      >
+                        <span
+                          className={`block h-1.5 rounded-full transition-all duration-500 ease-out ${
+                            isActive
+                              ? "w-5 bg-white/65 shadow-xs"
+                              : "w-1.5 bg-white/30 group-hover/dot:bg-white/60"
+                          }`}
+                        />
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
             </div>
           </div>
@@ -337,7 +517,7 @@ export default function HomePage() {
                 <img
                   src="/images/site/Late_Haji_Jalil_Ahmad_Ansari__found.jpg"
                   alt="Late Haji Jalil Ahmad Ansari"
-                  className="w-full h-auto object-cover shadow-md"
+                  className="w-full h-auto object-cover"
                 />
                 <div className="pt-3.5 text-center">
                   <div className="text-xs uppercase tracking-[0.16em] font-semibold text-[#1C1C1C]">
@@ -357,7 +537,7 @@ export default function HomePage() {
               <h2 className="text-2xl sm:text-3xl font-normal uppercase tracking-[0.16em] text-[#1C1C1C]">
                 Six Generations of Craftsmanship & Leadership
               </h2>
-              <p className="text-xs sm:text-sm text-[#767676] leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#1C1C1C] leading-relaxed">
                 The foundation of Tajmahal Products was established through the dedication and leadership of Late Mr. Jalil Ahmad Ansari. Having mastered every stage of carpet production, including design development, wool dyeing, knotting, washing, clipping, and finishing, he represented Bhadohi weaving internationally for decades.
               </p>
               <div className="space-y-2 text-xs text-[#1C1C1C] pt-2 border-t border-zinc-200">
@@ -429,12 +609,12 @@ export default function HomePage() {
                   </div>
 
                   <Link href={`/news/${blog.slug}`} className="block">
-                    <h3 className="text-sm sm:text-[16.5px] font-normal uppercase tracking-[0.11em] text-[#1C1C1C] group-hover:text-[#0F2C59] transition-colors leading-relaxed">
+                    <h3 className="text-sm sm:text-[15.5px] font-normal uppercase tracking-[0.11em] text-[#1C1C1C] group-hover:text-[#0F2C59] transition-colors leading-relaxed">
                       {blog.title}
                     </h3>
                   </Link>
 
-                  <p className="text-xs sm:text-[14.5px] text-[#767676] leading-relaxed line-clamp-3 font-normal">
+                  <p className="text-xs sm:text-[13.5px] text-[#1C1C1C] leading-relaxed line-clamp-3 font-normal">
                     {blog.metaDescription}
                   </p>
 
@@ -499,7 +679,7 @@ export default function HomePage() {
                 </div>
                 <div>
                   <h4 className="text-xs font-semibold text-[#1C1C1C] uppercase tracking-wider">{c.name}</h4>
-                  <p className="text-[11.5px] text-[#767676] mt-0.5">{c.subtitle}</p>
+                  <p className="text-[11.5px] text-[#1C1C1C] mt-0.5">{c.subtitle}</p>
                 </div>
               </div>
             ))}

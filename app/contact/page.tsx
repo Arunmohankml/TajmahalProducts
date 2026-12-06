@@ -103,7 +103,7 @@ export default function ContactPage() {
                 <h2 className="text-lg sm:text-xl font-normal uppercase tracking-[0.16em] text-[#1C1C1C]">
                   {t("contact_hq")}
                 </h2>
-                <p className="text-xs text-[#767676]">
+                <p className="text-xs text-[#1C1C1C]">
                   {t("contact_capital")}
                 </p>
               </div>
@@ -115,7 +115,7 @@ export default function ContactPage() {
                     <strong className="text-xs tracking-[0.01em] text-[#1C1C1C] block mb-0.5 font-semibold">
                       {t("contact_address")}
                     </strong>
-                    <span className="text-[#666666] leading-relaxed block">
+                    <span className="text-[#1C1C1C] leading-relaxed block">
                       Taj Mahal Products<br />
                       Chauri Road, Bhadohi 221401<br />
                       Uttar Pradesh, India
@@ -129,7 +129,7 @@ export default function ContactPage() {
                     <strong className="text-xs tracking-[0.01em] text-[#1C1C1C] block mb-0.5 font-semibold">
                       {t("contact_phone")}
                     </strong>
-                    <div className="text-[#666666] font-mono space-y-0.5">
+                    <div className="text-[#1C1C1C] space-y-0.5 leading-relaxed">
                       <div>+91 82995 01435</div>
                       <div>+91 89896 97814</div>
                     </div>
@@ -142,7 +142,7 @@ export default function ContactPage() {
                     <strong className="text-xs tracking-[0.01em] text-[#1C1C1C] block mb-0.5 font-semibold">
                       {t("contact_mail")}
                     </strong>
-                    <div className="text-[#666666] font-mono space-y-0.5">
+                    <div className="text-[#1C1C1C] space-y-0.5 leading-relaxed">
                       <div>tmproducts.bhadohi@gmail.com</div>
                       <div>hasxxann@gmail.com</div>
                     </div>
@@ -155,7 +155,7 @@ export default function ContactPage() {
                     <strong className="text-xs tracking-[0.01em] text-[#1C1C1C] block mb-0.5 font-semibold">
                       {t("contact_hours")}
                     </strong>
-                    <span className="text-[#666666]">
+                    <span className="text-[#1C1C1C]">
                       {t("contact_hours_val")}
                     </span>
                   </div>
@@ -176,7 +176,7 @@ export default function ContactPage() {
                 <h2 className="text-lg sm:text-xl font-normal tracking-[0.02em] text-[#1C1C1C]">
                   {t("contact_rfq")}
                 </h2>
-                <p className="text-xs text-[#767676]">
+                <p className="text-xs text-[#1C1C1C]">
                   {t("contact_rfq_desc")}
                 </p>
               </div>
@@ -187,7 +187,7 @@ export default function ContactPage() {
                   <h3 className="text-sm uppercase tracking-wider font-medium text-emerald-900">
                     {t("contact_success_title")}
                   </h3>
-                  <p className="text-xs text-[#767676] max-w-md mx-auto leading-relaxed">
+                  <p className="text-xs text-[#1C1C1C] max-w-md mx-auto leading-relaxed">
                     {t("contact_success_desc")}
                   </p>
                 </div>
@@ -259,7 +259,7 @@ export default function ContactPage() {
                 <h3 className="text-xs uppercase tracking-wider font-semibold text-[#1C1C1C]">
                   {faq.q}
                 </h3>
-                <p className="text-xs text-[#767676] leading-relaxed">
+                <p className="text-xs text-[#1C1C1C] leading-relaxed">
                   {faq.a}
                 </p>
               </div>

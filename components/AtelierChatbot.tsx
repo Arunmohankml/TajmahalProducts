@@ -211,7 +211,7 @@ export function AtelierChatbot() {
           if (paragraph.startsWith("• ") || paragraph.startsWith("1. ")) {
             const lines = paragraph.split("\n");
             return (
-              <ul key={pIdx} className="space-y-1.5 my-2 pl-1 text-[14.5px] leading-relaxed">
+              <ul key={pIdx} className="space-y-1.5 my-2 pl-1 text-[13.5px] leading-relaxed">
                 {lines.map((line, lIdx) => {
                   const cleanedLine = line.replace(/^[•\d\.\s]+/, "");
                   return (
@@ -226,7 +226,7 @@ export function AtelierChatbot() {
           }
 
           return (
-            <p key={pIdx} className="text-[14.5px] leading-relaxed mb-2 last:mb-0">
+            <p key={pIdx} className="text-[13.5px] leading-relaxed mb-2 last:mb-0">
               {parseInlineFormatting(paragraph)}
             </p>
           );

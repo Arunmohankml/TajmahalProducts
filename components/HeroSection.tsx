@@ -89,7 +89,7 @@ export const HeroSection: React.FC = () => {
         </h1>
 
         {/* Subtitle */}
-        <p className="text-lg sm:text-xl text-zinc-500 font-normal max-w-2xl mx-auto leading-relaxed">
+        <p className="text-lg sm:text-xl text-[#1C1C1C] font-normal max-w-2xl mx-auto leading-relaxed">
           Handcrafted closed terrariums, living moss bowls, and tabletop aquatic biotope kits. Self-regulating micro-ecosystems designed for calm, modern indoor living.
         </p>
 

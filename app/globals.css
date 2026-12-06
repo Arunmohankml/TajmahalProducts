@@ -51,7 +51,7 @@ html {
 body {
   background-color: #FFFFFF;
   color: var(--hmc-dark);
-  font-size: 1.06rem;
+  font-size: 1rem;
   font-family: 'Century Gothic', 'Century Gothic Paneuropean', CenturyGothic, AppleGothic, sans-serif;
   font-weight: 400;
   -webkit-font-smoothing: antialiased;
@@ -337,47 +337,46 @@ a[role="button"] {
   transform: translateY(0) scale(0.98);
 }
 
-/* 4b. Solid White to White Stroke (Starts filled white, slides away to reveal stroke on hover) */
-.btn-fill-white-to-stroke {
+/* 4b. Solid Dark to Dark Stroke (Starts filled dark, slides away to reveal stroke on hover) */
+.btn-fill-dark-to-stroke {
   position: relative;
   isolation: isolate;
-  background-color: transparent;
-  border: 1px solid #FFFFFF;
-  color: #1C1C1C;
+  background-color: #FFFFFF;
+  border: 1px solid #1C1C1C;
+  color: #FFFFFF;
   overflow: hidden;
-  backdrop-filter: blur(4px);
   transition: color 0.35s cubic-bezier(0.16, 1, 0.3, 1),
               border-color 0.35s cubic-bezier(0.16, 1, 0.3, 1),
               transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
               box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.btn-fill-white-to-stroke::before {
+.btn-fill-dark-to-stroke::before {
   content: '';
   position: absolute;
   inset: 0;
-  background-color: #FFFFFF;
+  background-color: #1C1C1C;
   transform: translateY(0);
   transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
   z-index: -1;
 }
 
-.btn-fill-white-to-stroke:hover::before {
+.btn-fill-dark-to-stroke:hover::before {
   transform: translateY(102%);
 }
 
-.btn-fill-white-to-stroke:hover {
-  color: #FFFFFF !important;
-  border-color: #FFFFFF;
+.btn-fill-dark-to-stroke:hover {
+  color: #1C1C1C !important;
+  border-color: #1C1C1C;
   transform: translateY(-2px);
-  box-shadow: 0 8px 22px -2px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 6px 18px -2px rgba(28, 28, 28, 0.2);
 }
 
-.btn-fill-white-to-stroke:hover svg {
-  color: #FFFFFF !important;
+.btn-fill-dark-to-stroke:hover svg {
+  color: #1C1C1C !important;
 }
 
-.btn-fill-white-to-stroke:active {
+.btn-fill-dark-to-stroke:active {
   transform: translateY(0) scale(0.98);
 }
 
@@ -502,7 +501,7 @@ font[style] {
 }
 
 .seo-article-content h3 {
-  font-size: 1.15rem;
+  font-size: 1.08rem;
   font-weight: 600;
   color: #0F2C59;
   margin-top: 1.5rem;
@@ -511,10 +510,10 @@ font[style] {
 }
 
 .seo-article-content p {
-  color: #4A4A4A;
+  color: #1C1C1C;
   line-height: 1.8;
   margin-bottom: 1.15rem;
-  font-size: 1.02rem;
+  font-size: 0.95rem;
 }
 
 .seo-article-content ul,
@@ -532,9 +531,9 @@ font[style] {
 }
 
 .seo-article-content li {
-  color: #4A4A4A;
+  color: #1C1C1C;
   line-height: 1.7;
-  font-size: 1.02rem;
+  font-size: 0.95rem;
   margin-bottom: 0.4rem;
 }
 
@@ -548,7 +547,7 @@ font[style] {
   border-collapse: collapse;
   margin-top: 1.5rem;
   margin-bottom: 1.5rem;
-  font-size: 0.95rem;
+  font-size: 0.88rem;
 }
 
 .seo-article-content th,
@@ -576,8 +575,8 @@ font[style] {
 
 .blog-cta p {
   margin-bottom: 0 !important;
-  color: #2C2C2C !important;
-  font-size: 1.02rem !important;
+  color: #1C1C1C !important;
+  font-size: 0.95rem !important;
   line-height: 1.6 !important;
 }
 

@@ -29,7 +29,7 @@ export default function AboutPage() {
           <h1 className="text-3xl sm:text-5xl font-normal uppercase tracking-[0.2em] text-[#1C1C1C]">
             Our Heritage & Legacy
           </h1>
-          <p className="text-xs sm:text-sm text-[#767676] max-w-2xl mx-auto leading-relaxed pt-2">
+          <p className="text-xs sm:text-sm text-[#1C1C1C] max-w-2xl mx-auto leading-relaxed pt-2">
             Tajmahal Products is a sixth-generation, family-owned manufacturer and exporter of handmade carpets and rugs, based in Bhadohi, the historic epicenter of Indian handcraftsmanship.
           </p>
         </div>
@@ -82,7 +82,7 @@ export default function AboutPage() {
                 </h2>
               </div>
 
-              <p className="text-xs sm:text-sm text-[#4a4a4a] leading-relaxed sm:leading-loose">
+              <p className="text-xs sm:text-sm text-[#1C1C1C] leading-relaxed sm:leading-loose">
                 Since 1967, Tajmahal Products has operated at the nexus of ancestral Indian weaving discipline and bespoke spatial architecture. Founded by Late Haji Jalil Ahmad Ansari, our atelier approaches carpet-making not as mass assembly, but as an exacting, slow-craft art form. Every warp, weft, and knot is tied by hand in our Bhadohi loom sheds, upholding strict ethical fair-trade standards under Label STEP. A Tajmahal piece is not simply floor decor; it is an architectural foundation carrying the touch, patience, and spirit of Bhadohi&apos;s master knotters.
               </p>
 
@@ -95,7 +95,7 @@ export default function AboutPage() {
                   <div className="text-2xl sm:text-3xl font-normal text-[#1C1C1C] tracking-wide">
                     6th Gen
                   </div>
-                  <p className="text-xs text-[#767676] leading-relaxed">
+                  <p className="text-xs text-[#1C1C1C] leading-relaxed">
                     Ancestral Master Weavers
                   </p>
                 </div>
@@ -107,7 +107,7 @@ export default function AboutPage() {
                   <div className="text-2xl sm:text-3xl font-normal text-[#1C1C1C] tracking-wide">
                     1967
                   </div>
-                  <p className="text-xs text-[#767676] leading-relaxed">
+                  <p className="text-xs text-[#1C1C1C] leading-relaxed">
                     Over Half a Century of Excellence
                   </p>
                 </div>
@@ -119,7 +119,7 @@ export default function AboutPage() {
                   <div className="text-2xl sm:text-3xl font-normal text-[#1C1C1C] tracking-wide">
                     Star
                   </div>
-                  <p className="text-xs text-[#767676] leading-relaxed">
+                  <p className="text-xs text-[#1C1C1C] leading-relaxed">
                     Government Recognized Export House
                   </p>
                 </div>
@@ -131,7 +131,7 @@ export default function AboutPage() {
                   <div className="text-2xl sm:text-3xl font-normal text-[#1C1C1C] tracking-wide">
                     Global
                   </div>
-                  <p className="text-xs text-[#767676] leading-relaxed">
+                  <p className="text-xs text-[#1C1C1C] leading-relaxed">
                     Supplying 4 Continents
                   </p>
                 </div>
@@ -156,7 +156,7 @@ export default function AboutPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-10 items-center">
             <div className="md:col-span-5 text-center">
-              <div className="relative max-w-xs mx-auto border-4 border-white shadow-xl overflow-hidden bg-white">
+              <div className="relative max-w-xs mx-auto border border-[#EBEBEB] overflow-hidden bg-white">
                 <img
                   src="/images/site/Late_Haji_Jalil_Ahmad_Ansari__found.jpg"
                   alt="Late Haji Jalil Ahmad Ansari"
@@ -180,13 +180,13 @@ export default function AboutPage() {
               <h2 className="text-2xl sm:text-4xl font-normal uppercase tracking-[0.14em] text-[#1C1C1C] leading-tight">
                 Six Decades of Leadership in Indian Carpet Export
               </h2>
-              <p className="text-xs sm:text-sm text-[#767676] leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#1C1C1C] leading-relaxed">
                 Beginning his journey in carpet weaving from boyhood, Late Haji Jalil Ahmad Ansari acquired complete mastery over every nuance of the craft: raw wool grading, vegetal dyeing, loom drafting, warp tensioning, clipping, washing, and finishing.
               </p>
-              <p className="text-xs sm:text-sm text-[#767676] leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#1C1C1C] leading-relaxed">
                 His leadership left an indelible mark on the Indian handmade carpet industry. He served as the Honorary Secretary of the All India Carpet Manufacturers Association for four consecutive terms, President of the All India Carpet Trade Fair Committee for six consecutive terms, and an elected member of the Committee of Administration of the Carpet Export Promotion Council (CEPC) for more than 18 years.
               </p>
-              <div className="pt-2 flex flex-wrap gap-2.5 sm:gap-3 text-xs text-[#767676]">
+              <div className="pt-2 flex flex-wrap gap-2.5 sm:gap-3 text-xs text-[#1C1C1C]">
                 <span className="px-3 py-1.5 border border-zinc-300 tracking-wide font-normal">
                   CEPC Administration Member (18+ Years)
                 </span>
@@ -226,7 +226,7 @@ export default function AboutPage() {
             <h2 className="text-2xl sm:text-4xl font-normal uppercase tracking-[0.14em] text-[#1C1C1C]">
               The Rhythm of Bhadohi Looms
             </h2>
-            <p className="text-xs sm:text-sm text-[#767676]">
+            <p className="text-xs sm:text-sm text-[#1C1C1C]">
               Every creation is a singular expression of patience, shaped by the inherited knowledge and dexterous hands of our weaving families.
             </p>
           </div>
@@ -243,7 +243,7 @@ export default function AboutPage() {
               <h3 className="text-sm uppercase tracking-wider font-semibold text-[#1C1C1C]">
                 Ancestral Knotting Lineage
               </h3>
-              <p className="text-xs text-[#767676] leading-relaxed">
+              <p className="text-xs text-[#1C1C1C] leading-relaxed">
                 Our master knotters preserve techniques refined over six generations, hand-tying hundreds of thousands of individual Persian knots with millimeter fidelity.
               </p>
             </div>
@@ -259,7 +259,7 @@ export default function AboutPage() {
               <h3 className="text-sm uppercase tracking-wider font-semibold text-[#1C1C1C]">
                 Fair Trade & STEP Stewardship
               </h3>
-              <p className="text-xs text-[#767676] leading-relaxed">
+              <p className="text-xs text-[#1C1C1C] leading-relaxed">
                 Partnered with Label STEP, we uphold rigorous fair-trade benchmarks, equitable living wages, and comprehensive community empowerment across all our rural workshop clusters.
               </p>
             </div>
@@ -275,7 +275,7 @@ export default function AboutPage() {
               <h3 className="text-sm uppercase tracking-wider font-semibold text-[#1C1C1C]">
                 Natural River Wash & Sun Oxidation
               </h3>
-              <p className="text-xs text-[#767676] leading-relaxed">
+              <p className="text-xs text-[#1C1C1C] leading-relaxed">
                 Cleansed through time-honored botanical water baths and sun-patinated in open Bhadohi courtyards, unveiling rich organic abrash and self-preserving lanolin sheen.
               </p>
             </div>

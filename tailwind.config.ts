@@ -9,10 +9,10 @@ const config: Config = {
   theme: {
     extend: {
       fontSize: {
-        xs: ["0.85rem", { lineHeight: "1.35rem" }],
-        sm: ["0.96rem", { lineHeight: "1.5rem" }],
-        base: ["1.06rem", { lineHeight: "1.65rem" }],
-        lg: ["1.16rem", { lineHeight: "1.75rem" }],
+        xs: ["0.79rem", { lineHeight: "1.3rem" }],
+        sm: ["0.90rem", { lineHeight: "1.45rem" }],
+        base: ["1.01rem", { lineHeight: "1.6rem" }],
+        lg: ["1.13rem", { lineHeight: "1.75rem" }],
       },
       colors: {
         hmc: {

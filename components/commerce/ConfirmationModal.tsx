@@ -53,7 +53,7 @@ const ConfirmationModal: React.FC<ConfirmationModalProps> = ({
           </div>
         </div>
 
-        <p className="text-xs text-zinc-600 leading-relaxed font-normal">{message}</p>
+        <p className="text-xs text-[#1C1C1C] leading-relaxed font-normal">{message}</p>
 
         <div className="flex items-center space-x-3 pt-2">
           <button

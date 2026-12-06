@@ -15,7 +15,7 @@ export default function PrivacyPage() {
           <h1 className="text-3xl sm:text-5xl font-normal uppercase tracking-[0.2em] text-[#1C1C1C]">
             Privacy Policy
           </h1>
-          <p className="text-xs sm:text-sm text-[#767676] max-w-2xl mx-auto leading-relaxed pt-2">
+          <p className="text-xs sm:text-sm text-[#1C1C1C] max-w-2xl mx-auto leading-relaxed pt-2">
             Tajmahal Products · Bhadohi, Uttar Pradesh, India
           </p>
         </div>
@@ -30,7 +30,7 @@ export default function PrivacyPage() {
           <span>Return to Store</span>
         </Link>
 
-        <div className="bg-[#F8F9FA] p-8 sm:p-12 border border-[#EBEBEB] space-y-8 text-xs text-[#767676] leading-relaxed">
+        <div className="bg-[#F8F9FA] p-8 sm:p-12 border border-[#EBEBEB] space-y-8 text-xs text-[#1C1C1C] leading-relaxed">
           <div className="space-y-2">
             <h2 className="text-base uppercase tracking-wider font-medium text-[#1C1C1C]">
               1. Client Inquiries & Trade Information

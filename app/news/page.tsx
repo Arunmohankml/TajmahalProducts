@@ -21,15 +21,12 @@ export default function NewsPage() {
   return (
     <div className="bg-white text-[#1C1C1C] min-h-screen">
       {/* Header Banner */}
-      <section className="border-b border-[#EBEBEB] py-16 sm:py-24 text-center bg-[#F8F9FA]">
-        <div className="max-w-4xl mx-auto px-4 space-y-3">
-          <div className="text-[12.5px] font-semibold tracking-[0.25em] uppercase text-[#0F2C59]">
-            Artisan Stories & Insights · Bhadohi
-          </div>
+      <section className="border-b border-[#EBEBEB] py-12 sm:py-16 text-center bg-[#F8F9FA]">
+        <div className="max-w-4xl mx-auto px-4 space-y-4">
           <h1 className="text-3xl sm:text-5xl font-normal uppercase tracking-[0.2em] text-[#1C1C1C]">
             Blog Spot
           </h1>
-          <p className="text-xs sm:text-sm text-[#767676] max-w-2xl mx-auto leading-relaxed pt-2">
+          <p className="text-xs sm:text-sm text-[#1C1C1C] max-w-2xl mx-auto leading-relaxed">
             Dispatches from our loom sheds in Bhadohi: craftsmanship techniques, history of the six generations, heirloom preservation guides, and weaver profiles.
           </p>
         </div>
@@ -61,7 +58,7 @@ export default function NewsPage() {
                 </Link>
 
                 <div className="space-y-2">
-                  <div className="flex items-center space-x-3 text-[12.5px] text-[#767676]">
+                  <div className="flex items-center space-x-3 text-[12.5px] text-[#1C1C1C]">
                     <span>{art.publishedAt}</span>
                     <span>·</span>
                     <span>{art.readTime}</span>
@@ -73,7 +70,7 @@ export default function NewsPage() {
                     </h2>
                   </Link>
 
-                  <p className="text-xs text-[#767676] leading-relaxed line-clamp-3">
+                  <p className="text-xs text-[#1C1C1C] leading-relaxed line-clamp-3">
                     {art.metaDescription}
                   </p>
 
@@ -94,7 +91,7 @@ export default function NewsPage() {
 
         {/* Clean Page Switcher */}
         {totalPages > 1 && (
-          <div className="mt-16 pt-10 border-t border-[#EBEBEB] flex items-center justify-between text-xs text-[#767676]">
+          <div className="mt-16 pt-10 border-t border-[#EBEBEB] flex items-center justify-between text-xs text-[#1C1C1C]">
             <div>
               Showing Page <span className="font-semibold text-[#1C1C1C]">{currentPage}</span> of{" "}
               <span className="font-semibold text-[#1C1C1C]">{totalPages}</span>

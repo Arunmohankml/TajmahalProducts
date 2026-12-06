@@ -25,7 +25,7 @@ export function HmcLogo({ variant = "dark", className = "", showSubtitle = false
       {showSubtitle && (
         <span
           className={`text-[11.5px] uppercase font-semibold tracking-[0.24em] mt-0.5 text-center select-none transition-colors ${
-            isLight ? "text-white/80" : "text-[#767676]"
+            isLight ? "text-white/80" : "text-[#1C1C1C]"
           }`}
         >
           Since 1967 · Bhadohi

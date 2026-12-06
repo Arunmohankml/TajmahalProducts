@@ -119,7 +119,7 @@ export default function ArticlePage({ params }: Props) {
               {legacy.title}
             </h1>
 
-            <div className="flex flex-wrap items-center gap-4 text-xs text-[#767676] pt-2">
+            <div className="flex flex-wrap items-center gap-4 text-xs text-[#1C1C1C] pt-2">
               <span>By {legacy.author}</span>
               <span>·</span>
               <span>{legacy.date}</span>
@@ -139,7 +139,7 @@ export default function ArticlePage({ params }: Props) {
           </div>
         </div>
 
-        <article className="max-w-3xl mx-auto px-4 py-12 sm:py-16 space-y-6 text-sm text-[#767676] leading-relaxed">
+        <article className="max-w-3xl mx-auto px-4 py-12 sm:py-16 space-y-6 text-sm text-[#1C1C1C] leading-relaxed">
           <p className="text-base text-[#1C1C1C] leading-relaxed font-normal">
             {legacy.excerpt}
           </p>
@@ -185,7 +185,7 @@ export default function ArticlePage({ params }: Props) {
             {post.title}
           </h1>
 
-          <div className="flex flex-wrap items-center gap-4 text-xs text-[#767676] pt-2">
+          <div className="flex flex-wrap items-center gap-4 text-xs text-[#1C1C1C] pt-2">
             <span>By {post.author}</span>
             <span>·</span>
             <span>{post.publishedAt}</span>
@@ -209,7 +209,7 @@ export default function ArticlePage({ params }: Props) {
       {/* Article Body (Clean, Centered, Old Layout) */}
       <article className="max-w-3xl mx-auto px-4 py-12 sm:py-16 space-y-8">
         <div
-          className="seo-article-content prose prose-zinc max-w-none text-sm text-[#767676] leading-relaxed space-y-5"
+          className="seo-article-content prose prose-zinc max-w-none text-sm text-[#1C1C1C] leading-relaxed space-y-5"
           dangerouslySetInnerHTML={{ __html: post.content }}
         />
 
@@ -228,9 +228,9 @@ export default function ArticlePage({ params }: Props) {
                 >
                   <summary className="flex items-center justify-between cursor-pointer font-semibold text-xs sm:text-sm text-[#1C1C1C] list-none select-none">
                     <span className="pr-4">{item.q}</span>
-                    <ChevronDown className="w-4 h-4 text-[#767676] group-open:rotate-180 transition-transform shrink-0" />
+                    <ChevronDown className="w-4 h-4 text-[#1C1C1C] group-open:rotate-180 transition-transform shrink-0" />
                   </summary>
-                  <p className="mt-3 text-xs sm:text-sm text-[#767676] leading-relaxed pt-2 border-t border-[#EAEAEA]">
+                  <p className="mt-3 text-xs sm:text-sm text-[#1C1C1C] leading-relaxed pt-2 border-t border-[#EAEAEA]">
                     {item.a}
                   </p>
                 </details>
@@ -241,7 +241,7 @@ export default function ArticlePage({ params }: Props) {
 
         {/* Share & Inquire Banner */}
         <div className="pt-8 border-t border-[#EBEBEB] flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="text-xs text-[#767676]">
+          <div className="text-xs text-[#1C1C1C]">
             Published by Tajmahal Products · Bhadohi, India
           </div>
 

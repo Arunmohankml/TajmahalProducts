@@ -99,7 +99,7 @@ export default function CarpetCarePage() {
                 <h3 className="text-base uppercase tracking-wider font-medium text-[#1C1C1C]">
                   {step.title}
                 </h3>
-                <p className="text-xs text-[#767676] leading-relaxed">
+                <p className="text-xs text-[#1C1C1C] leading-relaxed">
                   {step.desc}
                 </p>
               </div>

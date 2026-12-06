@@ -73,7 +73,7 @@ export const PastelAuraSection: React.FC = () => {
               Calculate your interior room's ideal living biotope
             </h2>
 
-            <p className="text-base text-zinc-600 leading-relaxed font-normal">
+            <p className="text-base text-[#1C1C1C] leading-relaxed font-normal">
               Not all plants adapt to the same light angles. Our botanical algorithm evaluates your room setting, available window exposure, and maintenance appetite to recommend a mathematically stable specimen.
             </p>
           </div>
@@ -124,7 +124,7 @@ export const PastelAuraSection: React.FC = () => {
                 <h3 className="text-xl font-bold text-zinc-900 tracking-tight">
                   Biotope Matcher
                 </h3>
-                <p className="text-xs text-zinc-500 mt-0.5">
+                <p className="text-xs text-[#1C1C1C] mt-0.5">
                   Real-time environmental calibration
                 </p>
               </div>

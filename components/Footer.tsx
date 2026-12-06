@@ -52,7 +52,7 @@ export function Footer() {
               <h4 className="text-[12.5px] font-semibold uppercase tracking-[0.2em] text-[#1C1C1C]">
                 {t("trust_delivery")}
               </h4>
-              <p className="text-xs text-zinc-500 leading-relaxed">
+              <p className="text-xs text-[#1C1C1C] leading-relaxed">
                 {t("trust_delivery_desc")}
               </p>
             </div>
@@ -69,7 +69,7 @@ export function Footer() {
               <h4 className="text-[12.5px] font-semibold uppercase tracking-[0.2em] text-[#1C1C1C]">
                 {t("trust_satisfied")}
               </h4>
-              <p className="text-xs text-zinc-500 leading-relaxed">
+              <p className="text-xs text-[#1C1C1C] leading-relaxed">
                 {t("trust_satisfied_desc")}
               </p>
             </div>
@@ -86,7 +86,7 @@ export function Footer() {
               <h4 className="text-[12.5px] font-semibold uppercase tracking-[0.2em] text-[#1C1C1C]">
                 {t("trust_support")}
               </h4>
-              <p className="text-xs text-zinc-500 leading-relaxed">
+              <p className="text-xs text-[#1C1C1C] leading-relaxed">
                 {t("trust_support_desc")}
               </p>
             </div>
@@ -103,7 +103,7 @@ export function Footer() {
               <h4 className="text-[12.5px] font-semibold uppercase tracking-[0.2em] text-[#1C1C1C]">
                 {t("trust_payments")}
               </h4>
-              <p className="text-xs text-zinc-500 leading-relaxed">
+              <p className="text-xs text-[#1C1C1C] leading-relaxed">
                 {t("trust_payments_desc")}
               </p>
             </div>
@@ -126,12 +126,12 @@ export function Footer() {
               </div>
             </Link>
 
-            <p className="text-xs text-zinc-600 leading-relaxed max-w-sm">
+            <p className="text-xs text-[#1C1C1C] leading-relaxed max-w-sm">
               {t("footer_atelier_desc")}
             </p>
 
             {/* Direct Coordinates */}
-            <div className="space-y-2.5 text-xs text-zinc-600 pt-2 border-t border-zinc-200">
+            <div className="space-y-2.5 text-xs text-[#1C1C1C] pt-2 border-t border-zinc-200">
               <div className="flex items-center space-x-2.5">
                 <MapPin className="w-3.5 h-3.5 text-[#0F2C59] flex-shrink-0" />
                 <span>{t("footer_atelier_location")}</span>
@@ -169,7 +169,7 @@ export function Footer() {
             <h3 className="text-xs font-semibold uppercase tracking-[0.24em] text-[#1C1C1C] border-b border-zinc-200 pb-2.5">
               {t("footer_col_collections")}
             </h3>
-            <ul className="space-y-2.5 text-xs text-zinc-500">
+            <ul className="space-y-2.5 text-xs text-[#1C1C1C]">
               <li>
                 <Link href="/shop?collection=mughal-super" className="hover:text-[#0F2C59] hover:translate-x-0.5 inline-block transition-all duration-200">
                   Mughal Super Fine Knots
@@ -217,7 +217,7 @@ export function Footer() {
             <h3 className="text-xs font-semibold uppercase tracking-[0.24em] text-[#1C1C1C] border-b border-zinc-200 pb-2.5">
               {t("footer_col_heritage")}
             </h3>
-            <ul className="space-y-2.5 text-xs text-zinc-500">
+            <ul className="space-y-2.5 text-xs text-[#1C1C1C]">
               <li>
                 <Link href="/about#lineage" className="hover:text-[#0F2C59] hover:translate-x-0.5 inline-block transition-all duration-200">
                   {t("nav_lineage")}
@@ -261,7 +261,7 @@ export function Footer() {
             <h3 className="text-xs font-semibold uppercase tracking-[0.24em] text-[#1C1C1C] border-b border-zinc-200 pb-2.5">
               {t("footer_col_trade")}
             </h3>
-            <p className="text-xs text-zinc-600 leading-relaxed">
+            <p className="text-xs text-[#1C1C1C] leading-relaxed">
               {t("footer_newsletter_desc")}
             </p>
 
@@ -309,7 +309,7 @@ export function Footer() {
         </div>
 
         {/* 3. Bottom Legal & Accreditation Ribbon */}
-        <div className="mt-14 pt-8 border-t border-zinc-200 flex flex-col md:flex-row items-center justify-between text-xs text-zinc-500 gap-4">
+        <div className="mt-14 pt-8 border-t border-zinc-200 flex flex-col md:flex-row items-center justify-between text-xs text-[#1C1C1C] gap-4">
           <div className="text-center md:text-left space-y-0.5">
             <div>
               © {new Date().getFullYear()} Tajmahal Products. {t("footer_rights")}
@@ -319,7 +319,7 @@ export function Footer() {
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6 text-xs text-zinc-500">
+          <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6 text-xs text-[#1C1C1C]">
             <Link href="/privacy" className="hover:text-[#0F2C59] transition-colors">
               {t("footer_privacy")}
             </Link>
