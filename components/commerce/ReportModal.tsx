@@ -91,7 +91,7 @@ const ReportModal: React.FC<ReportModalProps> = ({
       <div className="relative w-full max-w-lg bg-white border border-zinc-200/80 p-6 sm:p-8 rounded-[28px] shadow-2xl space-y-6">
         <div className="flex items-center justify-between pb-3 border-b border-zinc-100">
           <div>
-            <div className="inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded-full bg-zinc-100 text-[10px] font-bold font-mono text-zinc-700 mb-1">
+            <div className="inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded-full bg-zinc-100 text-[11.5px] font-bold font-mono text-zinc-700 mb-1">
               <span>PRIORITY DESK</span>
             </div>
             <h3 className="font-bold text-lg text-zinc-950 tracking-tight">Report Issue / Request Support</h3>

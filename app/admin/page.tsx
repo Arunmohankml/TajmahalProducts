@@ -324,27 +324,27 @@ export default function AdminProductsPage() {
                     </td>
                     <td className="py-3 px-4">
                       <div className="font-semibold text-[#0F1713] text-sm">{p.title}</div>
-                      <div className="font-mono text-[11px] text-[#C6A25E] mt-0.5">{p.order_code}</div>
+                      <div className="font-mono text-[12.5px] text-[#C6A25E] mt-0.5">{p.order_code}</div>
                       {p.is_featured && (
-                        <span className="inline-block px-1.5 py-0.5 rounded text-[10.5px] font-bold bg-[#C6A25E]/15 text-[#9E7E3C] mt-1 uppercase">
+                        <span className="inline-block px-1.5 py-0.5 rounded text-[12px] font-bold bg-[#C6A25E]/15 text-[#9E7E3C] mt-1 uppercase">
                           Featured
                         </span>
                       )}
                     </td>
                     <td className="py-3 px-4 hidden md:table-cell">
-                      <span className="px-2.5 py-1 rounded-full bg-[#1F4E3D]/10 text-[#1F4E3D] font-medium text-[11px]">
+                      <span className="px-2.5 py-1 rounded-full bg-[#1F4E3D]/10 text-[#1F4E3D] font-medium text-[12.5px]">
                         {p.collection_name}
                       </span>
                     </td>
                     <td className="py-3 px-4 hidden sm:table-cell text-[#6B6152]">
                       <div className="text-[#201C15] font-medium">{p.color}</div>
-                      <div className="text-[11px] text-[#6B6152]">{p.weave} · {p.material}</div>
+                      <div className="text-[12.5px] text-[#6B6152]">{p.weave} · {p.material}</div>
                     </td>
-                    <td className="py-3 px-4 hidden lg:table-cell text-[#6B6152] text-[11px]">
+                    <td className="py-3 px-4 hidden lg:table-cell text-[#6B6152] text-[12.5px]">
                       {p.size}
                     </td>
                     <td className="py-3 px-4">
-                      <span className="px-2 py-0.5 rounded text-[10px] font-medium bg-zinc-100 text-zinc-700">
+                      <span className="px-2 py-0.5 rounded text-[11.5px] font-medium bg-zinc-100 text-zinc-700">
                         {p.stock_status}
                       </span>
                     </td>
@@ -387,7 +387,7 @@ export default function AdminProductsPage() {
                   <h2 className="text-base sm:text-lg font-semibold text-[#1C1C1C] truncate">
                     {editingProduct.id ? "Edit Carpet Piece" : "Add Handcrafted Carpet"}
                   </h2>
-                  <p className="text-[10px] sm:text-[11px] text-[#767676] truncate font-mono">
+                  <p className="text-[11.5px] sm:text-[12.5px] text-[#767676] truncate font-mono">
                     {editingProduct.order_code || "Tajmahal Heritage Loom"}
                   </p>
                 </div>
@@ -411,7 +411,7 @@ export default function AdminProductsPage() {
                   <div className="lg:col-span-7 space-y-3 sm:space-y-3.5">
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <div>
-                        <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#1C1C1C] mb-1">
+                        <label className="block text-[12.5px] font-semibold uppercase tracking-wider text-[#1C1C1C] mb-1">
                           Carpet Piece Title *
                         </label>
                         <input
@@ -425,7 +425,7 @@ export default function AdminProductsPage() {
                       </div>
 
                       <div>
-                        <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#1C1C1C] mb-1">
+                        <label className="block text-[12.5px] font-semibold uppercase tracking-wider text-[#1C1C1C] mb-1">
                           Order Code / SKU *
                         </label>
                         <input
@@ -441,7 +441,7 @@ export default function AdminProductsPage() {
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <div>
-                        <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#1C1C1C] mb-1">
+                        <label className="block text-[12.5px] font-semibold uppercase tracking-wider text-[#1C1C1C] mb-1">
                           Collection *
                         </label>
                         <select
@@ -464,7 +464,7 @@ export default function AdminProductsPage() {
                       </div>
 
                       <div>
-                        <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#1C1C1C] mb-1">
+                        <label className="block text-[12.5px] font-semibold uppercase tracking-wider text-[#1C1C1C] mb-1">
                           Colorway *
                         </label>
                         <input
@@ -479,7 +479,7 @@ export default function AdminProductsPage() {
 
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                       <div>
-                        <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#1C1C1C] mb-1">
+                        <label className="block text-[12.5px] font-semibold uppercase tracking-wider text-[#1C1C1C] mb-1">
                           Weave Technique
                         </label>
                         <input
@@ -492,7 +492,7 @@ export default function AdminProductsPage() {
                       </div>
 
                       <div>
-                        <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#1C1C1C] mb-1">
+                        <label className="block text-[12.5px] font-semibold uppercase tracking-wider text-[#1C1C1C] mb-1">
                           Material
                         </label>
                         <input
@@ -505,7 +505,7 @@ export default function AdminProductsPage() {
                       </div>
 
                       <div>
-                        <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#1C1C1C] mb-1">
+                        <label className="block text-[12.5px] font-semibold uppercase tracking-wider text-[#1C1C1C] mb-1">
                           Standard Sizes
                         </label>
                         <input
@@ -519,7 +519,7 @@ export default function AdminProductsPage() {
                     </div>
 
                     <div>
-                      <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#1C1C1C] mb-1">
+                      <label className="block text-[12.5px] font-semibold uppercase tracking-wider text-[#1C1C1C] mb-1">
                         Description & Craft Notes
                       </label>
                       <textarea
@@ -547,7 +547,7 @@ export default function AdminProductsPage() {
                   {/* Right Column: Imagery & Visual Asset Management (5 cols) */}
                   <div className="lg:col-span-5 space-y-3 bg-zinc-50/70 p-3.5 sm:p-4 rounded-xl border border-zinc-200">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#1C1C1C]">
+                      <label className="block text-[12.5px] font-semibold uppercase tracking-wider text-[#1C1C1C]">
                         Carpet Imagery *
                       </label>
 
@@ -556,7 +556,7 @@ export default function AdminProductsPage() {
                         <button
                           type="button"
                           onClick={() => setImageInputMode("upload")}
-                          className={`relative z-10 px-3 py-1 text-[10.5px] font-semibold rounded-full transition-colors duration-200 flex items-center space-x-1.5 ${
+                          className={`relative z-10 px-3 py-1 text-[12px] font-semibold rounded-full transition-colors duration-200 flex items-center space-x-1.5 ${
                             imageInputMode === "upload" ? "text-white" : "text-zinc-600 hover:text-zinc-900"
                           }`}
                         >
@@ -567,7 +567,7 @@ export default function AdminProductsPage() {
                         <button
                           type="button"
                           onClick={() => setImageInputMode("url")}
-                          className={`relative z-10 px-3 py-1 text-[10.5px] font-semibold rounded-full transition-colors duration-200 flex items-center space-x-1.5 ${
+                          className={`relative z-10 px-3 py-1 text-[12px] font-semibold rounded-full transition-colors duration-200 flex items-center space-x-1.5 ${
                             imageInputMode === "url" ? "text-white" : "text-zinc-600 hover:text-zinc-900"
                           }`}
                         >
@@ -639,11 +639,11 @@ export default function AdminProductsPage() {
                                   />
                                 </div>
                                 <div className="space-y-1 w-full">
-                                  <div className="inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800">
+                                  <div className="inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full text-[12.5px] font-semibold bg-emerald-100 text-emerald-800">
                                     <Check className="w-2.5 h-2.5" />
                                     <span>Image Attached & Ready</span>
                                   </div>
-                                  <p className="text-[11px] text-[#1C1C1C] font-semibold truncate">
+                                  <p className="text-[12.5px] text-[#1C1C1C] font-semibold truncate">
                                     Attached from device storage / camera
                                   </p>
                                   <div className="pt-1 flex justify-center gap-2">
@@ -679,11 +679,11 @@ export default function AdminProductsPage() {
                                   <p className="text-xs font-semibold text-[#1C1C1C]">
                                     Tap to choose photo or drag & drop image here
                                   </p>
-                                  <p className="text-[10px] text-[#767676]">
+                                  <p className="text-[11.5px] text-[#767676]">
                                     Supports camera capture, JPG, PNG & WEBP
                                   </p>
                                 </div>
-                                <span className="inline-block mt-1 px-3 py-1.5 rounded-md text-[10.5px] font-semibold bg-[#0F2C59] text-white shadow-xs">
+                                <span className="inline-block mt-1 px-3 py-1.5 rounded-md text-[12px] font-semibold bg-[#0F2C59] text-white shadow-xs">
                                   Choose from Device
                                 </span>
                               </div>
@@ -714,7 +714,7 @@ export default function AdminProductsPage() {
                               </div>
                             )}
                           </div>
-                          <p className="text-[10.5px] text-[#767676]">
+                          <p className="text-[12px] text-[#767676]">
                             Enter a relative image path (/hmc_assets/...) or an external HTTPS URL.
                           </p>
                         </motion.div>

@@ -130,12 +130,12 @@ export default function AdminInquiriesPage() {
                   <tr key={inq.id} className="hover:bg-[#F7F1E1]/40 transition-colors">
                     <td className="py-3 px-4">
                       <div className="font-semibold text-[#0F1713] text-sm">{inq.clientName}</div>
-                      <div className="flex items-center space-x-1.5 text-[11px] text-[#6B6152] mt-0.5">
+                      <div className="flex items-center space-x-1.5 text-[12.5px] text-[#6B6152] mt-0.5">
                         <Mail className="w-3 h-3 text-[#C6A25E]" />
                         <span>{inq.email}</span>
                       </div>
                       {inq.phone && (
-                        <div className="flex items-center space-x-1.5 text-[11px] text-[#6B6152]">
+                        <div className="flex items-center space-x-1.5 text-[12.5px] text-[#6B6152]">
                           <Phone className="w-3 h-3 text-[#C6A25E]" />
                           <span>{inq.phone}</span>
                         </div>
@@ -144,8 +144,8 @@ export default function AdminInquiriesPage() {
 
                     <td className="py-3 px-4">
                       <div className="font-medium text-[#0F1713]">{inq.productTitle}</div>
-                      <div className="font-mono text-[11px] text-[#C6A25E]">{inq.productCode}</div>
-                      <div className="text-[10px] text-[#6B6152]">{inq.collectionName}</div>
+                      <div className="font-mono text-[12.5px] text-[#C6A25E]">{inq.productCode}</div>
+                      <div className="text-[11.5px] text-[#6B6152]">{inq.collectionName}</div>
                     </td>
 
                     <td className="py-3 px-4 hidden md:table-cell text-[#6B6152]">
@@ -160,7 +160,7 @@ export default function AdminInquiriesPage() {
                       <select
                         value={inq.status}
                         onChange={(e) => handleUpdateStatus(inq.id, e.target.value as ClientInquiry["status"])}
-                        className={`px-2 py-1 rounded text-[11px] font-medium border ${
+                        className={`px-2 py-1 rounded text-[12.5px] font-medium border ${
                           inq.status === "new"
                             ? "bg-amber-50 text-amber-800 border-amber-300"
                             : inq.status === "quoted"

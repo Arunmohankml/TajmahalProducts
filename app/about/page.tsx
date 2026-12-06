@@ -23,7 +23,7 @@ export default function AboutPage() {
       {/* Top Banner / Breadcrumb Header */}
       <section className="relative bg-[#F8F9FA] border-b border-[#EBEBEB] py-14 sm:py-20 text-center overflow-hidden">
         <div className="max-w-4xl mx-auto px-4 space-y-3 relative z-10">
-          <div className="text-[10px] sm:text-[11px] font-semibold tracking-[0.25em] uppercase text-[#0F2C59]">
+          <div className="text-[11.5px] sm:text-[12.5px] font-semibold tracking-[0.25em] uppercase text-[#0F2C59]">
             Since 1967 · Bhadohi, India
           </div>
           <h1 className="text-3xl sm:text-5xl font-normal uppercase tracking-[0.2em] text-[#1C1C1C]">
@@ -74,7 +74,7 @@ export default function AboutPage() {
             {/* Right Column: Editorial Paragraphs & Lineage Milestones */}
             <div className="lg:col-span-6 space-y-6">
               <div className="space-y-2">
-                <div className="text-[11px] uppercase tracking-[0.28em] text-[#0F2C59] font-semibold">
+                <div className="text-[12.5px] uppercase tracking-[0.28em] text-[#0F2C59] font-semibold">
                   Generational Mastery,
                 </div>
                 <h2 className="text-3xl sm:text-4xl lg:text-5xl font-normal uppercase tracking-[0.16em] text-[#1C1C1C] leading-[1.15]">
@@ -89,7 +89,7 @@ export default function AboutPage() {
               {/* Lineage & Milestones - Replacing Boring Boxes with Refined Architectural Typography */}
               <div className="grid grid-cols-2 gap-x-6 sm:gap-x-8 gap-y-5 pt-4 border-t border-[#EBEBEB]">
                 <div className="space-y-1">
-                  <div className="text-[11px] uppercase tracking-[0.22em] text-[#0F2C59] font-semibold">
+                  <div className="text-[12.5px] uppercase tracking-[0.22em] text-[#0F2C59] font-semibold">
                     Lineage
                   </div>
                   <div className="text-2xl sm:text-3xl font-normal text-[#1C1C1C] tracking-wide">
@@ -101,7 +101,7 @@ export default function AboutPage() {
                 </div>
 
                 <div className="space-y-1">
-                  <div className="text-[11px] uppercase tracking-[0.22em] text-[#0F2C59] font-semibold">
+                  <div className="text-[12.5px] uppercase tracking-[0.22em] text-[#0F2C59] font-semibold">
                     Established
                   </div>
                   <div className="text-2xl sm:text-3xl font-normal text-[#1C1C1C] tracking-wide">
@@ -113,7 +113,7 @@ export default function AboutPage() {
                 </div>
 
                 <div className="space-y-1">
-                  <div className="text-[11px] uppercase tracking-[0.22em] text-[#0F2C59] font-semibold">
+                  <div className="text-[12.5px] uppercase tracking-[0.22em] text-[#0F2C59] font-semibold">
                     Status
                   </div>
                   <div className="text-2xl sm:text-3xl font-normal text-[#1C1C1C] tracking-wide">
@@ -125,7 +125,7 @@ export default function AboutPage() {
                 </div>
 
                 <div className="space-y-1">
-                  <div className="text-[11px] uppercase tracking-[0.22em] text-[#0F2C59] font-semibold">
+                  <div className="text-[12.5px] uppercase tracking-[0.22em] text-[#0F2C59] font-semibold">
                     Presence
                   </div>
                   <div className="text-2xl sm:text-3xl font-normal text-[#1C1C1C] tracking-wide">
@@ -166,7 +166,7 @@ export default function AboutPage() {
                   <div className="text-sm font-semibold uppercase tracking-wider text-[#1C1C1C]">
                     Late Haji Jalil Ahmad Ansari
                   </div>
-                  <div className="text-[10px] uppercase tracking-[0.2em] text-[#0F2C59] font-medium mt-0.5">
+                  <div className="text-[11.5px] uppercase tracking-[0.2em] text-[#0F2C59] font-medium mt-0.5">
                     Founder & Master Craftsman
                   </div>
                 </div>
@@ -174,7 +174,7 @@ export default function AboutPage() {
             </div>
 
             <div className="md:col-span-7 space-y-5">
-              <div className="text-[10px] sm:text-[11px] font-semibold tracking-[0.25em] uppercase text-[#0F2C59]">
+              <div className="text-[11.5px] sm:text-[12.5px] font-semibold tracking-[0.25em] uppercase text-[#0F2C59]">
                 The Visionary Founder
               </div>
               <h2 className="text-2xl sm:text-4xl font-normal uppercase tracking-[0.14em] text-[#1C1C1C] leading-tight">
@@ -220,7 +220,7 @@ export default function AboutPage() {
         {/* Storytelling Image Grid */}
         <section id="artisans" className="space-y-10 scroll-mt-24">
           <div className="text-center max-w-2xl mx-auto space-y-2">
-            <div className="text-[10px] uppercase tracking-[0.25em] text-[#0F2C59] font-semibold">
+            <div className="text-[11.5px] uppercase tracking-[0.25em] text-[#0F2C59] font-semibold">
               Atelier Life & Community
             </div>
             <h2 className="text-2xl sm:text-4xl font-normal uppercase tracking-[0.14em] text-[#1C1C1C]">
@@ -285,7 +285,7 @@ export default function AboutPage() {
         {/* Guiding Pillars - Flowing Editorial Style */}
         <section id="pillars" className="text-center max-w-4xl mx-auto space-y-6 sm:space-y-8 py-8 sm:py-14 scroll-mt-24">
           <div className="space-y-2">
-            <div className="text-[10px] uppercase tracking-[0.25em] text-[#0F2C59] font-semibold">
+            <div className="text-[11.5px] uppercase tracking-[0.25em] text-[#0F2C59] font-semibold">
               Foundational Principles · Bhadohi, India
             </div>
             <h2 className="text-2xl sm:text-4xl font-normal uppercase tracking-[0.16em] text-[#1C1C1C]">
@@ -303,7 +303,7 @@ export default function AboutPage() {
         {/* Global Export Call to Action */}
         <section id="commissions" className="bg-[#1C1C1C] text-white p-8 sm:p-14 text-center space-y-6 scroll-mt-24">
           <div className="max-w-2xl mx-auto space-y-3">
-            <div className="text-[10px] uppercase tracking-[0.25em] text-[#E8D39D] font-semibold">
+            <div className="text-[11.5px] uppercase tracking-[0.25em] text-[#E8D39D] font-semibold">
               Trade & Private Commissions
             </div>
             <h2 className="text-2xl sm:text-4xl font-normal uppercase tracking-[0.16em]">

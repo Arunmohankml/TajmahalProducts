@@ -66,7 +66,7 @@ export default function HomePage() {
 
         <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 text-center text-white space-y-7">
           <div className="space-y-3.5 max-w-4xl mx-auto">
-            <div className="text-[11px] sm:text-xs font-medium uppercase tracking-[0.28em] text-[#E8D39D]">
+            <div className="text-[12.5px] sm:text-xs font-medium uppercase tracking-[0.28em] text-[#E8D39D]">
               {t("hero_tag")}
             </div>
 
@@ -93,7 +93,7 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           {/* Eyebrow Header: The Atelier Chronicles */}
           <div className="text-center space-y-1.5">
-            <div className="text-[10px] sm:text-[11px] uppercase tracking-[0.28em] text-[#0F2C59] font-semibold">
+            <div className="text-[11.5px] sm:text-[12.5px] uppercase tracking-[0.28em] text-[#0F2C59] font-semibold">
               The Genesis of Every Rug
             </div>
             <h2 className="text-xl sm:text-2xl font-normal uppercase tracking-[0.18em] text-[#1C1C1C]">
@@ -147,8 +147,8 @@ export default function HomePage() {
           {/* 3 Columns of Storytelling Text */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 sm:gap-12 pt-4 max-w-6xl mx-auto">
             <div className="space-y-2 text-center md:text-left">
-              <div className="text-xs uppercase tracking-[0.2em] font-semibold text-[#0F2C59]">
-                01 · High-Altitude Fleece Grading
+              <div className="text-xs uppercase tracking-[0.2em] font-semibold text-[#1C1C1C]">
+                High-Altitude Fleece Grading
               </div>
               <p className="text-xs text-[#767676] leading-relaxed">
                 Hand-sorting raw mountain fleece rich in natural lanolin, ensuring our spun yarns offer inherent soil resilience and a supple, velvet touch.
@@ -156,8 +156,8 @@ export default function HomePage() {
             </div>
 
             <div className="space-y-2 text-center md:text-left">
-              <div className="text-xs uppercase tracking-[0.2em] font-semibold text-[#0F2C59]">
-                02 · Knot Density & Talim Chants
+              <div className="text-xs uppercase tracking-[0.2em] font-semibold text-[#1C1C1C]">
+                Knot Density & Talim Chants
               </div>
               <p className="text-xs text-[#767676] leading-relaxed">
                 Guided by the melodic recitation of the Talim, master artisans hand-tie up to 400 Persian knots per square inch on upright timber looms.
@@ -165,8 +165,8 @@ export default function HomePage() {
             </div>
 
             <div className="space-y-2 text-center md:text-left">
-              <div className="text-xs uppercase tracking-[0.2em] font-semibold text-[#0F2C59]">
-                03 · Botanical Wash & Sun Oxidation
+              <div className="text-xs uppercase tracking-[0.2em] font-semibold text-[#1C1C1C]">
+                Botanical Wash & Sun Oxidation
               </div>
               <p className="text-xs text-[#767676] leading-relaxed">
                 Conditioned in botanical herb baths and cured under the open Bhadohi sun, producing an organic patina that enriches over decades of living.
@@ -179,21 +179,9 @@ export default function HomePage() {
       {/* =========================================================================
           3. ARTISANAL MASTERY & LOOM HERITAGE BANNER
          ========================================================================= */}
-      <section className="py-12 sm:py-16 bg-[#F8F9FA]">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-3.5 mb-10 sm:mb-12">
-          <div className="text-[10px] sm:text-[11px] uppercase tracking-[0.28em] text-[#0F2C59] font-semibold">
-            The Philosophy of Authentic Craft
-          </div>
-          <h2 className="text-lg sm:text-2xl md:text-3xl font-normal uppercase tracking-[0.10em] sm:tracking-[0.14em] text-[#1C1C1C] sm:whitespace-nowrap">
-            Distinct by Nature · Mastered by Hand
-          </h2>
-          <p className="text-xs sm:text-sm text-[#767676] max-w-3xl mx-auto leading-relaxed">
-            In a world of mass mechanical production, true luxury resides in human patience and generational artistry. In the organic shifts of vegetal abrash, the rhythmic precision of the master weaver&apos;s fingers, and the rich lanolin of mountain wool lies the irreplaceable character of every Tajmahal creation.
-          </p>
-        </div>
-
+      <section>
         {/* Master Artisan Banner (Elevated Architectural Luxury Showcase with Original Photography) */}
-        <div className="relative w-full min-h-[640px] sm:min-h-[740px] lg:min-h-[820px] flex items-center justify-center overflow-hidden bg-[#1C1C1C]">
+        <div className="relative w-full min-h-[580px] sm:min-h-[650px] lg:min-h-[700px] flex items-center justify-center overflow-hidden bg-[#1C1C1C]">
           <img
             src="/images/site/tajmahal_master_loom.jpg"
             alt="Master craftsman hand-knotting traditional rug on vertical loom in Bhadohi"
@@ -202,8 +190,8 @@ export default function HomePage() {
           {/* Dual-layered cinematic vignette for depth and high text legibility */}
           <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/50 to-black/35" />
 
-          <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-white space-y-8 sm:space-y-10 pt-16 sm:pt-20 lg:pt-24 pb-14 sm:pb-18 lg:pb-20">
-            <div className="space-y-3.5 max-w-4xl mx-auto">
+          <div className="relative z-10 w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-white py-16 sm:py-20 flex flex-col items-center">
+            <div className="space-y-4 max-w-4xl mx-auto">
               <h3 className="text-xl sm:text-3xl md:text-4xl lg:text-5xl font-normal uppercase tracking-[0.08em] sm:tracking-[0.14em] text-white leading-tight sm:leading-[1.25]">
                 <span className="block">Generational Artistry</span>
                 <span className="block">in Every Hand-Tied Knot</span>
@@ -214,38 +202,38 @@ export default function HomePage() {
             </div>
 
             {/* Action Buttons */}
-            <div className="pt-2 flex flex-wrap items-center justify-center gap-4">
+            <div className="mt-8 sm:mt-10 flex flex-wrap items-center justify-center gap-4">
               <Link
                 href="/founder"
-                className="px-8 sm:px-9 py-3.5 bg-white hover:bg-zinc-100 text-[#1C1C1C] text-xs font-semibold uppercase tracking-[0.2em] shadow-xl transition-all duration-200"
+                className="btn-fill-white-to-stroke px-8 sm:px-9 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] shadow-xl inline-block"
               >
                 Discover Founder Lineage
               </Link>
               <Link
                 href="/shop"
-                className="px-8 sm:px-9 py-3.5 border border-white/40 hover:border-white text-white hover:bg-white/10 text-xs font-semibold uppercase tracking-[0.2em] transition-all duration-200 backdrop-blur-sm"
+                className="btn-stroke-white px-8 sm:px-9 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] backdrop-blur-sm inline-block"
               >
                 Browse Masterpieces
               </Link>
             </div>
 
-            {/* Refined Architectural Stats Ribbon shifted down for spacious gap between rows */}
-            <div className="!mt-14 sm:!mt-20 lg:!mt-24 pt-10 sm:pt-12 border-t border-white/15 grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-8 max-w-3xl mx-auto text-center">
-              <div>
+            {/* Refined Architectural Stats Ribbon with balanced vertical spacing above and below divider */}
+            <div className="w-full max-w-4xl mx-auto mt-10 sm:mt-12 pt-10 sm:pt-12 border-t border-white/20 grid grid-cols-2 sm:grid-cols-4 gap-y-8 gap-x-6 sm:gap-x-10 text-center items-start">
+              <div className="flex flex-col items-center">
                 <div className="text-xl sm:text-2xl font-normal text-white tracking-wider">1967</div>
-                <div className="text-[11px] uppercase tracking-[0.18em] text-zinc-300 mt-1 font-medium">Established Lineage</div>
+                <div className="text-[12.5px] uppercase tracking-[0.16em] text-zinc-300 mt-1.5 font-medium">Established Lineage</div>
               </div>
-              <div>
+              <div className="flex flex-col items-center">
                 <div className="text-xl sm:text-2xl font-normal text-white tracking-wider">100%</div>
-                <div className="text-[11px] uppercase tracking-[0.18em] text-zinc-300 mt-1 font-medium">Hand-Knotted & Tufted</div>
+                <div className="text-[12.5px] uppercase tracking-[0.16em] text-zinc-300 mt-1.5 font-medium">Hand-Knotted &amp; Tufted</div>
               </div>
-              <div>
+              <div className="flex flex-col items-center">
                 <div className="text-xl sm:text-2xl font-normal text-white tracking-wider">Star</div>
-                <div className="text-[11px] uppercase tracking-[0.18em] text-zinc-300 mt-1 font-medium">Govt Export House</div>
+                <div className="text-[12.5px] uppercase tracking-[0.16em] text-zinc-300 mt-1.5 font-medium">Govt Export House</div>
               </div>
-              <div>
+              <div className="flex flex-col items-center">
                 <div className="text-xl sm:text-2xl font-normal text-white tracking-wider">Label STEP</div>
-                <div className="text-[11px] uppercase tracking-[0.18em] text-zinc-300 mt-1 font-medium">Ethical Fair Trade</div>
+                <div className="text-[12.5px] uppercase tracking-[0.16em] text-zinc-300 mt-1.5 font-medium">Ethical Fair Trade</div>
               </div>
             </div>
           </div>
@@ -259,7 +247,7 @@ export default function HomePage() {
         <div className="max-w-[1620px] mx-auto px-4 sm:px-8 lg:px-12 space-y-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#EBEBEB] pb-6">
             <div>
-              <div className="text-[11px] uppercase tracking-[0.22em] text-[#0F2C59] font-semibold">
+              <div className="text-[12.5px] uppercase tracking-[0.22em] text-[#0F2C59] font-semibold">
                 Curated Heirloom Pieces
               </div>
               <h2 className="text-2xl sm:text-3xl font-normal uppercase tracking-[0.16em] text-[#1C1C1C] mt-1">
@@ -345,17 +333,17 @@ export default function HomePage() {
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-10 items-center">
             <div className="md:col-span-5 text-center">
-              <div className="max-w-xs mx-auto border border-[#EBEBEB] bg-white p-3 shadow-md">
+              <div className="w-full max-w-[340px] sm:max-w-[380px] mx-auto">
                 <img
                   src="/images/site/Late_Haji_Jalil_Ahmad_Ansari__found.jpg"
                   alt="Late Haji Jalil Ahmad Ansari"
-                  className="w-full h-auto object-cover"
+                  className="w-full h-auto object-cover shadow-md"
                 />
-                <div className="pt-3 pb-1 text-center">
+                <div className="pt-3.5 text-center">
                   <div className="text-xs uppercase tracking-[0.16em] font-semibold text-[#1C1C1C]">
                     Late Haji Jalil Ahmad Ansari
                   </div>
-                  <div className="text-[10px] uppercase tracking-widest text-[#0F2C59] font-medium">
+                  <div className="text-[11.5px] uppercase tracking-widest text-[#0F2C59] font-medium">
                     Founder & Master Craftsman · Bhadohi
                   </div>
                 </div>
@@ -436,17 +424,17 @@ export default function HomePage() {
                 </Link>
 
                 <div className="pt-4 space-y-2">
-                  <div className="text-[10.5px] uppercase tracking-[0.20em] text-[#8C8C8C] font-normal">
+                  <div className="text-[12px] uppercase tracking-[0.20em] text-[#8C8C8C] font-normal">
                     {blog.category}
                   </div>
 
                   <Link href={`/news/${blog.slug}`} className="block">
-                    <h3 className="text-sm sm:text-[15px] font-normal uppercase tracking-[0.11em] text-[#1C1C1C] group-hover:text-[#0F2C59] transition-colors leading-relaxed">
+                    <h3 className="text-sm sm:text-[16.5px] font-normal uppercase tracking-[0.11em] text-[#1C1C1C] group-hover:text-[#0F2C59] transition-colors leading-relaxed">
                       {blog.title}
                     </h3>
                   </Link>
 
-                  <p className="text-xs sm:text-[13px] text-[#767676] leading-relaxed line-clamp-3 font-normal">
+                  <p className="text-xs sm:text-[14.5px] text-[#767676] leading-relaxed line-clamp-3 font-normal">
                     {blog.metaDescription}
                   </p>
 
@@ -511,7 +499,7 @@ export default function HomePage() {
                 </div>
                 <div>
                   <h4 className="text-xs font-semibold text-[#1C1C1C] uppercase tracking-wider">{c.name}</h4>
-                  <p className="text-[10px] text-[#767676] mt-0.5">{c.subtitle}</p>
+                  <p className="text-[11.5px] text-[#767676] mt-0.5">{c.subtitle}</p>
                 </div>
               </div>
             ))}

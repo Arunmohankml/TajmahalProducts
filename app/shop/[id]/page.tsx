@@ -141,7 +141,7 @@ export default function CarpetDetailPage() {
             <span>Back to All Collections</span>
           </Link>
 
-          <div className="text-[11px] uppercase tracking-widest text-[#0F2C59] font-mono">
+          <div className="text-[12.5px] uppercase tracking-widest text-[#0F2C59] font-mono">
             {product.order_code}
           </div>
         </div>
@@ -163,13 +163,13 @@ export default function CarpetDetailPage() {
                 alt={product.title}
                 className="w-full h-full object-cover object-center pointer-events-none select-none"
               />
-              <div className="absolute top-4 left-4 bg-white/95 px-3 py-1 text-[10.5px] uppercase font-semibold tracking-wider text-[#0F2C59] border border-zinc-200 pointer-events-none">
+              <div className="absolute top-4 left-4 bg-white/95 px-3 py-1 text-[12px] uppercase font-semibold tracking-wider text-[#0F2C59] border border-zinc-200 pointer-events-none">
                 {product.collection_name} Collection
               </div>
 
               {/* Amazon Zoom Hint Badge (hidden on mobile screen) */}
               {!zoomActive && (
-                <div className="hidden md:flex absolute bottom-3 right-3 bg-white/95 backdrop-blur-sm px-2.5 py-1 text-[10px] uppercase font-semibold tracking-wider text-[#1C1C1C] border border-zinc-200 items-center space-x-1.5 shadow-sm pointer-events-none">
+                <div className="hidden md:flex absolute bottom-3 right-3 bg-white/95 backdrop-blur-sm px-2.5 py-1 text-[11.5px] uppercase font-semibold tracking-wider text-[#1C1C1C] border border-zinc-200 items-center space-x-1.5 shadow-sm pointer-events-none">
                   <ZoomIn className="w-3.5 h-3.5 text-[#0F2C59]" />
                   <span>Hover to Zoom Weave</span>
                 </div>
@@ -200,7 +200,7 @@ export default function CarpetDetailPage() {
                     }}
                   />
                   <div className="absolute inset-0 rounded-full border border-white/40 pointer-events-none" />
-                  <div className="absolute bottom-2.5 left-1/2 -translate-x-1/2 bg-black/85 text-white text-[10.5px] uppercase tracking-wider px-2.5 py-0.5 rounded-full font-mono backdrop-blur-sm pointer-events-none shadow">
+                  <div className="absolute bottom-2.5 left-1/2 -translate-x-1/2 bg-black/85 text-white text-[12px] uppercase tracking-wider px-2.5 py-0.5 rounded-full font-mono backdrop-blur-sm pointer-events-none shadow">
                     2.6× Weave Zoom
                   </div>
                 </div>
@@ -227,7 +227,7 @@ export default function CarpetDetailPage() {
                 Price on Request
               </div>
 
-              <p className="text-sm sm:text-[15px] text-[#4A4A4A] leading-relaxed pt-2">
+              <p className="text-sm sm:text-[16.5px] text-[#4A4A4A] leading-relaxed pt-2">
                 {product.description}
               </p>
             </div>

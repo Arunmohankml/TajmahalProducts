@@ -84,7 +84,7 @@ export default function FounderBiographyPage() {
       <section className="relative bg-[#F8F9FA] border-b border-[#EBEBEB] pt-8 sm:pt-10 pb-12 sm:pb-16 text-center overflow-hidden">
         <div className="max-w-4xl mx-auto px-4 space-y-4 relative z-10">
           {/* Breadcrumbs */}
-          <div className="flex items-center justify-center space-x-2 text-[10.5px] uppercase tracking-[0.2em] text-[#767676] pb-1">
+          <div className="flex items-center justify-center space-x-2 text-[12px] uppercase tracking-[0.2em] text-[#767676] pb-1">
             <Link href="/" className="hover:text-[#1C1C1C] transition-colors">
               Home
             </Link>
@@ -127,15 +127,15 @@ export default function FounderBiographyPage() {
                   <div className="text-sm font-semibold uppercase tracking-[0.14em] text-[#1C1C1C]">
                     Late Haji Jalil Ahmad Ansari
                   </div>
-                  <div className="text-[10px] uppercase tracking-[0.22em] text-[#0F2C59] font-medium">
+                  <div className="text-[11.5px] uppercase tracking-[0.22em] text-[#0F2C59] font-medium">
                     Master Craftsman & Founder · Tajmahal Products
                   </div>
-                  <p className="text-[11px] text-[#767676] font-mono pt-1">
+                  <p className="text-[12.5px] text-[#767676] font-mono pt-1">
                     Bhadohi, Uttar Pradesh, India
                   </p>
                 </div>
 
-                <div className="mt-3 pt-3 border-t border-[#EBEBEB] grid grid-cols-2 gap-2 text-center text-[10.5px] uppercase tracking-wider text-[#767676]">
+                <div className="mt-3 pt-3 border-t border-[#EBEBEB] grid grid-cols-2 gap-2 text-center text-[12px] uppercase tracking-wider text-[#767676]">
                   <div className="p-2 bg-[#F8F9FA]">
                     <span className="block font-semibold text-[#1C1C1C]">6th Gen</span>
                     <span>Lineage</span>
@@ -151,7 +151,7 @@ export default function FounderBiographyPage() {
             {/* Right Column: In-depth Biography & Technical Mastery */}
             <div className="lg:col-span-7 space-y-8">
               <div className="space-y-3">
-                <div className="text-[10px] sm:text-[11px] font-semibold tracking-[0.25em] uppercase text-[#0F2C59]">
+                <div className="text-[11.5px] sm:text-[12.5px] font-semibold tracking-[0.25em] uppercase text-[#0F2C59]">
                   Biographical Memoir
                 </div>
                 <h2 className="text-2xl sm:text-4xl font-normal uppercase tracking-[0.14em] text-[#1C1C1C] leading-snug">
@@ -177,7 +177,7 @@ export default function FounderBiographyPage() {
                 <blockquote className="text-sm sm:text-base italic text-[#1C1C1C] font-serif leading-relaxed">
                   &ldquo;A genuine handmade rug is not manufactured. It is grown row by row through human devotion. When you walk upon a hand-knotted carpet, you are walking upon months of someone&apos;s life, patience, and ancestral memory.&rdquo;
                 </blockquote>
-                <div className="text-[11px] uppercase tracking-wider font-semibold text-[#0F2C59]">
+                <div className="text-[12.5px] uppercase tracking-wider font-semibold text-[#0F2C59]">
                   Late Haji Jalil Ahmad Ansari · Founding Credo
                 </div>
               </div>
@@ -197,13 +197,13 @@ export default function FounderBiographyPage() {
                       key={cs.step}
                       className="p-4 bg-white border border-[#EBEBEB] hover:border-[#0F2C59]/40 transition-colors space-y-1.5"
                     >
-                      <div className="text-[11px] font-mono font-semibold text-[#0F2C59]">
+                      <div className="text-[12.5px] font-mono font-semibold text-[#0F2C59]">
                         Stage {cs.step}
                       </div>
                       <h4 className="text-xs font-semibold uppercase tracking-wider text-[#1C1C1C]">
                         {cs.title}
                       </h4>
-                      <p className="text-[11.5px] text-[#767676] leading-relaxed">
+                      <p className="text-[13px] text-[#767676] leading-relaxed">
                         {cs.text}
                       </p>
                     </div>
@@ -248,7 +248,7 @@ export default function FounderBiographyPage() {
                 {/* Centered Content */}
                 <div className="relative z-10 flex flex-col items-center justify-center space-y-4 max-w-sm mx-auto">
                   {/* Period Badge */}
-                  <span className="inline-block px-3.5 py-1 bg-black/40 backdrop-blur-md border border-white/30 text-[10px] font-semibold uppercase tracking-[0.22em] text-white shadow-sm">
+                  <span className="inline-block px-3.5 py-1 bg-black/40 backdrop-blur-md border border-white/30 text-[11.5px] font-semibold uppercase tracking-[0.22em] text-white shadow-sm">
                     {role.period}
                   </span>
 
@@ -258,7 +258,7 @@ export default function FounderBiographyPage() {
                   </h3>
 
                   {/* Organization */}
-                  <div className="text-xs sm:text-[13px] font-medium tracking-wide text-[#F3E5AB] drop-shadow-sm">
+                  <div className="text-xs sm:text-[14.5px] font-medium tracking-wide text-[#F3E5AB] drop-shadow-sm">
                     {role.organization}
                   </div>
 
@@ -266,7 +266,7 @@ export default function FounderBiographyPage() {
                   <div className="w-12 h-px bg-white/30 my-1" />
 
                   {/* Description */}
-                  <p className="text-xs sm:text-[12.5px] text-zinc-100 leading-relaxed font-normal pt-1 drop-shadow-sm">
+                  <p className="text-xs sm:text-[14.5px] text-zinc-100 leading-relaxed font-normal pt-1 drop-shadow-sm">
                     {role.description}
                   </p>
                 </div>
@@ -283,7 +283,7 @@ export default function FounderBiographyPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-6 space-y-5">
-              <div className="text-[10px] sm:text-[11px] font-semibold tracking-[0.25em] uppercase text-[#0F2C59]">
+              <div className="text-[11.5px] sm:text-[12.5px] font-semibold tracking-[0.25em] uppercase text-[#0F2C59]">
                 The Living Heritage
               </div>
               <h2 className="text-2xl sm:text-4xl font-normal uppercase tracking-[0.14em] text-[#1C1C1C] leading-tight">

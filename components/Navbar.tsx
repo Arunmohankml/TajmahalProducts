@@ -142,7 +142,7 @@ export function Navbar() {
 
         {/* Center: Desktop Navigation */}
         <nav
-          className={`hidden lg:flex items-center space-x-8 text-[11.5px] font-medium uppercase tracking-[0.18em] transition-colors ${
+          className={`hidden lg:flex items-center space-x-8 text-[13px] font-medium uppercase tracking-[0.18em] transition-colors ${
             isTransparent ? "text-white" : "text-[#1C1C1C]"
           }`}
           onMouseLeave={() => setHoveredNav(null)}
@@ -311,7 +311,7 @@ export function Navbar() {
               aria-expanded={langOpen}
             >
               <Globe className={`w-3.5 h-3.5 stroke-[1.8] flex-shrink-0 ${isTransparent ? "text-white" : "text-[#0F2C59]"}`} />
-              <span className="font-semibold uppercase text-[11px] tracking-wider leading-none">
+              <span className="font-semibold uppercase text-[12.5px] tracking-wider leading-none">
                 {currentOption.code}
               </span>
               <ChevronDown
@@ -332,7 +332,7 @@ export function Navbar() {
                   className="absolute top-full right-0 mt-2 w-56 bg-white text-[#1C1C1C] border border-[#EBEBEB] shadow-2xl rounded-xl py-2 z-50 overflow-hidden"
                 >
                 <div className="flex items-center justify-between px-3.5 py-1.5 border-b border-zinc-100 mb-1">
-                  <span className="text-[10px] uppercase font-semibold text-[#767676] tracking-wider">
+                  <span className="text-[11.5px] uppercase font-semibold text-[#767676] tracking-wider">
                     Select Language
                   </span>
                   <Globe className="w-3.5 h-3.5 text-[#767676]" />
@@ -366,7 +366,7 @@ export function Navbar() {
                           <div className="truncate">
                             <span className="font-medium">{lang.nativeName}</span>
                             {lang.label !== lang.nativeName && (
-                              <span className="text-[10px] text-[#767676] ml-1.5 font-normal">
+                              <span className="text-[11.5px] text-[#767676] ml-1.5 font-normal">
                                 ({lang.label})
                               </span>
                             )}
@@ -459,7 +459,7 @@ export function Navbar() {
             <div className="col-span-8 grid grid-cols-3 gap-8">
               {/* Column 1: Heritage & Lineage */}
               <div className="space-y-4">
-                <div className="text-[10px] uppercase font-bold tracking-[0.24em] text-[#0F2C59] pb-2 border-b border-zinc-100">
+                <div className="text-[11.5px] uppercase font-bold tracking-[0.24em] text-[#0F2C59] pb-2 border-b border-zinc-100">
                   Ancestral Heritage
                 </div>
                 <div className="space-y-3.5">
@@ -468,10 +468,10 @@ export function Navbar() {
                     onClick={() => setExploreOpen(false)}
                     className="group block"
                   >
-                    <div className="text-[12px] font-medium uppercase tracking-[0.16em] text-[#1C1C1C] group-hover:text-[#0F2C59] transition-colors">
+                    <div className="text-[13.5px] font-medium uppercase tracking-[0.16em] text-[#1C1C1C] group-hover:text-[#0F2C59] transition-colors">
                       {t("nav_lineage")}
                     </div>
-                    <div className="text-[10px] text-[#8C8C8C] tracking-wide mt-0.5">
+                    <div className="text-[11.5px] text-[#8C8C8C] tracking-wide mt-0.5">
                       Ancestral history & roots in Bhadohi
                     </div>
                   </Link>
@@ -480,10 +480,10 @@ export function Navbar() {
                     onClick={() => setExploreOpen(false)}
                     className="group block"
                   >
-                    <div className="text-[12px] font-medium uppercase tracking-[0.16em] text-[#1C1C1C] group-hover:text-[#0F2C59] transition-colors">
+                    <div className="text-[13.5px] font-medium uppercase tracking-[0.16em] text-[#1C1C1C] group-hover:text-[#0F2C59] transition-colors">
                       {t("nav_founder")}
                     </div>
-                    <div className="text-[10px] text-[#8C8C8C] tracking-wide mt-0.5">
+                    <div className="text-[11.5px] text-[#8C8C8C] tracking-wide mt-0.5">
                       18+ years CEPC leadership tribute
                     </div>
                   </Link>
@@ -492,10 +492,10 @@ export function Navbar() {
                     onClick={() => setExploreOpen(false)}
                     className="group block"
                   >
-                    <div className="text-[12px] font-medium uppercase tracking-[0.16em] text-[#1C1C1C] group-hover:text-[#0F2C59] transition-colors">
+                    <div className="text-[13.5px] font-medium uppercase tracking-[0.16em] text-[#1C1C1C] group-hover:text-[#0F2C59] transition-colors">
                       {t("nav_artisans")}
                     </div>
-                    <div className="text-[10px] text-[#8C8C8C] tracking-wide mt-0.5">
+                    <div className="text-[11.5px] text-[#8C8C8C] tracking-wide mt-0.5">
                       Generational master knotters
                     </div>
                   </Link>
@@ -504,7 +504,7 @@ export function Navbar() {
 
               {/* Column 2: Craft & Standards */}
               <div className="space-y-4">
-                <div className="text-[10px] uppercase font-bold tracking-[0.24em] text-[#0F2C59] pb-2 border-b border-zinc-100">
+                <div className="text-[11.5px] uppercase font-bold tracking-[0.24em] text-[#0F2C59] pb-2 border-b border-zinc-100">
                   Loom Craft & Ethics
                 </div>
                 <div className="space-y-3.5">
@@ -513,10 +513,10 @@ export function Navbar() {
                     onClick={() => setExploreOpen(false)}
                     className="group block"
                   >
-                    <div className="text-[12px] font-medium uppercase tracking-[0.16em] text-[#1C1C1C] group-hover:text-[#0F2C59] transition-colors">
+                    <div className="text-[13.5px] font-medium uppercase tracking-[0.16em] text-[#1C1C1C] group-hover:text-[#0F2C59] transition-colors">
                       {t("nav_craft")}
                     </div>
-                    <div className="text-[10px] text-[#8C8C8C] tracking-wide mt-0.5">
+                    <div className="text-[11.5px] text-[#8C8C8C] tracking-wide mt-0.5">
                       Upright looms & the Talim chants
                     </div>
                   </Link>
@@ -525,10 +525,10 @@ export function Navbar() {
                     onClick={() => setExploreOpen(false)}
                     className="group block"
                   >
-                    <div className="text-[12px] font-medium uppercase tracking-[0.16em] text-[#1C1C1C] group-hover:text-[#0F2C59] transition-colors">
+                    <div className="text-[13.5px] font-medium uppercase tracking-[0.16em] text-[#1C1C1C] group-hover:text-[#0F2C59] transition-colors">
                       {t("nav_pillars")}
                     </div>
-                    <div className="text-[10px] text-[#8C8C8C] tracking-wide mt-0.5">
+                    <div className="text-[11.5px] text-[#8C8C8C] tracking-wide mt-0.5">
                       Virgin wool & vegetable dye chemistry
                     </div>
                   </Link>
@@ -537,10 +537,10 @@ export function Navbar() {
                     onClick={() => setExploreOpen(false)}
                     className="group block"
                   >
-                    <div className="text-[12px] font-medium uppercase tracking-[0.16em] text-[#1C1C1C] group-hover:text-[#0F2C59] transition-colors">
+                    <div className="text-[13.5px] font-medium uppercase tracking-[0.16em] text-[#1C1C1C] group-hover:text-[#0F2C59] transition-colors">
                       {t("nav_welfare")}
                     </div>
-                    <div className="text-[10px] text-[#8C8C8C] tracking-wide mt-0.5">
+                    <div className="text-[11.5px] text-[#8C8C8C] tracking-wide mt-0.5">
                       Label STEP & fair-living wages
                     </div>
                   </Link>
@@ -549,7 +549,7 @@ export function Navbar() {
 
               {/* Column 3: Publications & Advisory */}
               <div className="space-y-4">
-                <div className="text-[10px] uppercase font-bold tracking-[0.24em] text-[#0F2C59] pb-2 border-b border-zinc-100">
+                <div className="text-[11.5px] uppercase font-bold tracking-[0.24em] text-[#0F2C59] pb-2 border-b border-zinc-100">
                   Publications & Trade
                 </div>
                 <div className="space-y-3.5">
@@ -558,10 +558,10 @@ export function Navbar() {
                     onClick={() => setExploreOpen(false)}
                     className="group block"
                   >
-                    <div className="text-[12px] font-medium uppercase tracking-[0.16em] text-[#1C1C1C] group-hover:text-[#0F2C59] transition-colors">
+                    <div className="text-[13.5px] font-medium uppercase tracking-[0.16em] text-[#1C1C1C] group-hover:text-[#0F2C59] transition-colors">
                       {t("nav_journal_art")}
                     </div>
-                    <div className="text-[10px] text-[#8C8C8C] tracking-wide mt-0.5">
+                    <div className="text-[11.5px] text-[#8C8C8C] tracking-wide mt-0.5">
                       50 long-form field publications
                     </div>
                   </Link>
@@ -570,10 +570,10 @@ export function Navbar() {
                     onClick={() => setExploreOpen(false)}
                     className="group block"
                   >
-                    <div className="text-[12px] font-medium uppercase tracking-[0.16em] text-[#1C1C1C] group-hover:text-[#0F2C59] transition-colors">
+                    <div className="text-[13.5px] font-medium uppercase tracking-[0.16em] text-[#1C1C1C] group-hover:text-[#0F2C59] transition-colors">
                       {t("nav_care_manual")}
                     </div>
-                    <div className="text-[10px] text-[#8C8C8C] tracking-wide mt-0.5">
+                    <div className="text-[11.5px] text-[#8C8C8C] tracking-wide mt-0.5">
                       Lanolin preservation & cleaning
                     </div>
                   </Link>
@@ -582,10 +582,10 @@ export function Navbar() {
                     onClick={() => setExploreOpen(false)}
                     className="group block"
                   >
-                    <div className="text-[12px] font-medium uppercase tracking-[0.16em] text-[#1C1C1C] group-hover:text-[#0F2C59] transition-colors">
+                    <div className="text-[13.5px] font-medium uppercase tracking-[0.16em] text-[#1C1C1C] group-hover:text-[#0F2C59] transition-colors">
                       {t("nav_export_desk")}
                     </div>
-                    <div className="text-[10px] text-[#8C8C8C] tracking-wide mt-0.5">
+                    <div className="text-[11.5px] text-[#8C8C8C] tracking-wide mt-0.5">
                       Direct factory container logistics
                     </div>
                   </Link>
@@ -603,20 +603,20 @@ export function Navbar() {
                 />
               </div>
               <div className="space-y-1.5">
-                <div className="text-[11px] uppercase font-bold tracking-[0.22em] text-[#0F2C59]">
+                <div className="text-[12.5px] uppercase font-bold tracking-[0.22em] text-[#0F2C59]">
                   Atelier Dispatch · Established 1967
                 </div>
                 <h4 className="text-xs font-semibold uppercase tracking-[0.14em] text-[#1C1C1C]">
                   Six Generations of Loom Mastery
                 </h4>
-                <p className="text-[11.5px] text-[#555555] leading-relaxed">
+                <p className="text-[13px] text-[#555555] leading-relaxed">
                   Bhadohi master artisans preserving centuries-old hand-knotting traditions with fair living wages.
                 </p>
               </div>
               <Link
                 href="/about"
                 onClick={() => setExploreOpen(false)}
-                className="inline-flex items-center space-x-1.5 text-[10.5px] uppercase tracking-[0.18em] font-semibold text-[#1C1C1C] hover:text-[#0F2C59] transition-colors"
+                className="inline-flex items-center space-x-1.5 text-[12px] uppercase tracking-[0.18em] font-semibold text-[#1C1C1C] hover:text-[#0F2C59] transition-colors"
               >
                 <span>Read Our Atelier Story</span>
                 <span className="text-[#0F2C59]">→</span>
@@ -649,7 +649,7 @@ export function Navbar() {
             <div className="col-span-8 grid grid-cols-3 gap-8">
               {/* Column 1: Classical Heirlooms */}
               <div className="space-y-4">
-                <div className="text-[10px] uppercase font-bold tracking-[0.24em] text-[#0F2C59] pb-2 border-b border-zinc-100">
+                <div className="text-[11.5px] uppercase font-bold tracking-[0.24em] text-[#0F2C59] pb-2 border-b border-zinc-100">
                   Classical Heirlooms
                 </div>
                 <div className="space-y-3.5">
@@ -658,10 +658,10 @@ export function Navbar() {
                     onClick={() => setCollectionsOpen(false)}
                     className="group block"
                   >
-                    <div className="text-[12px] font-medium uppercase tracking-[0.16em] text-[#1C1C1C] group-hover:text-[#0F2C59] transition-colors">
+                    <div className="text-[13.5px] font-medium uppercase tracking-[0.16em] text-[#1C1C1C] group-hover:text-[#0F2C59] transition-colors">
                       {t("nav_mughal_super")}
                     </div>
-                    <div className="text-[10px] text-[#8C8C8C] tracking-wide mt-0.5">
+                    <div className="text-[11.5px] text-[#8C8C8C] tracking-wide mt-0.5">
                       Royal court flora & fine knot count
                     </div>
                   </Link>
@@ -670,10 +670,10 @@ export function Navbar() {
                     onClick={() => setCollectionsOpen(false)}
                     className="group block"
                   >
-                    <div className="text-[12px] font-medium uppercase tracking-[0.16em] text-[#1C1C1C] group-hover:text-[#0F2C59] transition-colors">
+                    <div className="text-[13.5px] font-medium uppercase tracking-[0.16em] text-[#1C1C1C] group-hover:text-[#0F2C59] transition-colors">
                       {t("nav_mughal")}
                     </div>
-                    <div className="text-[10px] text-[#8C8C8C] tracking-wide mt-0.5">
+                    <div className="text-[11.5px] text-[#8C8C8C] tracking-wide mt-0.5">
                       Intricate central floral medallions
                     </div>
                   </Link>
@@ -682,10 +682,10 @@ export function Navbar() {
                     onClick={() => setCollectionsOpen(false)}
                     className="group block"
                   >
-                    <div className="text-[12px] font-medium uppercase tracking-[0.16em] text-[#1C1C1C] group-hover:text-[#0F2C59] transition-colors">
+                    <div className="text-[13.5px] font-medium uppercase tracking-[0.16em] text-[#1C1C1C] group-hover:text-[#0F2C59] transition-colors">
                       {t("nav_kazzak")}
                     </div>
-                    <div className="text-[10px] text-[#8C8C8C] tracking-wide mt-0.5">
+                    <div className="text-[11.5px] text-[#8C8C8C] tracking-wide mt-0.5">
                       Caucasian geometric bold totems
                     </div>
                   </Link>
@@ -694,7 +694,7 @@ export function Navbar() {
 
               {/* Column 2: Contemporary & Minimalist */}
               <div className="space-y-4">
-                <div className="text-[10px] uppercase font-bold tracking-[0.24em] text-[#0F2C59] pb-2 border-b border-zinc-100">
+                <div className="text-[11.5px] uppercase font-bold tracking-[0.24em] text-[#0F2C59] pb-2 border-b border-zinc-100">
                   Modern & Tactile
                 </div>
                 <div className="space-y-3.5">
@@ -703,10 +703,10 @@ export function Navbar() {
                     onClick={() => setCollectionsOpen(false)}
                     className="group block"
                   >
-                    <div className="text-[12px] font-medium uppercase tracking-[0.16em] text-[#1C1C1C] group-hover:text-[#0F2C59] transition-colors">
+                    <div className="text-[13.5px] font-medium uppercase tracking-[0.16em] text-[#1C1C1C] group-hover:text-[#0F2C59] transition-colors">
                       {t("nav_gabbeh")}
                     </div>
-                    <div className="text-[10px] text-[#8C8C8C] tracking-wide mt-0.5">
+                    <div className="text-[11.5px] text-[#8C8C8C] tracking-wide mt-0.5">
                       Nomadic thick pile & earthy tones
                     </div>
                   </Link>
@@ -715,10 +715,10 @@ export function Navbar() {
                     onClick={() => setCollectionsOpen(false)}
                     className="group block"
                   >
-                    <div className="text-[12px] font-medium uppercase tracking-[0.16em] text-[#1C1C1C] group-hover:text-[#0F2C59] transition-colors">
+                    <div className="text-[13.5px] font-medium uppercase tracking-[0.16em] text-[#1C1C1C] group-hover:text-[#0F2C59] transition-colors">
                       {t("nav_moroccan")}
                     </div>
-                    <div className="text-[10px] text-[#8C8C8C] tracking-wide mt-0.5">
+                    <div className="text-[11.5px] text-[#8C8C8C] tracking-wide mt-0.5">
                       Plush Berber high-pile comfort
                     </div>
                   </Link>
@@ -727,10 +727,10 @@ export function Navbar() {
                     onClick={() => setCollectionsOpen(false)}
                     className="group block"
                   >
-                    <div className="text-[12px] font-medium uppercase tracking-[0.16em] text-[#1C1C1C] group-hover:text-[#0F2C59] transition-colors">
+                    <div className="text-[13.5px] font-medium uppercase tracking-[0.16em] text-[#1C1C1C] group-hover:text-[#0F2C59] transition-colors">
                       {t("nav_tufted")}
                     </div>
-                    <div className="text-[10px] text-[#8C8C8C] tracking-wide mt-0.5">
+                    <div className="text-[11.5px] text-[#8C8C8C] tracking-wide mt-0.5">
                       Sculpted loop & geometric tufts
                     </div>
                   </Link>
@@ -739,7 +739,7 @@ export function Navbar() {
 
               {/* Column 3: Sourcing & Specifications */}
               <div className="space-y-4">
-                <div className="text-[10px] uppercase font-bold tracking-[0.24em] text-[#0F2C59] pb-2 border-b border-zinc-100">
+                <div className="text-[11.5px] uppercase font-bold tracking-[0.24em] text-[#0F2C59] pb-2 border-b border-zinc-100">
                   Custom & Trade
                 </div>
                 <div className="space-y-3.5">
@@ -748,10 +748,10 @@ export function Navbar() {
                     onClick={() => setCollectionsOpen(false)}
                     className="group block"
                   >
-                    <div className="text-[12px] font-semibold uppercase tracking-[0.16em] text-[#0F2C59] group-hover:underline">
+                    <div className="text-[13.5px] font-semibold uppercase tracking-[0.16em] text-[#0F2C59] group-hover:underline">
                       View All 55 Catalog Pieces →
                     </div>
-                    <div className="text-[10px] text-[#8C8C8C] tracking-wide mt-0.5">
+                    <div className="text-[11.5px] text-[#8C8C8C] tracking-wide mt-0.5">
                       Explore the complete archive
                     </div>
                   </Link>
@@ -760,10 +760,10 @@ export function Navbar() {
                     onClick={() => setCollectionsOpen(false)}
                     className="group block"
                   >
-                    <div className="text-[12px] font-medium uppercase tracking-[0.16em] text-[#1C1C1C] group-hover:text-[#0F2C59] transition-colors">
+                    <div className="text-[13.5px] font-medium uppercase tracking-[0.16em] text-[#1C1C1C] group-hover:text-[#0F2C59] transition-colors">
                       {t("nav_bespoke_sizes")}
                     </div>
-                    <div className="text-[10px] text-[#8C8C8C] tracking-wide mt-0.5">
+                    <div className="text-[11.5px] text-[#8C8C8C] tracking-wide mt-0.5">
                       Custom sizes from 4x6 to 12x15 ft
                     </div>
                   </Link>
@@ -772,10 +772,10 @@ export function Navbar() {
                     onClick={() => setCollectionsOpen(false)}
                     className="group block"
                   >
-                    <div className="text-[12px] font-medium uppercase tracking-[0.16em] text-[#1C1C1C] group-hover:text-[#0F2C59] transition-colors">
+                    <div className="text-[13.5px] font-medium uppercase tracking-[0.16em] text-[#1C1C1C] group-hover:text-[#0F2C59] transition-colors">
                       {t("nav_arch_orders")}
                     </div>
-                    <div className="text-[10px] text-[#8C8C8C] tracking-wide mt-0.5">
+                    <div className="text-[11.5px] text-[#8C8C8C] tracking-wide mt-0.5">
                       Hospitality & private-label contracts
                     </div>
                   </Link>
@@ -793,20 +793,20 @@ export function Navbar() {
                 />
               </div>
               <div className="space-y-1.5">
-                <div className="text-[11px] uppercase font-bold tracking-[0.22em] text-[#0F2C59]">
+                <div className="text-[12.5px] uppercase font-bold tracking-[0.22em] text-[#0F2C59]">
                   Curated Collection · 2026 Archive
                 </div>
                 <h4 className="text-xs font-semibold uppercase tracking-[0.14em] text-[#1C1C1C]">
                   Palatial Hand-Knotted Masterworks
                 </h4>
-                <p className="text-[11.5px] text-[#555555] leading-relaxed">
+                <p className="text-[13px] text-[#555555] leading-relaxed">
                   Pure highland virgin wool and natural vegetal dyes engineered to endure for centuries.
                 </p>
               </div>
               <Link
                 href="/shop"
                 onClick={() => setCollectionsOpen(false)}
-                className="inline-flex items-center justify-center w-full py-2.5 px-4 text-[11px] font-semibold uppercase tracking-[0.16em] bg-white text-[#1C1C1C] border border-[#1C1C1C] hover:bg-[#1C1C1C] hover:text-white transition-all duration-300 ease-out shadow-xs"
+                className="inline-flex items-center justify-center w-full py-2.5 px-4 text-[12.5px] font-semibold uppercase tracking-[0.16em] bg-white text-[#1C1C1C] border border-[#1C1C1C] hover:bg-[#1C1C1C] hover:text-white transition-all duration-300 ease-out shadow-xs"
               >
                 Browse Full Collection
               </Link>
@@ -922,7 +922,7 @@ export function Navbar() {
           >
             <div className="flex items-center space-x-2">
               <Globe className="w-3.5 h-3.5 text-[#0F2C59]" />
-              <span className="text-[10px] uppercase font-semibold text-[#767676] group-hover:text-[#1C1C1C] tracking-wider">
+              <span className="text-[11.5px] uppercase font-semibold text-[#767676] group-hover:text-[#1C1C1C] tracking-wider">
                 Select Language ({currentOption?.nativeName || "English"})
               </span>
             </div>
@@ -966,7 +966,7 @@ export function Navbar() {
                       >
                         {lang.code}
                       </span>
-                      <span className="truncate text-[11px]">{lang.nativeName}</span>
+                      <span className="truncate text-[12.5px]">{lang.nativeName}</span>
                     </div>
                     {isSelected && <Check className="w-3.5 h-3.5 stroke-[2.5] flex-shrink-0" />}
                   </button>

@@ -69,7 +69,7 @@ export default function CarpetCarePage() {
         </div>
 
         <div className="relative z-10 max-w-4xl mx-auto px-4 space-y-3">
-          <div className="text-[10px] sm:text-[11px] font-semibold tracking-[0.25em] uppercase text-zinc-300">
+          <div className="text-[11.5px] sm:text-[12.5px] font-semibold tracking-[0.25em] uppercase text-zinc-300">
             Artisan Preservation · Heirloom Maintenance
           </div>
           <h1 className="text-3xl sm:text-5xl font-normal uppercase tracking-[0.2em] text-white">
@@ -92,7 +92,7 @@ export default function CarpetCarePage() {
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
                   <span className="font-mono text-xs text-[#0F2C59] font-semibold">{step.num}</span>
-                  <span className="text-[11px] tracking-[0.18em] uppercase px-2.5 py-1 bg-white text-[#0F2C59] font-semibold border border-[#EBEBEB]">
+                  <span className="text-[12.5px] tracking-[0.18em] uppercase px-2.5 py-1 bg-white text-[#0F2C59] font-semibold border border-[#EBEBEB]">
                     {step.tag}
                   </span>
                 </div>

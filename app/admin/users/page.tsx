@@ -138,7 +138,7 @@ export default function AdminStaffPage() {
               }`}
             >
               {staff.is_primary && (
-                <div className="absolute top-0 right-0 bg-[#C6A25E] text-[#0F1713] text-[10.5px] font-bold px-2.5 py-0.5 rounded-bl-lg uppercase tracking-wider flex items-center space-x-1">
+                <div className="absolute top-0 right-0 bg-[#C6A25E] text-[#0F1713] text-[12px] font-bold px-2.5 py-0.5 rounded-bl-lg uppercase tracking-wider flex items-center space-x-1">
                   <Star className="w-2.5 h-2.5 fill-current" />
                   <span>Primary Desk</span>
                 </div>
@@ -157,10 +157,10 @@ export default function AdminStaffPage() {
               <div className="space-y-1.5 pt-2 border-t border-[#C6A25E]/15 text-xs">
                 <div className="flex items-center space-x-2 text-[#201C15]">
                   <Mail className="w-3.5 h-3.5 text-[#C6A25E] flex-shrink-0" />
-                  <span className="font-mono text-[11px] truncate">{staff.email}</span>
+                  <span className="font-mono text-[12.5px] truncate">{staff.email}</span>
                 </div>
 
-                <div className="flex items-center space-x-2 text-[#6B6152] text-[11px]">
+                <div className="flex items-center space-x-2 text-[#6B6152] text-[12.5px]">
                   <Bell className="w-3.5 h-3.5 text-emerald-600 flex-shrink-0" />
                   <span>{staff.notify_inquiries ? "Receives Buyer Inquiries" : "Notifications Muted"}</span>
                 </div>
@@ -201,7 +201,7 @@ export default function AdminStaffPage() {
                   <h2 className="text-base sm:text-lg font-semibold text-[#1C1C1C]">
                     {editingStaff.id ? "Edit Staff Details" : "Add Staff Email"}
                   </h2>
-                  <p className="text-[11px] text-[#767676]">Authorized desk recipient</p>
+                  <p className="text-[12.5px] text-[#767676]">Authorized desk recipient</p>
                 </div>
               </div>
               <button

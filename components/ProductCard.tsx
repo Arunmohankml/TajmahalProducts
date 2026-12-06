@@ -64,11 +64,11 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
           {/* Badges on Image */}
           <div className="absolute top-3 left-3 flex flex-col gap-1.5 pointer-events-none">
             {product.is_limited && (
-              <span className="px-2.5 py-1 rounded-md bg-[#18181b]/90 backdrop-blur-md text-white text-[10px] font-bold font-mono tracking-wider shadow-xs">
+              <span className="px-2.5 py-1 rounded-md bg-[#18181b]/90 backdrop-blur-md text-white text-[11.5px] font-bold font-mono tracking-wider shadow-xs">
                 STUDIO BUILD
               </span>
             )}
-            <span className="px-2.5 py-0.5 rounded-md bg-white/90 backdrop-blur-md text-zinc-800 text-[10px] font-bold font-mono uppercase border border-zinc-200/50">
+            <span className="px-2.5 py-0.5 rounded-md bg-white/90 backdrop-blur-md text-zinc-800 text-[11.5px] font-bold font-mono uppercase border border-zinc-200/50">
               {product.care_level} Care
             </span>
           </div>
@@ -89,7 +89,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
 
         {/* Product Info */}
         <div className="space-y-2">
-          <div className="flex items-center justify-between text-[11px] font-mono text-zinc-400">
+          <div className="flex items-center justify-between text-[12.5px] font-mono text-zinc-400">
             <span>{product.series}</span>
             <span>{product.size}</span>
           </div>
@@ -109,7 +109,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
       {/* Bottom Price & Action */}
       <div className="pt-5 mt-3 border-t border-zinc-200/60 flex items-center justify-between">
         <div className="space-y-0.5">
-          <span className="text-[10px] font-mono uppercase text-zinc-400 font-semibold">Studio Price</span>
+          <span className="text-[11.5px] font-mono uppercase text-zinc-400 font-semibold">Studio Price</span>
           <p className="text-xl font-bold font-mono text-zinc-950">
             ₹{product.price.toLocaleString("en-IN")}
           </p>

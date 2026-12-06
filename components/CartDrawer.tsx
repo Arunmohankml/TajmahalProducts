@@ -133,7 +133,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({ isOpen, onClose }) => {
                           <Plus className="w-3 h-3" />
                         </button>
                       </div>
-                      <span className="text-[10px] text-zinc-400 font-mono">₹{item.price} ea</span>
+                      <span className="text-[11.5px] text-zinc-400 font-mono">₹{item.price} ea</span>
                     </div>
                   </div>
                 </div>
@@ -145,7 +145,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({ isOpen, onClose }) => {
           {cart.length > 0 && (
             <div className="p-6 border-t border-zinc-100 bg-white space-y-4">
               {/* Delivery Guarantee Pill */}
-              <div className="flex items-center space-x-2 text-[11px] text-zinc-500 bg-emerald-50/70 border border-emerald-200/70 rounded-xl p-2.5">
+              <div className="flex items-center space-x-2 text-[12.5px] text-zinc-500 bg-emerald-50/70 border border-emerald-200/70 rounded-xl p-2.5">
                 <ShieldCheck className="w-4 h-4 text-emerald-600 flex-shrink-0" />
                 <span>100% Live Arrival Guarantee + Free Priority Shipping</span>
               </div>
@@ -171,7 +171,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({ isOpen, onClose }) => {
                 <Link
                   href="/checkout"
                   onClick={onClose}
-                  className="w-full py-3.5 px-6 rounded-xl bg-[#18181b] hover:bg-zinc-800 text-white text-[15px] font-semibold transition-all shadow-xs flex items-center justify-center space-x-2 cursor-pointer"
+                  className="w-full py-3.5 px-6 rounded-xl bg-[#18181b] hover:bg-zinc-800 text-white text-[16.5px] font-semibold transition-all shadow-xs flex items-center justify-center space-x-2 cursor-pointer"
                 >
                   <span>Proceed to Checkout</span>
                   <ArrowRight className="w-4 h-4" />
@@ -180,11 +180,11 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({ isOpen, onClose }) => {
                 <div className="flex items-center justify-between">
                   <button
                     onClick={clearCart}
-                    className="text-[11px] text-zinc-400 hover:text-zinc-600 transition-colors"
+                    className="text-[12.5px] text-zinc-400 hover:text-zinc-600 transition-colors"
                   >
                     Clear Cart
                   </button>
-                  <span className="text-[11px] text-zinc-400">Cash on Delivery Available</span>
+                  <span className="text-[12.5px] text-zinc-400">Cash on Delivery Available</span>
                 </div>
               </div>
             </div>

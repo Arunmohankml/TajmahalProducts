@@ -108,7 +108,7 @@ function ShopContent() {
         <div className="absolute inset-0 bg-black/30" />
 
         <div className="relative z-10 text-center text-white space-y-2">
-          <div className="text-[10px] sm:text-[11px] uppercase tracking-[0.3em] font-medium text-[#E8D39D]">
+          <div className="text-[11.5px] sm:text-[12.5px] uppercase tracking-[0.3em] font-medium text-[#E8D39D]">
             Authentic Hand-Knotted & Hand-Tufted Portfolio
           </div>
           <h1 className="text-4xl sm:text-6xl font-normal uppercase tracking-[0.22em] text-white">
@@ -121,7 +121,7 @@ function ShopContent() {
           2. THE ATELIER COMPENDIUM HEADER
          ========================================================================= */}
       <section className="py-12 sm:py-16 text-center max-w-4xl mx-auto px-4 space-y-3">
-        <div className="text-[10px] sm:text-[11px] uppercase tracking-[0.28em] text-[#0F2C59] font-semibold">
+        <div className="text-[11.5px] sm:text-[12.5px] uppercase tracking-[0.28em] text-[#0F2C59] font-semibold">
           Museum-Grade Weaves · Bhadohi Atelier
         </div>
         <h2 className="text-xl sm:text-3xl font-normal uppercase tracking-[0.18em] text-[#1C1C1C]">

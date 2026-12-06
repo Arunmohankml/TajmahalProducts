@@ -30,7 +30,7 @@ export default function ShareButton({ title, slug }: { title: string; slug: stri
   return (
     <button
       onClick={handleShare}
-      className="inline-flex items-center space-x-1.5 px-3 py-1.5 bg-[#F5F4F0] hover:bg-[#EAE6DF] text-[#1C1C1C] text-[11px] uppercase tracking-wider font-semibold border border-[#E0E0E0] transition-colors"
+      className="inline-flex items-center space-x-1.5 px-3 py-1.5 bg-[#F5F4F0] hover:bg-[#EAE6DF] text-[#1C1C1C] text-[12.5px] uppercase tracking-wider font-semibold border border-[#E0E0E0] transition-colors"
       title="Share or Copy Link"
     >
       {copied ? (

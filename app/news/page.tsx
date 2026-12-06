@@ -23,7 +23,7 @@ export default function NewsPage() {
       {/* Header Banner */}
       <section className="border-b border-[#EBEBEB] py-16 sm:py-24 text-center bg-[#F8F9FA]">
         <div className="max-w-4xl mx-auto px-4 space-y-3">
-          <div className="text-[11px] font-semibold tracking-[0.25em] uppercase text-[#0F2C59]">
+          <div className="text-[12.5px] font-semibold tracking-[0.25em] uppercase text-[#0F2C59]">
             Artisan Stories & Insights · Bhadohi
           </div>
           <h1 className="text-3xl sm:text-5xl font-normal uppercase tracking-[0.2em] text-[#1C1C1C]">
@@ -55,13 +55,13 @@ export default function NewsPage() {
                     }}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
                   />
-                  <div className="absolute top-3 left-3 bg-white/95 px-2.5 py-1 text-[11px] uppercase font-semibold tracking-wider text-[#0F2C59]">
+                  <div className="absolute top-3 left-3 bg-white/95 px-2.5 py-1 text-[12.5px] uppercase font-semibold tracking-wider text-[#0F2C59]">
                     {art.category}
                   </div>
                 </Link>
 
                 <div className="space-y-2">
-                  <div className="flex items-center space-x-3 text-[11px] text-[#767676]">
+                  <div className="flex items-center space-x-3 text-[12.5px] text-[#767676]">
                     <span>{art.publishedAt}</span>
                     <span>·</span>
                     <span>{art.readTime}</span>

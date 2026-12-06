@@ -117,7 +117,7 @@ export const WishlistDrawer: React.FC<WishlistDrawerProps> = ({ isOpen, onClose 
                           addToCart({ id: item.id, name: item.name, price: item.price, image_url: item.image_url });
                           removeFromWishlist(item.id);
                         }}
-                        className="px-3 py-1.5 rounded-lg bg-[#18181b] hover:bg-zinc-800 text-white text-[11px] font-semibold transition-all flex items-center space-x-1.5 cursor-pointer"
+                        className="px-3 py-1.5 rounded-lg bg-[#18181b] hover:bg-zinc-800 text-white text-[12.5px] font-semibold transition-all flex items-center space-x-1.5 cursor-pointer"
                       >
                         <ShoppingBag className="w-3 h-3" />
                         <span>Move to Cart</span>

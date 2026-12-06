@@ -81,7 +81,7 @@ export default function ContactPage() {
         <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/35 to-black/50" />
 
         <div className="relative z-10 max-w-4xl mx-auto px-4 text-center text-white space-y-3">
-          <div className="text-[10px] sm:text-[11px] font-semibold tracking-[0.28em] uppercase text-[#E8D39D]">
+          <div className="text-[11.5px] sm:text-[12.5px] font-semibold tracking-[0.28em] uppercase text-[#E8D39D]">
             {t("contact_tag")}
           </div>
           <h1 className="text-3xl sm:text-5xl font-normal uppercase tracking-[0.2em] text-white">
@@ -112,7 +112,7 @@ export default function ContactPage() {
                 <div className="flex items-start space-x-3">
                   <MapPin className="w-4 h-4 text-[#0F2C59] flex-shrink-0 mt-0.5" />
                   <div>
-                    <strong className="text-xs uppercase tracking-wider text-[#1C1C1C] block mb-0.5 font-semibold">
+                    <strong className="text-xs tracking-[0.01em] text-[#1C1C1C] block mb-0.5 font-semibold">
                       {t("contact_address")}
                     </strong>
                     <span className="text-[#666666] leading-relaxed block">
@@ -126,7 +126,7 @@ export default function ContactPage() {
                 <div className="flex items-start space-x-3">
                   <Phone className="w-4 h-4 text-[#0F2C59] flex-shrink-0 mt-0.5" />
                   <div>
-                    <strong className="text-xs uppercase tracking-wider text-[#1C1C1C] block mb-0.5 font-semibold">
+                    <strong className="text-xs tracking-[0.01em] text-[#1C1C1C] block mb-0.5 font-semibold">
                       {t("contact_phone")}
                     </strong>
                     <div className="text-[#666666] font-mono space-y-0.5">
@@ -139,7 +139,7 @@ export default function ContactPage() {
                 <div className="flex items-start space-x-3">
                   <Mail className="w-4 h-4 text-[#0F2C59] flex-shrink-0 mt-0.5" />
                   <div>
-                    <strong className="text-xs uppercase tracking-wider text-[#1C1C1C] block mb-0.5 font-semibold">
+                    <strong className="text-xs tracking-[0.01em] text-[#1C1C1C] block mb-0.5 font-semibold">
                       {t("contact_mail")}
                     </strong>
                     <div className="text-[#666666] font-mono space-y-0.5">
@@ -152,7 +152,7 @@ export default function ContactPage() {
                 <div className="flex items-start space-x-3">
                   <Clock className="w-4 h-4 text-[#0F2C59] flex-shrink-0 mt-0.5" />
                   <div>
-                    <strong className="text-xs uppercase tracking-wider text-[#1C1C1C] block mb-0.5 font-semibold">
+                    <strong className="text-xs tracking-[0.01em] text-[#1C1C1C] block mb-0.5 font-semibold">
                       {t("contact_hours")}
                     </strong>
                     <span className="text-[#666666]">
@@ -170,10 +170,10 @@ export default function ContactPage() {
             {/* Right Column: Send Formal RFQ (Clean Form with Labels Inside Inputs) */}
             <div className="lg:w-7/12 p-6 sm:p-8 lg:p-10 space-y-5">
               <div className="border-b border-[#E5E5E5] pb-4 space-y-1">
-                <div className="text-[10px] uppercase tracking-[0.22em] text-[#0F2C59] font-semibold">
+                <div className="text-[11.5px] uppercase tracking-[0.22em] text-[#0F2C59] font-semibold">
                   {t("contact_bespoke")}
                 </div>
-                <h2 className="text-lg sm:text-xl font-normal uppercase tracking-[0.16em] text-[#1C1C1C]">
+                <h2 className="text-lg sm:text-xl font-normal tracking-[0.02em] text-[#1C1C1C]">
                   {t("contact_rfq")}
                 </h2>
                 <p className="text-xs text-[#767676]">
@@ -242,7 +242,7 @@ export default function ContactPage() {
         {/* FAQs */}
         <div className="space-y-8 pt-8 border-t border-[#EBEBEB]">
           <div className="space-y-1">
-            <div className="text-[10px] uppercase tracking-[0.25em] text-[#0F2C59] font-semibold">
+            <div className="text-[11.5px] uppercase tracking-[0.25em] text-[#0F2C59] font-semibold">
               Buyer Questions
             </div>
             <h2 className="text-2xl sm:text-3xl font-normal uppercase tracking-[0.16em] text-[#1C1C1C]">

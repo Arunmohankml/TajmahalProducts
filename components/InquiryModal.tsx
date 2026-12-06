@@ -74,7 +74,7 @@ export function InquiryModal() {
         <div className="p-6 sm:p-8 space-y-6">
           {/* Header */}
           <div className="pr-8 space-y-1">
-            <div className="text-[10px] tracking-[0.22em] uppercase font-semibold text-[#0F2C59]">
+            <div className="text-[11.5px] tracking-[0.22em] uppercase font-semibold text-[#0F2C59]">
               Bespoke Quotation & Commission Inquiry
             </div>
             <h2 className="text-xl sm:text-2xl font-normal uppercase tracking-[0.14em] text-[#1C1C1C]">
@@ -104,7 +104,7 @@ export function InquiryModal() {
               <div className="text-[#1C1C1C]">
                 <span className="text-[#767676]">Standard Size:</span> <span>{product.size}</span>
               </div>
-              <div className="text-[11px] text-[#0F2C59] font-medium pt-1">
+              <div className="text-[12.5px] text-[#0F2C59] font-medium pt-1">
                 Pricing & Freight: Quoted on Request
               </div>
             </div>
@@ -113,7 +113,7 @@ export function InquiryModal() {
           {/* Optional Inputs */}
           <div className="space-y-3.5">
             <div>
-              <label className="block text-[11px] uppercase tracking-wider text-[#767676] mb-1">
+              <label className="block text-[12.5px] uppercase tracking-wider text-[#767676] mb-1">
                 Custom Dimensions (Optional)
               </label>
               <input
@@ -126,7 +126,7 @@ export function InquiryModal() {
             </div>
 
             <div>
-              <label className="block text-[11px] uppercase tracking-wider text-[#767676] mb-1">
+              <label className="block text-[12.5px] uppercase tracking-wider text-[#767676] mb-1">
                 Project Notes / Special Instructions (Optional)
               </label>
               <input
@@ -210,7 +210,7 @@ export function InquiryModal() {
           </div>
 
           {/* Footer Coordinates */}
-          <div className="pt-4 border-t border-[#EBEBEB] flex flex-wrap items-center justify-between text-[11px] text-[#767676] gap-2">
+          <div className="pt-4 border-t border-[#EBEBEB] flex flex-wrap items-center justify-between text-[12.5px] text-[#767676] gap-2">
             <div className="flex items-center space-x-1.5">
               <Phone className="w-3.5 h-3.5 text-[#0F2C59]" />
               <span>Direct Desk: <strong className="text-[#1C1C1C]">+91 82995 01435</strong></span>

@@ -83,14 +83,14 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
             <h1 className="text-2xl font-normal uppercase tracking-[0.16em] text-[#1C1C1C]">
               Tajmahal Products
             </h1>
-            <p className="text-[10px] uppercase tracking-[0.22em] text-[#0F2C59] font-semibold">
+            <p className="text-[11.5px] uppercase tracking-[0.22em] text-[#0F2C59] font-semibold">
               Executive Administration & Catalogue Control
             </p>
           </div>
 
           <form onSubmit={handleLogin} className="space-y-4">
             <div>
-              <label className="block text-[11px] uppercase tracking-wider text-[#767676] mb-1">
+              <label className="block text-[12.5px] uppercase tracking-wider text-[#767676] mb-1">
                 Staff Email Address
               </label>
               <input
@@ -103,7 +103,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
             </div>
 
             <div>
-              <label className="block text-[11px] uppercase tracking-wider text-[#767676] mb-1">
+              <label className="block text-[12.5px] uppercase tracking-wider text-[#767676] mb-1">
                 Admin Password
               </label>
               <input
@@ -157,7 +157,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
               <div className="text-sm sm:text-base uppercase tracking-[0.16em] font-normal leading-tight">
                 Tajmahal Products
               </div>
-              <div className="text-[11px] sm:text-xs tracking-[0.16em] sm:tracking-[0.2em] uppercase text-[#E8D39D] truncate max-w-[170px] sm:max-w-none">
+              <div className="text-[12.5px] sm:text-xs tracking-[0.16em] sm:tracking-[0.2em] uppercase text-[#E8D39D] truncate max-w-[170px] sm:max-w-none">
                 Admin Console · {session.email}
               </div>
             </div>
@@ -167,7 +167,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
             <Link
               href="/"
               target="_blank"
-              className="flex items-center space-x-1 sm:space-x-1.5 px-2.5 sm:px-3 py-1.5 bg-white/10 hover:bg-white/20 text-white transition-colors uppercase tracking-wider text-[10px] sm:text-[11px]"
+              className="flex items-center space-x-1 sm:space-x-1.5 px-2.5 sm:px-3 py-1.5 bg-white/10 hover:bg-white/20 text-white transition-colors uppercase tracking-wider text-[11.5px] sm:text-[12.5px]"
             >
               <span className="hidden sm:inline">View </span>
               <span>Store</span>
@@ -176,7 +176,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
             <button
               onClick={clearAdminSession}
-              className="flex items-center space-x-1 px-2.5 sm:px-3 py-1.5 bg-red-900/60 hover:bg-red-900 text-rose-200 transition-colors uppercase tracking-wider text-[10px] sm:text-[11px]"
+              className="flex items-center space-x-1 px-2.5 sm:px-3 py-1.5 bg-red-900/60 hover:bg-red-900 text-rose-200 transition-colors uppercase tracking-wider text-[11.5px] sm:text-[12.5px]"
               title="Sign Out"
             >
               <LogOut className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
@@ -189,7 +189,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         <div className="max-w-7xl mx-auto px-2 sm:px-6 lg:px-8 flex space-x-1 sm:space-x-2 border-t border-white/10 pt-1 overflow-x-auto no-scrollbar">
           <Link
             href="/admin"
-            className={`px-3 sm:px-4 py-2 sm:py-2.5 text-[11px] sm:text-xs uppercase tracking-wider font-medium border-b-2 transition-all flex items-center space-x-1.5 sm:space-x-2 flex-shrink-0 ${
+            className={`px-3 sm:px-4 py-2 sm:py-2.5 text-[12.5px] sm:text-xs uppercase tracking-wider font-medium border-b-2 transition-all flex items-center space-x-1.5 sm:space-x-2 flex-shrink-0 ${
               pathname === "/admin"
                 ? "border-[#0F2C59] text-white bg-white/5"
                 : "border-transparent text-zinc-400 hover:text-white"
@@ -203,7 +203,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
           <Link
             href="/admin/users"
-            className={`px-3 sm:px-4 py-2 sm:py-2.5 text-[11px] sm:text-xs uppercase tracking-wider font-medium border-b-2 transition-all flex items-center space-x-1.5 sm:space-x-2 flex-shrink-0 ${
+            className={`px-3 sm:px-4 py-2 sm:py-2.5 text-[12.5px] sm:text-xs uppercase tracking-wider font-medium border-b-2 transition-all flex items-center space-x-1.5 sm:space-x-2 flex-shrink-0 ${
               pathname === "/admin/users"
                 ? "border-[#0F2C59] text-white bg-white/5"
                 : "border-transparent text-zinc-400 hover:text-white"
@@ -217,7 +217,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
           <Link
             href="/admin/orders"
-            className={`px-3 sm:px-4 py-2 sm:py-2.5 text-[11px] sm:text-xs uppercase tracking-wider font-medium border-b-2 transition-all flex items-center space-x-1.5 sm:space-x-2 flex-shrink-0 ${
+            className={`px-3 sm:px-4 py-2 sm:py-2.5 text-[12.5px] sm:text-xs uppercase tracking-wider font-medium border-b-2 transition-all flex items-center space-x-1.5 sm:space-x-2 flex-shrink-0 ${
               pathname === "/admin/orders"
                 ? "border-[#0F2C59] text-white bg-white/5"
                 : "border-transparent text-zinc-400 hover:text-white"

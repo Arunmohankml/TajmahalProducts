@@ -49,7 +49,7 @@ export function Footer() {
               </svg>
             </div>
             <div className="space-y-1">
-              <h4 className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#1C1C1C]">
+              <h4 className="text-[12.5px] font-semibold uppercase tracking-[0.2em] text-[#1C1C1C]">
                 {t("trust_delivery")}
               </h4>
               <p className="text-xs text-zinc-500 leading-relaxed">
@@ -66,7 +66,7 @@ export function Footer() {
               </svg>
             </div>
             <div className="space-y-1">
-              <h4 className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#1C1C1C]">
+              <h4 className="text-[12.5px] font-semibold uppercase tracking-[0.2em] text-[#1C1C1C]">
                 {t("trust_satisfied")}
               </h4>
               <p className="text-xs text-zinc-500 leading-relaxed">
@@ -83,7 +83,7 @@ export function Footer() {
               </svg>
             </div>
             <div className="space-y-1">
-              <h4 className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#1C1C1C]">
+              <h4 className="text-[12.5px] font-semibold uppercase tracking-[0.2em] text-[#1C1C1C]">
                 {t("trust_support")}
               </h4>
               <p className="text-xs text-zinc-500 leading-relaxed">
@@ -100,7 +100,7 @@ export function Footer() {
               </svg>
             </div>
             <div className="space-y-1">
-              <h4 className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#1C1C1C]">
+              <h4 className="text-[12.5px] font-semibold uppercase tracking-[0.2em] text-[#1C1C1C]">
                 {t("trust_payments")}
               </h4>
               <p className="text-xs text-zinc-500 leading-relaxed">
@@ -152,13 +152,13 @@ export function Footer() {
 
             {/* Credential Badges */}
             <div className="flex flex-wrap items-center gap-2 pt-3">
-              <span className="inline-flex items-center px-3 py-1.5 border border-zinc-300 bg-white hover:border-[#1C1C1C] text-[#1C1C1C] text-[10px] font-semibold uppercase tracking-[0.16em] transition-all duration-200 shadow-xs hover:-translate-y-0.5">
+              <span className="inline-flex items-center px-3 py-1.5 border border-zinc-300 bg-white hover:border-[#1C1C1C] text-[#1C1C1C] text-[11.5px] font-semibold uppercase tracking-[0.16em] transition-all duration-200 shadow-xs hover:-translate-y-0.5">
                 Star Export House
               </span>
-              <span className="inline-flex items-center px-3 py-1.5 border border-zinc-300 bg-white hover:border-[#1C1C1C] text-[#1C1C1C] text-[10px] font-semibold uppercase tracking-[0.16em] transition-all duration-200 shadow-xs hover:-translate-y-0.5">
+              <span className="inline-flex items-center px-3 py-1.5 border border-zinc-300 bg-white hover:border-[#1C1C1C] text-[#1C1C1C] text-[11.5px] font-semibold uppercase tracking-[0.16em] transition-all duration-200 shadow-xs hover:-translate-y-0.5">
                 Label STEP Certified
               </span>
-              <span className="inline-flex items-center px-3 py-1.5 border border-zinc-300 bg-white hover:border-[#1C1C1C] text-[#1C1C1C] text-[10px] font-semibold uppercase tracking-[0.16em] transition-all duration-200 shadow-xs hover:-translate-y-0.5">
+              <span className="inline-flex items-center px-3 py-1.5 border border-zinc-300 bg-white hover:border-[#1C1C1C] text-[#1C1C1C] text-[11.5px] font-semibold uppercase tracking-[0.16em] transition-all duration-200 shadow-xs hover:-translate-y-0.5">
                 CEPC Member
               </span>
             </div>
@@ -203,7 +203,7 @@ export function Footer() {
               <li className="pt-3">
                 <Link
                   href="/shop"
-                  className="group relative inline-flex items-center justify-between w-full py-2.5 px-3.5 bg-[#1C1C1C] hover:bg-white text-white hover:text-[#1C1C1C] border border-[#1C1C1C] text-[10.5px] font-semibold uppercase tracking-[0.16em] transition-all duration-300 ease-out hover:-translate-y-0.5 hover:shadow-md active:translate-y-0"
+                  className="group relative inline-flex items-center justify-between w-full py-2.5 px-3.5 bg-[#1C1C1C] hover:bg-white text-white hover:text-[#1C1C1C] border border-[#1C1C1C] text-[12px] font-semibold uppercase tracking-[0.16em] transition-all duration-300 ease-out hover:-translate-y-0.5 hover:shadow-md active:translate-y-0"
                 >
                   <span>View More</span>
                   <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 ease-out group-hover:translate-x-1 flex-shrink-0 ml-1.5" />
@@ -314,7 +314,7 @@ export function Footer() {
             <div>
               © {new Date().getFullYear()} Tajmahal Products. {t("footer_rights")}
             </div>
-            <div className="text-[10px] text-zinc-400">
+            <div className="text-[11.5px] text-zinc-400">
               {t("footer_credentials")}
             </div>
           </div>

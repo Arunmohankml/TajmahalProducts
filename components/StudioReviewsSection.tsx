@@ -56,7 +56,7 @@ export const StudioReviewsSection: React.FC = () => {
                     <Star key={i} className="w-4 h-4 fill-current" />
                   ))}
                 </div>
-                <span className="px-2.5 py-0.5 rounded-md bg-white border border-zinc-200 font-mono text-[10px] text-emerald-700 font-bold">
+                <span className="px-2.5 py-0.5 rounded-md bg-white border border-zinc-200 font-mono text-[11.5px] text-emerald-700 font-bold">
                   {rev.daysAlive}
                 </span>
               </div>
@@ -71,7 +71,7 @@ export const StudioReviewsSection: React.FC = () => {
                 <p className="text-sm font-bold text-zinc-900 tracking-tight">{rev.name}</p>
                 <p className="text-xs text-zinc-500">{rev.role}</p>
               </div>
-              <span className="text-[11px] font-mono font-medium text-zinc-400">
+              <span className="text-[12.5px] font-mono font-medium text-zinc-400">
                 {rev.product}
               </span>
             </div>

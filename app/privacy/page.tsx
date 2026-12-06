@@ -9,7 +9,7 @@ export default function PrivacyPage() {
     <div className="bg-white text-[#1C1C1C] min-h-screen">
       <section className="bg-[#F8F9FA] border-b border-[#EBEBEB] py-14 sm:py-20 text-center">
         <div className="max-w-4xl mx-auto px-4 space-y-3">
-          <div className="text-[10px] sm:text-[11px] font-semibold tracking-[0.25em] uppercase text-[#0F2C59]">
+          <div className="text-[11.5px] sm:text-[12.5px] font-semibold tracking-[0.25em] uppercase text-[#0F2C59]">
             Trade & Client Security
           </div>
           <h1 className="text-3xl sm:text-5xl font-normal uppercase tracking-[0.2em] text-[#1C1C1C]">

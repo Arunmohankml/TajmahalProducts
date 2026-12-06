@@ -111,7 +111,7 @@ export default function ArticlePage({ params }: Props) {
               <span>Back to Blog Spot</span>
             </Link>
 
-            <div className="text-[10px] uppercase tracking-[0.25em] text-[#0F2C59] font-semibold pt-2">
+            <div className="text-[11.5px] uppercase tracking-[0.25em] text-[#0F2C59] font-semibold pt-2">
               {legacy.category}
             </div>
 
@@ -177,7 +177,7 @@ export default function ArticlePage({ params }: Props) {
             <span>Back to Blog Spot</span>
           </Link>
 
-          <div className="text-[10px] uppercase tracking-[0.25em] text-[#0F2C59] font-semibold pt-2">
+          <div className="text-[11.5px] uppercase tracking-[0.25em] text-[#0F2C59] font-semibold pt-2">
             {post.category}
           </div>
 

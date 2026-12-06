@@ -76,7 +76,7 @@ export const COMPANY_PROFILE = {
   certifications: [
     {
       id: "cepc",
-      name: "Carpet Export Promotion Council (CEPC)",
+      name: "Carpet Export Promotion Council",
       subtitle: "Ministry of Textiles, Government of India",
       image: "/images/cepc-mark.png"
     },

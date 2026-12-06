@@ -211,7 +211,7 @@ export function AtelierChatbot() {
           if (paragraph.startsWith("• ") || paragraph.startsWith("1. ")) {
             const lines = paragraph.split("\n");
             return (
-              <ul key={pIdx} className="space-y-1.5 my-2 pl-1 text-[13px] leading-relaxed">
+              <ul key={pIdx} className="space-y-1.5 my-2 pl-1 text-[14.5px] leading-relaxed">
                 {lines.map((line, lIdx) => {
                   const cleanedLine = line.replace(/^[•\d\.\s]+/, "");
                   return (
@@ -226,7 +226,7 @@ export function AtelierChatbot() {
           }
 
           return (
-            <p key={pIdx} className="text-[13px] leading-relaxed mb-2 last:mb-0">
+            <p key={pIdx} className="text-[14.5px] leading-relaxed mb-2 last:mb-0">
               {parseInlineFormatting(paragraph)}
             </p>
           );
@@ -393,14 +393,14 @@ export function AtelierChatbot() {
 
             {/* Quick Contact Ribbon */}
             <div className="bg-[#FAFAFA] border-b border-[#E4E4E7] px-4 py-2 flex items-center justify-between text-xs text-[#525252] flex-shrink-0">
-              <span className="text-[11px] uppercase tracking-wider text-neutral-500 font-medium">
+              <span className="text-[12.5px] uppercase tracking-wider text-neutral-500 font-medium">
                 Live Export Desk
               </span>
               <a
                 href="https://wa.me/918299501435?text=Hello%20Tajmahal%20Products%2C%20connecting%20from%20your%20website%20concierge."
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#18181B] hover:underline"
+                className="inline-flex items-center gap-1 text-[12.5px] font-semibold text-[#18181B] hover:underline"
               >
                 <span>WhatsApp: +91 82995 01435</span>
                 <ExternalLink className="w-3 h-3" />
@@ -470,7 +470,7 @@ export function AtelierChatbot() {
                         <button
                           key={qIdx}
                           onClick={() => handleSendMessage(q)}
-                          className="text-[11px] tracking-wide bg-[#FAFAFA] hover:bg-neutral-100 text-neutral-700 hover:text-black border border-[#E4E4E7] hover:border-black rounded-full px-2.5 py-1 transition-colors text-left"
+                          className="text-[12.5px] tracking-wide bg-[#FAFAFA] hover:bg-neutral-100 text-neutral-700 hover:text-black border border-[#E4E4E7] hover:border-black rounded-full px-2.5 py-1 transition-colors text-left"
                         >
                           {q}
                         </button>
@@ -478,7 +478,7 @@ export function AtelierChatbot() {
                     </motion.div>
                   )}
 
-                  <span className="text-[10px] text-neutral-400 mt-1 px-1">
+                  <span className="text-[11.5px] text-neutral-400 mt-1 px-1">
                     {msg.timestamp}
                   </span>
                 </div>
@@ -528,7 +528,7 @@ export function AtelierChatbot() {
                   <Send className="w-4 h-4 ml-0.5" />
                 </button>
               </form>
-              <div className="mt-1.5 flex items-center justify-center gap-2 text-[10px] text-neutral-400">
+              <div className="mt-1.5 flex items-center justify-center gap-2 text-[11.5px] text-neutral-400">
                 <span>Handmade in Bhadohi Since 1967</span>
                 <span>•</span>
                 <span>Fuzzy Spell-Check Active</span>

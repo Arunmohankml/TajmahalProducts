@@ -37,7 +37,7 @@ export function ShortlistDrawer() {
               <h2 className="text-base font-normal uppercase tracking-[0.16em] text-[#1C1C1C]">
                 Shortlisted Pieces
               </h2>
-              <p className="text-[10px] tracking-[0.2em] uppercase text-[#0F2C59] font-medium">
+              <p className="text-[11.5px] tracking-[0.2em] uppercase text-[#0F2C59] font-medium">
                 {shortlist.length} {shortlist.length === 1 ? "Piece" : "Pieces"} Curated
               </p>
             </div>
@@ -67,10 +67,10 @@ export function ShortlistDrawer() {
           ) : (
             <>
               <div className="flex items-center justify-between text-xs text-[#767676] pb-2 border-b border-[#EBEBEB]">
-                <span className="uppercase tracking-wider text-[11px]">Selected Carpet Designs</span>
+                <span className="uppercase tracking-wider text-[12.5px]">Selected Carpet Designs</span>
                 <button
                   onClick={clearShortlist}
-                  className="text-[#0F2C59] hover:underline text-[11px] uppercase tracking-wider"
+                  className="text-[#0F2C59] hover:underline text-[12.5px] uppercase tracking-wider"
                 >
                   Clear All
                 </button>
@@ -94,9 +94,9 @@ export function ShortlistDrawer() {
                       <h4 className="text-xs uppercase tracking-wider font-medium text-[#1C1C1C] truncate">
                         {item.title}
                       </h4>
-                      <p className="text-[11px] font-mono text-[#0F2C59]">{item.order_code}</p>
-                      <p className="text-[11px] text-[#767676]">{item.collection_name} · {item.weave}</p>
-                      <p className="text-[11px] text-[#1C1C1C]">{item.color}</p>
+                      <p className="text-[12.5px] font-mono text-[#0F2C59]">{item.order_code}</p>
+                      <p className="text-[12.5px] text-[#767676]">{item.collection_name} · {item.weave}</p>
+                      <p className="text-[12.5px] text-[#1C1C1C]">{item.color}</p>
                     </div>
 
                     <button
@@ -111,7 +111,7 @@ export function ShortlistDrawer() {
               </div>
 
               <div className="pt-3">
-                <label className="block text-[11px] uppercase tracking-wider text-[#767676] mb-1.5">
+                <label className="block text-[12.5px] uppercase tracking-wider text-[#767676] mb-1.5">
                   Optional Project Dimensions / Room Notes
                 </label>
                 <textarea

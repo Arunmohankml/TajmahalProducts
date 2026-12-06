@@ -30,7 +30,7 @@ export function CarpetCard({ product }: { product: CarpetProduct }) {
       {/* Typography: TITLE | SIZE | COLLECTION | COLORWAY */}
       <div className="space-y-1.5 pt-1">
         <Link href={`/shop/${product.id}`} className="block group/title">
-          <h3 className="text-[11px] sm:text-xs font-normal uppercase tracking-[0.11em] sm:tracking-[0.13em] text-[#1C1C1C] group-hover/title:text-[#0F2C59] transition-colors line-clamp-2 leading-relaxed">
+          <h3 className="text-[12.5px] sm:text-xs font-normal uppercase tracking-[0.11em] sm:tracking-[0.13em] text-[#1C1C1C] group-hover/title:text-[#0F2C59] transition-colors line-clamp-2 leading-relaxed">
             {displayName} | {displaySize} | {displayColl} | {displayColor}
           </h3>
         </Link>

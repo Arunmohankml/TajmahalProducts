@@ -37,7 +37,7 @@ export const DarkTelemetrySection: React.FC = () => {
                 <div className="w-[20%] bg-zinc-400 rounded-full" />
               </div>
 
-              <div className="flex flex-wrap items-center gap-3 text-[10px] font-mono text-zinc-400">
+              <div className="flex flex-wrap items-center gap-3 text-[11.5px] font-mono text-zinc-400">
                 <span className="flex items-center space-x-1">
                   <span className="w-2 h-2 rounded-full bg-emerald-400" />
                   <span>LECA BASE</span>
@@ -67,7 +67,7 @@ export const DarkTelemetrySection: React.FC = () => {
             <div className="space-y-4">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-mono text-zinc-400">0 fungal infections</span>
-                <span className="text-[10px] px-2 py-0.5 rounded bg-zinc-800 text-zinc-300 font-mono">
+                <span className="text-[11.5px] px-2 py-0.5 rounded bg-zinc-800 text-zinc-300 font-mono">
                   100% CLEAN
                 </span>
               </div>
@@ -91,7 +91,7 @@ export const DarkTelemetrySection: React.FC = () => {
                 </svg>
               </div>
 
-              <div className="flex items-center justify-between text-[10px] font-mono text-zinc-400 pt-2 border-t border-zinc-800">
+              <div className="flex items-center justify-between text-[11.5px] font-mono text-zinc-400 pt-2 border-t border-zinc-800">
                 <span className="flex items-center space-x-1">
                   <span className="w-2 h-2 rounded-full bg-emerald-400" />
                   <span>SPRINGTAIL PATROL</span>
@@ -122,7 +122,7 @@ export const DarkTelemetrySection: React.FC = () => {
                 </div>
                 <div className="text-xs">
                   <p className="text-white font-medium">Ultra-Clear Float Glass</p>
-                  <p className="text-zinc-500 font-mono text-[11px]">99.2% optic light clarity</p>
+                  <p className="text-zinc-500 font-mono text-[12.5px]">99.2% optic light clarity</p>
                 </div>
               </div>
 
@@ -132,7 +132,7 @@ export const DarkTelemetrySection: React.FC = () => {
                 </div>
                 <div className="text-xs">
                   <p className="text-white font-medium">Springtail Bio-Guard</p>
-                  <p className="text-zinc-500 font-mono text-[11px]">Consumes decaying leaves</p>
+                  <p className="text-zinc-500 font-mono text-[12.5px]">Consumes decaying leaves</p>
                 </div>
               </div>
 
@@ -142,7 +142,7 @@ export const DarkTelemetrySection: React.FC = () => {
                 </div>
                 <div className="text-xs">
                   <p className="text-white font-medium">Shockproof Foam Cradle</p>
-                  <p className="text-zinc-500 font-mono text-[11px]">Zero transit glass breakage</p>
+                  <p className="text-zinc-500 font-mono text-[12.5px]">Zero transit glass breakage</p>
                 </div>
               </div>
 

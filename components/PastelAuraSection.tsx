@@ -215,7 +215,7 @@ export const PastelAuraSection: React.FC = () => {
               </div>
 
               <div className="flex-1 min-w-0 space-y-1">
-                <span className="text-[10px] font-mono text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200 font-bold">
+                <span className="text-[11.5px] font-mono text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200 font-bold">
                   99.4% OPTIMAL MATCH
                 </span>
                 <h4 className="text-sm font-bold text-zinc-950 truncate">{matchedProduct.name}</h4>
@@ -229,7 +229,7 @@ export const PastelAuraSection: React.FC = () => {
             <button
               type="button"
               onClick={handleQuickAdd}
-              className={`w-full py-3.5 px-6 rounded-xl text-[14px] font-semibold transition-all shadow-xs flex items-center justify-center space-x-2 cursor-pointer ${
+              className={`w-full py-3.5 px-6 rounded-xl text-[15.5px] font-semibold transition-all shadow-xs flex items-center justify-center space-x-2 cursor-pointer ${
                 added
                   ? "bg-emerald-600 text-white"
                   : "bg-[#18181b] hover:bg-zinc-800 text-white"

@@ -8,6 +8,12 @@ const config: Config = {
   ],
   theme: {
     extend: {
+      fontSize: {
+        xs: ["0.85rem", { lineHeight: "1.35rem" }],
+        sm: ["0.96rem", { lineHeight: "1.5rem" }],
+        base: ["1.06rem", { lineHeight: "1.65rem" }],
+        lg: ["1.16rem", { lineHeight: "1.75rem" }],
+      },
       colors: {
         hmc: {
           navy: "#0F2C59",

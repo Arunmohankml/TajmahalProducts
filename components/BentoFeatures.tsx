@@ -47,7 +47,7 @@ export const BentoFeatures: React.FC = () => {
               </svg>
             </div>
 
-            <div className="flex items-center justify-between text-[11px] text-zinc-400 pt-2 border-t border-zinc-800 font-mono">
+            <div className="flex items-center justify-between text-[12.5px] text-zinc-400 pt-2 border-t border-zinc-800 font-mono">
               <span className="flex items-center space-x-1">
                 <span className="w-2 h-2 rounded-full bg-emerald-400" />
                 <span>EVAPORATION OK</span>
@@ -108,28 +108,28 @@ export const BentoFeatures: React.FC = () => {
 
           {/* Inset Table Card with Badges (AnonVote Inset 3) */}
           <div className="bg-white rounded-2xl p-5 border border-zinc-200/80 shadow-xs space-y-3 font-mono text-xs">
-            <div className="flex items-center justify-between text-zinc-400 text-[10px] font-bold uppercase pb-1 border-b border-zinc-100">
+            <div className="flex items-center justify-between text-zinc-400 text-[11.5px] font-bold uppercase pb-1 border-b border-zinc-100">
               <span>PARAMETER</span>
               <span>METRIC</span>
             </div>
 
             <div className="flex items-center justify-between">
               <span className="text-zinc-800 font-medium">Relative Humidity</span>
-              <span className="px-2.5 py-0.5 rounded-md bg-purple-50 text-purple-700 text-[11px] font-bold border border-purple-200">
+              <span className="px-2.5 py-0.5 rounded-md bg-purple-50 text-purple-700 text-[12.5px] font-bold border border-purple-200">
                 85% - 95%
               </span>
             </div>
 
             <div className="flex items-center justify-between">
               <span className="text-zinc-800 font-medium">CondensationCycle</span>
-              <span className="px-2.5 py-0.5 rounded-md bg-emerald-50 text-emerald-700 text-[11px] font-bold border border-emerald-200">
+              <span className="px-2.5 py-0.5 rounded-md bg-emerald-50 text-emerald-700 text-[12.5px] font-bold border border-emerald-200">
                 BALANCED
               </span>
             </div>
 
             <div className="flex items-center justify-between">
               <span className="text-zinc-800 font-medium">Lichen&MossViability</span>
-              <span className="px-2.5 py-0.5 rounded-md bg-blue-50 text-blue-700 text-[11px] font-bold border border-blue-200">
+              <span className="px-2.5 py-0.5 rounded-md bg-blue-50 text-blue-700 text-[12.5px] font-bold border border-blue-200">
                 OPTIMAL
               </span>
             </div>

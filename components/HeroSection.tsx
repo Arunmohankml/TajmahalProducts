@@ -78,7 +78,7 @@ export const HeroSection: React.FC = () => {
       <div className="relative z-20 max-w-5xl mx-auto px-4 sm:px-6 text-center space-y-7">
         
         {/* Top Pill Tag (AnonVote Signature Style) */}
-        <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-zinc-50/90 backdrop-blur-xs border border-zinc-200/80 text-[13px] font-medium text-zinc-600 shadow-2xs">
+        <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-zinc-50/90 backdrop-blur-xs border border-zinc-200/80 text-[14.5px] font-medium text-zinc-600 shadow-2xs">
           <span className="w-2 h-2 rounded-xs bg-[#f87171]" />
           <span className="tracking-wide uppercase font-semibold text-xs">BIOPHILIC LIVING ECOSYSTEMS</span>
         </div>
@@ -97,7 +97,7 @@ export const HeroSection: React.FC = () => {
         <div className="pt-2 flex flex-wrap items-center justify-center gap-4">
           <Link
             href="/shop"
-            className="px-7 py-3.5 rounded-xl bg-[#18181b] hover:bg-zinc-800 text-white text-[15px] font-medium transition-all shadow-sm flex items-center space-x-2 cursor-pointer group"
+            className="px-7 py-3.5 rounded-xl bg-[#18181b] hover:bg-zinc-800 text-white text-[16.5px] font-medium transition-all shadow-sm flex items-center space-x-2 cursor-pointer group"
           >
             <span>Explore Living Collection</span>
             <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
@@ -105,7 +105,7 @@ export const HeroSection: React.FC = () => {
 
           <Link
             href="/build"
-            className="px-6 py-3.5 rounded-xl bg-zinc-100 hover:bg-zinc-200 text-zinc-800 text-[15px] font-medium transition-all cursor-pointer flex items-center space-x-2"
+            className="px-6 py-3.5 rounded-xl bg-zinc-100 hover:bg-zinc-200 text-zinc-800 text-[16.5px] font-medium transition-all cursor-pointer flex items-center space-x-2"
           >
             <Compass className="w-4 h-4 text-zinc-600" />
             <span>Launch Custom Studio Builder</span>
