@@ -853,7 +853,7 @@ export function Navbar() {
             onClick={() => setMobileOpen(false)}
             className="py-2.5 border-b border-zinc-100 flex items-center justify-between hover:text-zinc-500 transition-colors"
           >
-            <span>{t("nav_collections")} (55 Pieces)</span>
+            <span>{t("nav_collections")}</span>
             <span className="text-[#1C1C1C]">→</span>
           </Link>
           <Link
@@ -861,7 +861,7 @@ export function Navbar() {
             onClick={() => setMobileOpen(false)}
             className="py-2.5 border-b border-zinc-100 flex items-center justify-between hover:text-zinc-500 transition-colors"
           >
-            <span>{t("nav_explore")} · Six Generations</span>
+            <span>{t("nav_explore")}</span>
             <span className="text-zinc-400">→</span>
           </Link>
           <Link
@@ -869,7 +869,7 @@ export function Navbar() {
             onClick={() => setMobileOpen(false)}
             className="py-2.5 border-b border-zinc-100 flex items-center justify-between hover:text-zinc-500 transition-colors"
           >
-            <span>Founder Biography · Haji Jalil</span>
+            <span>Founder Biography</span>
             <span className="text-zinc-400">→</span>
           </Link>
           <Link
@@ -877,7 +877,7 @@ export function Navbar() {
             onClick={() => setMobileOpen(false)}
             className="py-2.5 border-b border-zinc-100 flex items-center justify-between hover:text-zinc-500 transition-colors"
           >
-            <span>{t("nav_journal")} · Stories</span>
+            <span>{t("nav_journal")}</span>
             <span className="text-zinc-400">→</span>
           </Link>
           <Link
@@ -885,7 +885,7 @@ export function Navbar() {
             onClick={() => setMobileOpen(false)}
             className="py-2.5 border-b border-zinc-100 flex items-center justify-between hover:text-zinc-500 transition-colors"
           >
-            <span>Carpet Care & Restoration</span>
+            <span>Carpet Care</span>
             <span className="text-zinc-400">→</span>
           </Link>
           <Link
@@ -893,7 +893,7 @@ export function Navbar() {
             onClick={() => setMobileOpen(false)}
             className="py-2.5 border-b border-zinc-100 flex items-center justify-between hover:text-zinc-500 transition-colors"
           >
-            <span>{t("nav_contact")} & Bespoke Inquiries</span>
+            <span>Contact Us</span>
             <span className="text-zinc-400">→</span>
           </Link>
           <Link

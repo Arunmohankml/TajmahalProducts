@@ -449,20 +449,20 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#EBEBEB] pb-6">
             <div>
-              <div className="text-[12.5px] uppercase tracking-[0.22em] text-[#0F2C59] font-semibold">
+              <div className="hidden sm:block text-[12.5px] uppercase tracking-[0.22em] text-[#0F2C59] font-semibold">
                 Curated Heirloom Pieces
               </div>
-              <h2 className="text-2xl sm:text-3xl font-normal uppercase tracking-[0.16em] text-[#1C1C1C] mt-1">
+              <h2 className="text-2xl sm:text-3xl font-normal uppercase tracking-[0.16em] text-[#1C1C1C] sm:mt-1">
                 <span className="sm:hidden">Featured Collections</span>
                 <span className="hidden sm:inline">Featured Rug Collections</span>
               </h2>
             </div>
 
-            {/* Collection Tabs with Gliding Navy Bar */}
-            <div className="flex items-center space-x-6 text-xs uppercase tracking-[0.18em]">
+            {/* Collection Tabs with Gliding Bar */}
+            <div className="flex items-center space-x-4 sm:space-x-6 text-[10px] sm:text-xs uppercase tracking-[0.11em] sm:tracking-[0.18em]">
               <button
                 onClick={() => setActiveTab("traditional")}
-                className={`relative py-2 px-1 transition-colors ${
+                className={`relative py-1 sm:py-2 px-0.5 sm:px-1 whitespace-nowrap transition-colors ${
                   activeTab === "traditional"
                     ? "text-[#0F2C59] font-semibold"
                     : "text-[#767676] hover:text-[#1C1C1C]"
@@ -480,7 +480,7 @@ export default function HomePage() {
 
               <button
                 onClick={() => setActiveTab("modern")}
-                className={`relative py-2 px-1 transition-colors ${
+                className={`relative py-1 sm:py-2 px-0.5 sm:px-1 whitespace-nowrap transition-colors ${
                   activeTab === "modern"
                     ? "text-[#0F2C59] font-semibold"
                     : "text-[#767676] hover:text-[#1C1C1C]"

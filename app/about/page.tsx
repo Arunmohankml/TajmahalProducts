@@ -163,13 +163,13 @@ export default function AboutPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-10 items-center">
             <div className="md:col-span-5 text-center">
-              <div className="relative max-w-xs mx-auto">
+              <div className="relative max-w-xs mx-auto flex flex-col">
                 <img
                   src="/images/site/Late_Haji_Jalil_Ahmad_Ansari__found.jpg"
                   alt="Late Haji Jalil Ahmad Ansari"
-                  className="w-full h-auto object-cover border border-[#EBEBEB]"
+                  className="w-full h-auto object-cover border border-[#EBEBEB] order-2 md:order-1"
                 />
-                <div className="pt-3.5 text-center">
+                <div className="order-1 md:order-2 pb-3.5 md:pb-0 md:pt-3.5 text-center">
                   <div className="text-sm font-semibold uppercase tracking-wider text-[#1C1C1C]">
                     Late Haji Jalil Ahmad Ansari
                   </div>
