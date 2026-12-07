@@ -73,6 +73,21 @@ const ATELIER_SLIDES = [
   },
 ];
 
+const FEATURED_SLIDE_VARIANTS = {
+  enter: (dir: number) => ({
+    x: dir > 0 ? 72 : -72,
+    opacity: 0,
+  }),
+  center: {
+    x: 0,
+    opacity: 1,
+  },
+  exit: (dir: number) => ({
+    x: dir > 0 ? -72 : 72,
+    opacity: 0,
+  }),
+};
+
 export default function HomePage() {
   const { t } = useLanguage();
   const [products, setProducts] = useState<CarpetProduct[]>([]);
@@ -100,6 +115,13 @@ export default function HomePage() {
     }, 3600);
     return () => window.clearInterval(timer);
   }, [atelierIndex, atelierPaused]);
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setActiveTab((prev) => (prev === "traditional" ? "modern" : "traditional"));
+    }, 4500);
+    return () => window.clearInterval(timer);
+  }, [activeTab]);
 
   const loadCatalog = async () => {
     const list = await tajmahalDb.getProducts();
@@ -424,7 +446,7 @@ export default function HomePage() {
           4. FEATURED COLLECTIONS SHOWCASE (Traditional & Modern Tabs)
          ========================================================================= */}
       <section className="py-12 sm:py-16 bg-white border-b border-[#EBEBEB]">
-        <div className="max-w-[1620px] mx-auto px-4 sm:px-8 lg:px-12 space-y-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#EBEBEB] pb-6">
             <div>
               <div className="text-[12.5px] uppercase tracking-[0.22em] text-[#0F2C59] font-semibold">
@@ -476,30 +498,40 @@ export default function HomePage() {
             </div>
           </div>
 
-          {/* Grid of Carpet Cards with Smooth Section Switch Animation: 2 on mobile, more gap and wider width */}
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={activeTab}
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -12 }}
-              transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-              className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-4 sm:gap-x-7 lg:gap-x-9 gap-y-12 sm:gap-y-16 lg:gap-y-20"
-            >
-              {(activeTab === "traditional" ? traditionalProducts : modernProducts)
-                .slice(0, 8)
-                .map((product) => (
-                  <CarpetCard key={product.id} product={product} />
-                ))}
-            </motion.div>
-          </AnimatePresence>
+          {/* Single-Row Carpet Showcase with Directional Left <-> Right Slide Animation */}
+          <div className="overflow-hidden">
+            <AnimatePresence mode="wait" initial={false} custom={activeTab === "modern" ? 1 : -1}>
+              <motion.div
+                key={activeTab}
+                custom={activeTab === "modern" ? 1 : -1}
+                variants={FEATURED_SLIDE_VARIANTS}
+                initial="enter"
+                animate="center"
+                exit="exit"
+                transition={{ duration: 0.48, ease: [0.22, 1, 0.36, 1] }}
+                className="grid grid-cols-2 md:grid-cols-4 gap-x-4 sm:gap-x-7 lg:gap-x-9 gap-y-10"
+              >
+                {(activeTab === "traditional" ? traditionalProducts : modernProducts)
+                  .slice(0, 4)
+                  .map((product) => (
+                    <CarpetCard
+                      key={product.id}
+                      product={product}
+                      nameOnly
+                      slim
+                      centered
+                    />
+                  ))}
+              </motion.div>
+            </AnimatePresence>
+          </div>
 
           <div className="text-center pt-4 sm:pt-6">
             <Link
               href="/shop"
               className="btn-stroke-navy inline-flex items-center space-x-2 px-8 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] shadow-sm"
             >
-              <span>View All 55 Exclusive Pieces</span>
+              <span>View More</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
@@ -523,40 +555,23 @@ export default function HomePage() {
                   <div className="text-xs uppercase tracking-[0.16em] font-semibold text-[#1C1C1C]">
                     Late Haji Jalil Ahmad Ansari
                   </div>
-                  <div className="text-[11.5px] uppercase tracking-widest text-[#0F2C59] font-medium">
-                    Founder & Master Craftsman · Bhadohi
+                  <div className="text-[11.5px] uppercase tracking-widest text-[#767676] font-medium">
+                    Founder &amp; Master Craftsman &middot; Bhadohi
                   </div>
                 </div>
               </div>
             </div>
 
-            <div className="md:col-span-7 space-y-4">
-              <div className="text-xs uppercase tracking-[0.22em] text-[#0F2C59] font-semibold">
-                In Honour of Our Founder
-              </div>
-              <h2 className="text-2xl sm:text-3xl font-normal uppercase tracking-[0.16em] text-[#1C1C1C]">
-                Six Generations of Craftsmanship & Leadership
+            <div className="md:col-span-7 text-center flex flex-col items-center space-y-5">
+              <h2 className="text-2xl sm:text-3xl font-normal uppercase tracking-[0.16em] text-[#1C1C1C] leading-snug max-w-2xl">
+                Six Generations of Craftsmanship &amp; Leadership
               </h2>
-              <p className="text-xs sm:text-sm text-[#1C1C1C] leading-relaxed">
-                The foundation of Tajmahal Products was established through the dedication and leadership of Late Mr. Jalil Ahmad Ansari. Having mastered every stage of carpet production, including design development, wool dyeing, knotting, washing, clipping, and finishing, he represented Bhadohi weaving internationally for decades.
+              <p className="text-xs sm:text-sm text-[#1C1C1C] leading-relaxed max-w-2xl">
+                The foundation of Tajmahal Products was established through the dedication and leadership of Late Mr. Jalil Ahmad Ansari. Having mastered every stage of carpet production, including design development, wool dyeing, knotting, washing, clipping, and finishing, he represented Bhadohi weaving internationally for decades, serving as Honorary Secretary of the All India Carpet Manufacturers Association (AICMA) for 4 consecutive years, President of the All India Carpet Trade Fair Committee for 6 consecutive years, and an Elected Member of the Committee of Administration at CEPC New Delhi for over 18 years.
               </p>
-              <div className="space-y-2 text-xs text-[#1C1C1C] pt-2 border-t border-zinc-200">
-                <div className="flex items-center space-x-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#0F2C59]" />
-                  <span><strong>Honorary Secretary:</strong> All India Carpet Manufacturers Association (AICMA), 4 consecutive years</span>
-                </div>
-                <div className="flex items-center space-x-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#0F2C59]" />
-                  <span><strong>President:</strong> All India Carpet Trade Fair Committee, 6 consecutive years</span>
-                </div>
-                <div className="flex items-center space-x-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#0F2C59]" />
-                  <span><strong>Elected Member:</strong> Committee of Administration, CEPC New Delhi (over 18 years)</span>
-                </div>
-              </div>
 
               {/* Animated Black-Stroked Read More Button */}
-              <div className="pt-3">
+              <div className="pt-2">
                 <motion.div
                   whileHover={{ scale: 1.02, y: -2 }}
                   whileTap={{ scale: 0.98 }}

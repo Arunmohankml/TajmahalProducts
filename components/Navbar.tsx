@@ -130,7 +130,7 @@ export function Navbar() {
                 setSearchOpen(false);
               }}
               className={`lg:hidden p-1.5 -ml-1.5 rounded transition-colors ${
-                isTransparent ? "text-white hover:text-white/80" : "text-[#1C1C1C] hover:text-[#0F2C59]"
+                isTransparent ? "text-white hover:text-white/80" : "text-[#1C1C1C] hover:text-zinc-500"
               }`}
               aria-label="Toggle navigation"
             >
@@ -162,23 +162,23 @@ export function Navbar() {
                 currentIndicator === "explore"
                   ? isTransparent
                     ? "text-white font-semibold"
-                    : "text-[#0F2C59] font-semibold"
+                    : "text-[#1C1C1C] font-semibold"
                   : isTransparent
                   ? "hover:text-white text-white/90"
-                  : "hover:text-[#0F2C59]"
+                  : "hover:text-zinc-500"
               }`}
             >
               <span>{t("nav_explore")}</span>
               <ChevronDown
                 className={`w-3 h-3 transition-transform duration-300 ${
                   exploreOpen ? "rotate-180" : ""
-                } ${isTransparent ? "text-white" : exploreOpen ? "text-[#0F2C59]" : ""}`}
+                } ${isTransparent ? "text-white" : exploreOpen ? "text-[#1C1C1C]" : ""}`}
               />
               {currentIndicator === "explore" && (
                 <motion.div
                   layoutId="navbar-indicator-bar"
                   className={`absolute -bottom-1 left-0 right-0 h-[2.5px] rounded-full ${
-                    isTransparent ? "bg-white" : "bg-[#0F2C59]"
+                    isTransparent ? "bg-white" : "bg-[#1C1C1C]"
                   }`}
                   transition={{ type: "spring", stiffness: 380, damping: 30 }}
                 />
@@ -201,23 +201,23 @@ export function Navbar() {
                 currentIndicator === "collections"
                   ? isTransparent
                     ? "text-white font-semibold"
-                    : "text-[#0F2C59] font-semibold"
+                    : "text-[#1C1C1C] font-semibold"
                   : isTransparent
                   ? "hover:text-white text-white/90"
-                  : "hover:text-[#0F2C59]"
+                  : "hover:text-zinc-500"
               }`}
             >
               <span>{t("nav_collections")}</span>
               <ChevronDown
                 className={`w-3 h-3 transition-transform duration-300 ${
                   collectionsOpen ? "rotate-180" : ""
-                } ${isTransparent ? "text-white" : collectionsOpen ? "text-[#0F2C59]" : ""}`}
+                } ${isTransparent ? "text-white" : collectionsOpen ? "text-[#1C1C1C]" : ""}`}
               />
               {currentIndicator === "collections" && (
                 <motion.div
                   layoutId="navbar-indicator-bar"
                   className={`absolute -bottom-1 left-0 right-0 h-[2.5px] rounded-full ${
-                    isTransparent ? "bg-white" : "bg-[#0F2C59]"
+                    isTransparent ? "bg-white" : "bg-[#1C1C1C]"
                   }`}
                   transition={{ type: "spring", stiffness: 380, damping: 30 }}
                 />
@@ -240,10 +240,10 @@ export function Navbar() {
                 currentIndicator === "journal"
                   ? isTransparent
                     ? "text-white font-semibold"
-                    : "text-[#0F2C59] font-semibold"
+                    : "text-[#1C1C1C] font-semibold"
                   : isTransparent
                   ? "hover:text-white text-white/90"
-                  : "hover:text-[#0F2C59]"
+                  : "hover:text-zinc-500"
               }`}
             >
               <span>{t("nav_journal")}</span>
@@ -251,7 +251,7 @@ export function Navbar() {
                 <motion.div
                   layoutId="navbar-indicator-bar"
                   className={`absolute -bottom-1 left-0 right-0 h-[2.5px] rounded-full ${
-                    isTransparent ? "bg-white" : "bg-[#0F2C59]"
+                    isTransparent ? "bg-white" : "bg-[#1C1C1C]"
                   }`}
                   transition={{ type: "spring", stiffness: 380, damping: 30 }}
                 />
@@ -274,10 +274,10 @@ export function Navbar() {
                 currentIndicator === "contact"
                   ? isTransparent
                     ? "text-white font-semibold"
-                    : "text-[#0F2C59] font-semibold"
+                    : "text-[#1C1C1C] font-semibold"
                   : isTransparent
                   ? "hover:text-white text-white/90"
-                  : "hover:text-[#0F2C59]"
+                  : "hover:text-zinc-500"
               }`}
             >
               <span>{t("nav_contact")}</span>
@@ -285,7 +285,7 @@ export function Navbar() {
                 <motion.div
                   layoutId="navbar-indicator-bar"
                   className={`absolute -bottom-1 left-0 right-0 h-[2.5px] rounded-full ${
-                    isTransparent ? "bg-white" : "bg-[#0F2C59]"
+                    isTransparent ? "bg-white" : "bg-[#1C1C1C]"
                   }`}
                   transition={{ type: "spring", stiffness: 380, damping: 30 }}
                 />
@@ -304,13 +304,13 @@ export function Navbar() {
               className={`h-7 sm:h-8 px-2 sm:px-2.5 rounded-full flex items-center gap-1.5 select-none border transition-all duration-200 ${
                 isTransparent
                   ? "border-white/30 text-white hover:bg-white/15 bg-white/5"
-                  : "border-zinc-300 text-[#1C1C1C] hover:border-[#0F2C59] hover:bg-zinc-50 bg-white"
+                  : "border-zinc-300 text-[#1C1C1C] hover:border-[#1C1C1C] hover:bg-zinc-50 bg-white"
               }`}
               title="Select Language"
               aria-label="Select Language"
               aria-expanded={langOpen}
             >
-              <Globe className={`w-3.5 h-3.5 stroke-[1.8] flex-shrink-0 ${isTransparent ? "text-white" : "text-[#0F2C59]"}`} />
+              <Globe className={`w-3.5 h-3.5 stroke-[1.8] flex-shrink-0 ${isTransparent ? "text-white" : "text-[#1C1C1C]"}`} />
               <span className="font-semibold uppercase text-[12.5px] tracking-wider leading-none">
                 {currentOption.code}
               </span>
@@ -351,14 +351,14 @@ export function Navbar() {
                         }}
                         className={`w-full flex items-center justify-between px-3.5 py-2 text-xs text-left transition-colors ${
                           isSelected
-                            ? "bg-[#0F2C59]/10 font-semibold text-[#0F2C59]"
+                            ? "bg-zinc-100 font-semibold text-[#1C1C1C]"
                             : "text-[#1C1C1C] hover:bg-zinc-50"
                         }`}
                       >
                         <div className="flex items-center space-x-2.5 min-w-0">
                           <span
                             className={`w-5 h-5 rounded flex items-center justify-center text-[10px] font-bold font-mono uppercase flex-shrink-0 ${
-                              isSelected ? "bg-[#0F2C59] text-white" : "bg-zinc-100 text-zinc-700"
+                              isSelected ? "bg-[#1C1C1C] text-white" : "bg-zinc-100 text-zinc-700"
                             }`}
                           >
                             {lang.code}
@@ -374,7 +374,7 @@ export function Navbar() {
                         </div>
 
                         {isSelected && (
-                          <Check className="w-4 h-4 text-[#0F2C59] stroke-[2.5] flex-shrink-0" />
+                          <Check className="w-4 h-4 text-[#1C1C1C] stroke-[2.5] flex-shrink-0" />
                         )}
                       </button>
                     );
@@ -392,7 +392,7 @@ export function Navbar() {
               setMobileOpen(false);
             }}
             className={`p-1 transition-colors ${
-              isTransparent ? "text-white hover:text-white/80" : "text-[#1C1C1C] hover:text-[#0F2C59]"
+              isTransparent ? "text-white hover:text-white/80" : "text-[#1C1C1C] hover:text-zinc-500"
             }`}
             title="Search Catalogue"
             aria-label="Search"
@@ -404,7 +404,7 @@ export function Navbar() {
           <Link
             href="/admin"
             className={`p-1 transition-colors ${
-              isTransparent ? "text-white hover:text-white/80" : "text-[#1C1C1C] hover:text-[#0F2C59]"
+              isTransparent ? "text-white hover:text-white/80" : "text-[#1C1C1C] hover:text-zinc-500"
             }`}
             title="Staff Admin Portal"
             aria-label="Admin"
@@ -416,7 +416,7 @@ export function Navbar() {
           <button
             onClick={() => setIsDrawerOpen(true)}
             className={`p-1 transition-colors relative ${
-              isTransparent ? "text-white hover:text-white/80" : "text-[#1C1C1C] hover:text-[#0F2C59]"
+              isTransparent ? "text-white hover:text-white/80" : "text-[#1C1C1C] hover:text-zinc-500"
             }`}
             title="View Shortlist / Quotes"
             aria-label="Shortlist"
@@ -425,7 +425,7 @@ export function Navbar() {
             {shortlist.length > 0 && (
               <span
                 className={`absolute -top-1.5 -right-1.5 text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center transition-colors ${
-                  isTransparent ? "bg-white text-[#1C1C1C]" : "bg-[#0F2C59] text-white"
+                  isTransparent ? "bg-white text-[#1C1C1C]" : "bg-[#1C1C1C] text-white"
                 }`}
               >
                 {shortlist.length}
@@ -454,147 +454,143 @@ export function Navbar() {
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-10">
-          <div className="grid grid-cols-12 gap-8 lg:gap-12 items-start">
-            {/* Left 8 cols: 3 Categorized Editorial Columns with Sub-Labels */}
-            <div className="col-span-8 grid grid-cols-3 gap-8">
-              {/* Column 1: Heritage & Lineage */}
-              <div className="space-y-4">
-                <div className="text-[11.5px] uppercase font-bold tracking-[0.24em] text-[#0F2C59] pb-2 border-b border-zinc-100">
+          <div className="grid grid-cols-12 gap-8 lg:gap-10 items-start">
+            {/* Left 8 cols: 4 Categorized Single-Line Navigation Columns */}
+            <div className="col-span-8 grid grid-cols-4 gap-6 lg:gap-7">
+              {/* Column 1: Ancestral Heritage */}
+              <div className="space-y-3">
+                <div className="text-[11.5px] uppercase font-bold tracking-[0.18em] text-[#1C1C1C] pb-2 border-b border-zinc-100">
                   Ancestral Heritage
                 </div>
-                <div className="space-y-3.5">
-                  <Link
-                    href="/about#lineage"
-                    onClick={() => setExploreOpen(false)}
-                    className="group block"
-                  >
-                    <div className="text-[14px] font-medium tracking-[0.02em] text-[#1C1C1C] group-hover:text-[#0F2C59] transition-colors">
+                <ul className="space-y-2.5 text-[13px] text-[#1C1C1C]">
+                  <li>
+                    <Link href="/about#lineage" onClick={() => setExploreOpen(false)} className="hover:text-zinc-500 transition-colors block">
                       {t("nav_lineage")}
-                    </div>
-                    <div className="text-[11.5px] text-[#8C8C8C] tracking-wide mt-0.5">
-                      Ancestral history & roots in Bhadohi
-                    </div>
-                  </Link>
-                  <Link
-                    href="/founder"
-                    onClick={() => setExploreOpen(false)}
-                    className="group block"
-                  >
-                    <div className="text-[14px] font-medium tracking-[0.02em] text-[#1C1C1C] group-hover:text-[#0F2C59] transition-colors">
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href="/founder" onClick={() => setExploreOpen(false)} className="hover:text-zinc-500 transition-colors block">
                       {t("nav_founder")}
-                    </div>
-                    <div className="text-[11.5px] text-[#8C8C8C] tracking-wide mt-0.5">
-                      18+ years CEPC leadership tribute
-                    </div>
-                  </Link>
-                  <Link
-                    href="/about#artisans"
-                    onClick={() => setExploreOpen(false)}
-                    className="group block"
-                  >
-                    <div className="text-[14px] font-medium tracking-[0.02em] text-[#1C1C1C] group-hover:text-[#0F2C59] transition-colors">
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href="/about#artisans" onClick={() => setExploreOpen(false)} className="hover:text-zinc-500 transition-colors block">
                       {t("nav_artisans")}
-                    </div>
-                    <div className="text-[11.5px] text-[#8C8C8C] tracking-wide mt-0.5">
-                      Generational master knotters
-                    </div>
-                  </Link>
-                </div>
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href="/about" onClick={() => setExploreOpen(false)} className="hover:text-zinc-500 transition-colors block">
+                      Founded in 1967
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href="/founder" onClick={() => setExploreOpen(false)} className="hover:text-zinc-500 transition-colors block">
+                      CEPC Leadership Tribute
+                    </Link>
+                  </li>
+                </ul>
               </div>
 
-              {/* Column 2: Craft & Standards */}
-              <div className="space-y-4">
-                <div className="text-[11.5px] uppercase font-bold tracking-[0.24em] text-[#0F2C59] pb-2 border-b border-zinc-100">
-                  Loom Craft & Ethics
+              {/* Column 2: Craft & Materials */}
+              <div className="space-y-3">
+                <div className="text-[11.5px] uppercase font-bold tracking-[0.18em] text-[#1C1C1C] pb-2 border-b border-zinc-100">
+                  Craft &amp; Materials
                 </div>
-                <div className="space-y-3.5">
-                  <Link
-                    href="/about#artisans"
-                    onClick={() => setExploreOpen(false)}
-                    className="group block"
-                  >
-                    <div className="text-[14px] font-medium tracking-[0.02em] text-[#1C1C1C] group-hover:text-[#0F2C59] transition-colors">
+                <ul className="space-y-2.5 text-[13px] text-[#1C1C1C]">
+                  <li>
+                    <Link href="/about#artisans" onClick={() => setExploreOpen(false)} className="hover:text-zinc-500 transition-colors block">
                       {t("nav_craft")}
-                    </div>
-                    <div className="text-[11.5px] text-[#8C8C8C] tracking-wide mt-0.5">
-                      Upright looms & the Talim chants
-                    </div>
-                  </Link>
-                  <Link
-                    href="/about#pillars"
-                    onClick={() => setExploreOpen(false)}
-                    className="group block"
-                  >
-                    <div className="text-[14px] font-medium tracking-[0.02em] text-[#1C1C1C] group-hover:text-[#0F2C59] transition-colors">
-                      {t("nav_pillars")}
-                    </div>
-                    <div className="text-[11.5px] text-[#8C8C8C] tracking-wide mt-0.5">
-                      Virgin wool & vegetable dye chemistry
-                    </div>
-                  </Link>
-                  <Link
-                    href="/about#welfare"
-                    onClick={() => setExploreOpen(false)}
-                    className="group block"
-                  >
-                    <div className="text-[14px] font-medium tracking-[0.02em] text-[#1C1C1C] group-hover:text-[#0F2C59] transition-colors">
-                      {t("nav_welfare")}
-                    </div>
-                    <div className="text-[11.5px] text-[#8C8C8C] tracking-wide mt-0.5">
-                      Label STEP & fair-living wages
-                    </div>
-                  </Link>
-                </div>
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href="/about#artisans" onClick={() => setExploreOpen(false)} className="hover:text-zinc-500 transition-colors block">
+                      Upright Looms &amp; Talim
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href="/about#pillars" onClick={() => setExploreOpen(false)} className="hover:text-zinc-500 transition-colors block">
+                      Highland Virgin Wool
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href="/about#pillars" onClick={() => setExploreOpen(false)} className="hover:text-zinc-500 transition-colors block">
+                      Botanical Dye Chemistry
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href="/care" onClick={() => setExploreOpen(false)} className="hover:text-zinc-500 transition-colors block">
+                      Sun-Cured Herbal Wash
+                    </Link>
+                  </li>
+                </ul>
               </div>
 
-              {/* Column 3: Publications & Advisory */}
-              <div className="space-y-4">
-                <div className="text-[11.5px] uppercase font-bold tracking-[0.24em] text-[#0F2C59] pb-2 border-b border-zinc-100">
-                  Publications & Trade
+              {/* Column 3: Ethics & Standards */}
+              <div className="space-y-3">
+                <div className="text-[11.5px] uppercase font-bold tracking-[0.18em] text-[#1C1C1C] pb-2 border-b border-zinc-100">
+                  Ethics &amp; Standards
                 </div>
-                <div className="space-y-3.5">
-                  <Link
-                    href="/news"
-                    onClick={() => setExploreOpen(false)}
-                    className="group block"
-                  >
-                    <div className="text-[14px] font-medium tracking-[0.02em] text-[#1C1C1C] group-hover:text-[#0F2C59] transition-colors">
+                <ul className="space-y-2.5 text-[13px] text-[#1C1C1C]">
+                  <li>
+                    <Link href="/about#pillars" onClick={() => setExploreOpen(false)} className="hover:text-zinc-500 transition-colors block">
+                      {t("nav_pillars")}
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href="/about#welfare" onClick={() => setExploreOpen(false)} className="hover:text-zinc-500 transition-colors block">
+                      {t("nav_welfare")}
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href="/about#welfare" onClick={() => setExploreOpen(false)} className="hover:text-zinc-500 transition-colors block">
+                      Label STEP Fair Trade
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href="/about#pillars" onClick={() => setExploreOpen(false)} className="hover:text-zinc-500 transition-colors block">
+                      Star Export House QA
+                    </Link>
+                  </li>
+                </ul>
+              </div>
+
+              {/* Column 4: Publications & Trade */}
+              <div className="space-y-3">
+                <div className="text-[11.5px] uppercase font-bold tracking-[0.18em] text-[#1C1C1C] pb-2 border-b border-zinc-100">
+                  Publications &amp; Trade
+                </div>
+                <ul className="space-y-2.5 text-[13px] text-[#1C1C1C]">
+                  <li>
+                    <Link href="/news" onClick={() => setExploreOpen(false)} className="hover:text-zinc-500 transition-colors block">
                       {t("nav_journal_art")}
-                    </div>
-                    <div className="text-[11.5px] text-[#8C8C8C] tracking-wide mt-0.5">
-                      50 long-form field publications
-                    </div>
-                  </Link>
-                  <Link
-                    href="/care"
-                    onClick={() => setExploreOpen(false)}
-                    className="group block"
-                  >
-                    <div className="text-[14px] font-medium tracking-[0.02em] text-[#1C1C1C] group-hover:text-[#0F2C59] transition-colors">
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href="/care" onClick={() => setExploreOpen(false)} className="hover:text-zinc-500 transition-colors block">
                       {t("nav_care_manual")}
-                    </div>
-                    <div className="text-[11.5px] text-[#8C8C8C] tracking-wide mt-0.5">
-                      Lanolin preservation & cleaning
-                    </div>
-                  </Link>
-                  <Link
-                    href="/contact"
-                    onClick={() => setExploreOpen(false)}
-                    className="group block"
-                  >
-                    <div className="text-[14px] font-medium tracking-[0.02em] text-[#1C1C1C] group-hover:text-[#0F2C59] transition-colors">
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href="/about#commissions" onClick={() => setExploreOpen(false)} className="hover:text-zinc-500 transition-colors block">
+                      Bespoke Commissions
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href="/contact" onClick={() => setExploreOpen(false)} className="hover:text-zinc-500 transition-colors block">
                       {t("nav_export_desk")}
-                    </div>
-                    <div className="text-[11.5px] text-[#8C8C8C] tracking-wide mt-0.5">
-                      Direct factory container logistics
-                    </div>
-                  </Link>
-                </div>
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href="/contact" onClick={() => setExploreOpen(false)} className="hover:text-zinc-500 transition-colors block">
+                      Factory &amp; Showrooms
+                    </Link>
+                  </li>
+                </ul>
               </div>
             </div>
 
-            {/* Right 4 cols: Singular Architectural Atelier Showcase Panel */}
-            <div className="col-span-4 space-y-4">
+            {/* Right 4 cols: Architectural Atelier Showcase Panel */}
+            <div className="col-span-4 space-y-3.5 pl-4 border-l border-zinc-100">
               <div className="aspect-[16/10] w-full overflow-hidden bg-zinc-200 border border-zinc-200/80">
                 <img
                   src="/hmc_assets/women-empowring-hmc.jpg"
@@ -603,8 +599,8 @@ export function Navbar() {
                 />
               </div>
               <div className="space-y-1.5">
-                <div className="text-[12.5px] uppercase font-bold tracking-[0.22em] text-[#0F2C59]">
-                  Atelier Dispatch · Established 1967
+                <div className="text-[11.5px] uppercase font-semibold tracking-[0.2em] text-[#767676]">
+                  Atelier Dispatch &middot; Established 1967
                 </div>
                 <h4 className="text-sm font-semibold tracking-[0.01em] text-[#1C1C1C]">
                   Six Generations of Loom Mastery
@@ -616,17 +612,17 @@ export function Navbar() {
               <Link
                 href="/about"
                 onClick={() => setExploreOpen(false)}
-                className="inline-flex items-center space-x-1.5 text-[12px] uppercase tracking-[0.18em] font-semibold text-[#1C1C1C] hover:text-[#0F2C59] transition-colors"
+                className="inline-flex items-center space-x-1.5 text-[12px] uppercase tracking-[0.18em] font-semibold text-[#1C1C1C] hover:text-zinc-500 transition-colors"
               >
                 <span>Read Our Atelier Story</span>
-                <span className="text-[#0F2C59]">→</span>
+                <span>→</span>
               </Link>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Full-Width Mega Menu for Our Collections (Architectural Directory + Curated Masterpiece Panel) */}
+      {/* Full-Width Mega Menu for Our Collections (Multi-Column Carpet Directory + Highlight Strip) */}
       <div
         onMouseEnter={() => {
           setHoveredNav("collections");
@@ -637,180 +633,178 @@ export function Navbar() {
           setCollectionsOpen(false);
           setHoveredNav(null);
         }}
-        className={`hidden lg:block absolute top-full left-0 right-0 w-full bg-white text-[#1C1C1C] border-b border-[#EBEBEB] shadow-2xl z-50 transition-all duration-300 ease-out before:absolute before:-top-3 before:left-0 before:w-full before:h-3 before:content-[''] ${
+        className={`hidden lg:block absolute top-full left-0 right-0 w-full bg-white text-[#1C1C1C] border-b border-[#EBEBEB] shadow-2xl z-50 max-h-[calc(100vh-5rem)] overflow-y-auto transition-all duration-300 ease-out before:absolute before:-top-3 before:left-0 before:w-full before:h-3 before:content-[''] ${
           collectionsOpen
             ? "opacity-100 translate-y-0 pointer-events-auto visible"
             : "opacity-0 -translate-y-2 pointer-events-none invisible"
         }`}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-10">
-          <div className="grid grid-cols-12 gap-8 lg:gap-12 items-start">
-            {/* Left 8 cols: 3 Structured Collection Columns */}
-            <div className="col-span-8 grid grid-cols-3 gap-8">
-              {/* Column 1: Classical Heirlooms */}
-              <div className="space-y-4">
-                <div className="text-[11.5px] uppercase font-bold tracking-[0.24em] text-[#0F2C59] pb-2 border-b border-zinc-100">
-                  Classical Heirlooms
-                </div>
-                <div className="space-y-3.5">
-                  <Link
-                    href="/shop?collection=mughal-super"
-                    onClick={() => setCollectionsOpen(false)}
-                    className="group block"
-                  >
-                    <div className="text-[14px] font-medium tracking-[0.02em] text-[#1C1C1C] group-hover:text-[#0F2C59] transition-colors">
-                      {t("nav_mughal_super")}
-                    </div>
-                    <div className="text-[11.5px] text-[#8C8C8C] tracking-wide mt-0.5">
-                      Royal court flora & fine knot count
-                    </div>
-                  </Link>
-                  <Link
-                    href="/shop?collection=mughal"
-                    onClick={() => setCollectionsOpen(false)}
-                    className="group block"
-                  >
-                    <div className="text-[14px] font-medium tracking-[0.02em] text-[#1C1C1C] group-hover:text-[#0F2C59] transition-colors">
-                      {t("nav_mughal")}
-                    </div>
-                    <div className="text-[11.5px] text-[#8C8C8C] tracking-wide mt-0.5">
-                      Intricate central floral medallions
-                    </div>
-                  </Link>
-                  <Link
-                    href="/shop?collection=kazzak"
-                    onClick={() => setCollectionsOpen(false)}
-                    className="group block"
-                  >
-                    <div className="text-[14px] font-medium tracking-[0.02em] text-[#1C1C1C] group-hover:text-[#0F2C59] transition-colors">
-                      {t("nav_kazzak")}
-                    </div>
-                    <div className="text-[11.5px] text-[#8C8C8C] tracking-wide mt-0.5">
-                      Caucasian geometric bold totems
-                    </div>
-                  </Link>
-                </div>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7 lg:py-9">
+          {/* 6-Column Curated Directory */}
+          <div className="grid grid-cols-6 gap-6 lg:gap-8 items-start">
+            {/* Column 1: Collections */}
+            <div className="space-y-3">
+              <div className="text-[12px] font-semibold tracking-[0.06em] text-[#1C1C1C] pb-1.5 border-b border-zinc-100">
+                Collections
               </div>
-
-              {/* Column 2: Contemporary & Minimalist */}
-              <div className="space-y-4">
-                <div className="text-[11.5px] uppercase font-bold tracking-[0.24em] text-[#0F2C59] pb-2 border-b border-zinc-100">
-                  Modern & Tactile
-                </div>
-                <div className="space-y-3.5">
-                  <Link
-                    href="/shop?collection=gabbeh"
-                    onClick={() => setCollectionsOpen(false)}
-                    className="group block"
-                  >
-                    <div className="text-[14px] font-medium tracking-[0.02em] text-[#1C1C1C] group-hover:text-[#0F2C59] transition-colors">
-                      {t("nav_gabbeh")}
-                    </div>
-                    <div className="text-[11.5px] text-[#8C8C8C] tracking-wide mt-0.5">
-                      Nomadic thick pile & earthy tones
-                    </div>
-                  </Link>
-                  <Link
-                    href="/shop?collection=moroccan"
-                    onClick={() => setCollectionsOpen(false)}
-                    className="group block"
-                  >
-                    <div className="text-[14px] font-medium tracking-[0.02em] text-[#1C1C1C] group-hover:text-[#0F2C59] transition-colors">
-                      {t("nav_moroccan")}
-                    </div>
-                    <div className="text-[11.5px] text-[#8C8C8C] tracking-wide mt-0.5">
-                      Plush Berber high-pile comfort
-                    </div>
-                  </Link>
-                  <Link
-                    href="/shop?collection=tufted"
-                    onClick={() => setCollectionsOpen(false)}
-                    className="group block"
-                  >
-                    <div className="text-[14px] font-medium tracking-[0.02em] text-[#1C1C1C] group-hover:text-[#0F2C59] transition-colors">
-                      {t("nav_tufted")}
-                    </div>
-                    <div className="text-[11.5px] text-[#8C8C8C] tracking-wide mt-0.5">
-                      Sculpted loop & geometric tufts
-                    </div>
-                  </Link>
-                </div>
-              </div>
-
-              {/* Column 3: Sourcing & Specifications */}
-              <div className="space-y-4">
-                <div className="text-[11.5px] uppercase font-bold tracking-[0.24em] text-[#0F2C59] pb-2 border-b border-zinc-100">
-                  Custom & Trade
-                </div>
-                <div className="space-y-3.5">
-                  <Link
-                    href="/shop"
-                    onClick={() => setCollectionsOpen(false)}
-                    className="group block"
-                  >
-                    <div className="text-[14px] font-semibold tracking-[0.02em] text-[#0F2C59] group-hover:underline">
-                      View All 55 Catalog Pieces →
-                    </div>
-                    <div className="text-[11.5px] text-[#8C8C8C] tracking-wide mt-0.5">
-                      Explore the complete archive
-                    </div>
-                  </Link>
-                  <Link
-                    href="/contact"
-                    onClick={() => setCollectionsOpen(false)}
-                    className="group block"
-                  >
-                    <div className="text-[14px] font-medium tracking-[0.02em] text-[#1C1C1C] group-hover:text-[#0F2C59] transition-colors">
-                      {t("nav_bespoke_sizes")}
-                    </div>
-                    <div className="text-[11.5px] text-[#8C8C8C] tracking-wide mt-0.5">
-                      Custom sizes from 4x6 to 12x15 ft
-                    </div>
-                  </Link>
-                  <Link
-                    href="/contact"
-                    onClick={() => setCollectionsOpen(false)}
-                    className="group block"
-                  >
-                    <div className="text-[14px] font-medium tracking-[0.02em] text-[#1C1C1C] group-hover:text-[#0F2C59] transition-colors">
-                      {t("nav_arch_orders")}
-                    </div>
-                    <div className="text-[11.5px] text-[#8C8C8C] tracking-wide mt-0.5">
-                      Hospitality & private-label contracts
-                    </div>
-                  </Link>
-                </div>
-              </div>
+              <ul className="space-y-2 text-[13px] text-[#1C1C1C]">
+                <li><Link href="/shop?collection=mughal-super" onClick={() => setCollectionsOpen(false)} className="hover:text-zinc-500 transition-colors block">{t("nav_mughal_super")}</Link></li>
+                <li><Link href="/shop?collection=mughal" onClick={() => setCollectionsOpen(false)} className="hover:text-zinc-500 transition-colors block">{t("nav_mughal")}</Link></li>
+                <li><Link href="/shop?collection=kazzak" onClick={() => setCollectionsOpen(false)} className="hover:text-zinc-500 transition-colors block">{t("nav_kazzak")}</Link></li>
+                <li><Link href="/shop?collection=gabbeh" onClick={() => setCollectionsOpen(false)} className="hover:text-zinc-500 transition-colors block">{t("nav_gabbeh")}</Link></li>
+                <li><Link href="/shop?collection=moroccan" onClick={() => setCollectionsOpen(false)} className="hover:text-zinc-500 transition-colors block">{t("nav_moroccan")}</Link></li>
+                <li><Link href="/shop?collection=tufted" onClick={() => setCollectionsOpen(false)} className="hover:text-zinc-500 transition-colors block">{t("nav_tufted")}</Link></li>
+                <li className="pt-1"><Link href="/shop" onClick={() => setCollectionsOpen(false)} className="font-semibold text-[#1C1C1C] hover:underline block">View All 55 Pieces →</Link></li>
+              </ul>
             </div>
 
-            {/* Right 4 cols: Singular Architectural Atelier Showcase Panel */}
-            <div className="col-span-4 space-y-4">
-              <div className="aspect-[16/10] w-full overflow-hidden bg-zinc-200 border border-zinc-200/80">
+            {/* Column 2: Size */}
+            <div className="space-y-3">
+              <div className="text-[12px] font-semibold tracking-[0.06em] text-[#1C1C1C] pb-1.5 border-b border-zinc-100">
+                Size
+              </div>
+              <ul className="space-y-2 text-[13px] text-[#1C1C1C]">
+                <li><Link href="/shop?size=5x7" onClick={() => setCollectionsOpen(false)} className="hover:text-zinc-500 transition-colors block">5 x 7 ft</Link></li>
+                <li><Link href="/shop?size=6x9" onClick={() => setCollectionsOpen(false)} className="hover:text-zinc-500 transition-colors block">6 x 9 ft</Link></li>
+                <li><Link href="/shop?size=8x10" onClick={() => setCollectionsOpen(false)} className="hover:text-zinc-500 transition-colors block">8 x 10 ft</Link></li>
+                <li><Link href="/shop?size=9x12" onClick={() => setCollectionsOpen(false)} className="hover:text-zinc-500 transition-colors block">9 x 12 ft</Link></li>
+                <li><Link href="/shop?size=10x14" onClick={() => setCollectionsOpen(false)} className="hover:text-zinc-500 transition-colors block">10 x 14 ft</Link></li>
+                <li><Link href="/shop?size=12x15" onClick={() => setCollectionsOpen(false)} className="hover:text-zinc-500 transition-colors block">12 x 15 ft</Link></li>
+                <li><Link href="/shop?size=14x20" onClick={() => setCollectionsOpen(false)} className="hover:text-zinc-500 transition-colors block">14 x 20 ft</Link></li>
+                <li><Link href="/contact" onClick={() => setCollectionsOpen(false)} className="hover:text-zinc-500 transition-colors block">Custom Sizes</Link></li>
+              </ul>
+            </div>
+
+            {/* Column 3: Color */}
+            <div className="space-y-3">
+              <div className="text-[12px] font-semibold tracking-[0.06em] text-[#1C1C1C] pb-1.5 border-b border-zinc-100">
+                Color
+              </div>
+              <ul className="space-y-2 text-[13px] text-[#1C1C1C]">
+                <li><Link href="/shop?color=Red" onClick={() => setCollectionsOpen(false)} className="hover:text-zinc-500 transition-colors block">Red</Link></li>
+                <li><Link href="/shop?color=Cream" onClick={() => setCollectionsOpen(false)} className="hover:text-zinc-500 transition-colors block">Cream</Link></li>
+                <li><Link href="/shop?color=Ivory" onClick={() => setCollectionsOpen(false)} className="hover:text-zinc-500 transition-colors block">Ivory</Link></li>
+                <li><Link href="/shop?color=Navy" onClick={() => setCollectionsOpen(false)} className="hover:text-zinc-500 transition-colors block">Navy</Link></li>
+                <li><Link href="/shop?color=Charcoal" onClick={() => setCollectionsOpen(false)} className="hover:text-zinc-500 transition-colors block">Charcoal</Link></li>
+                <li><Link href="/shop?color=Gold" onClick={() => setCollectionsOpen(false)} className="hover:text-zinc-500 transition-colors block">Gold</Link></li>
+                <li><Link href="/shop?color=Beige" onClick={() => setCollectionsOpen(false)} className="hover:text-zinc-500 transition-colors block">Beige</Link></li>
+                <li><Link href="/shop?color=Grey" onClick={() => setCollectionsOpen(false)} className="hover:text-zinc-500 transition-colors block">Grey</Link></li>
+                <li><Link href="/shop?color=Rust" onClick={() => setCollectionsOpen(false)} className="hover:text-zinc-500 transition-colors block">Rust</Link></li>
+                <li><Link href="/shop?color=Sage" onClick={() => setCollectionsOpen(false)} className="hover:text-zinc-500 transition-colors block">Sage Green</Link></li>
+              </ul>
+            </div>
+
+            {/* Column 4: Style */}
+            <div className="space-y-3">
+              <div className="text-[12px] font-semibold tracking-[0.06em] text-[#1C1C1C] pb-1.5 border-b border-zinc-100">
+                Style
+              </div>
+              <ul className="space-y-2 text-[13px] text-[#1C1C1C]">
+                <li><Link href="/shop?style=Traditional" onClick={() => setCollectionsOpen(false)} className="hover:text-zinc-500 transition-colors block">Traditional</Link></li>
+                <li><Link href="/shop?style=Floral%20Medallion" onClick={() => setCollectionsOpen(false)} className="hover:text-zinc-500 transition-colors block">Floral Medallion</Link></li>
+                <li><Link href="/shop?style=Caucasian%20Tribal" onClick={() => setCollectionsOpen(false)} className="hover:text-zinc-500 transition-colors block">Caucasian Tribal</Link></li>
+                <li><Link href="/shop?style=Berber" onClick={() => setCollectionsOpen(false)} className="hover:text-zinc-500 transition-colors block">Minimal &amp; Berber</Link></li>
+                <li><Link href="/shop?style=Contemporary" onClick={() => setCollectionsOpen(false)} className="hover:text-zinc-500 transition-colors block">Contemporary</Link></li>
+                <li><Link href="/shop?style=Heirloom" onClick={() => setCollectionsOpen(false)} className="hover:text-zinc-500 transition-colors block">Luxury Heirloom</Link></li>
+              </ul>
+            </div>
+
+            {/* Column 5: Construction */}
+            <div className="space-y-3">
+              <div className="text-[12px] font-semibold tracking-[0.06em] text-[#1C1C1C] pb-1.5 border-b border-zinc-100">
+                Construction
+              </div>
+              <ul className="space-y-2 text-[13px] text-[#1C1C1C]">
+                <li><Link href="/shop?weave=Hand-Knotted" onClick={() => setCollectionsOpen(false)} className="hover:text-zinc-500 transition-colors block">Hand-Knotted</Link></li>
+                <li><Link href="/shop?weave=Fine%20Knot" onClick={() => setCollectionsOpen(false)} className="hover:text-zinc-500 transition-colors block">Fine Knot Count</Link></li>
+                <li><Link href="/shop?weave=Highest%20Knot" onClick={() => setCollectionsOpen(false)} className="hover:text-zinc-500 transition-colors block">Highest Knot Density</Link></li>
+                <li><Link href="/shop?weave=Hand-Tufted" onClick={() => setCollectionsOpen(false)} className="hover:text-zinc-500 transition-colors block">Hand-Tufted</Link></li>
+              </ul>
+            </div>
+
+            {/* Column 6: Material & Trade */}
+            <div className="space-y-3">
+              <div className="text-[12px] font-semibold tracking-[0.06em] text-[#1C1C1C] pb-1.5 border-b border-zinc-100">
+                Material &amp; Trade
+              </div>
+              <ul className="space-y-2 text-[13px] text-[#1C1C1C]">
+                <li><Link href="/shop?material=Highland%20Wool" onClick={() => setCollectionsOpen(false)} className="hover:text-zinc-500 transition-colors block">100% Highland Wool</Link></li>
+                <li><Link href="/shop?material=Hand-Spun%20Wool" onClick={() => setCollectionsOpen(false)} className="hover:text-zinc-500 transition-colors block">Hand-Spun Wool</Link></li>
+                <li><Link href="/shop?material=Silk" onClick={() => setCollectionsOpen(false)} className="hover:text-zinc-500 transition-colors block">Wool &amp; Natural Silk</Link></li>
+                <li><Link href="/shop?material=Wool-Blend" onClick={() => setCollectionsOpen(false)} className="hover:text-zinc-500 transition-colors block">Wool / Wool-Blend</Link></li>
+                <li className="pt-1 border-t border-zinc-100"><Link href="/contact" onClick={() => setCollectionsOpen(false)} className="hover:text-zinc-500 transition-colors block">{t("nav_bespoke_sizes")}</Link></li>
+                <li><Link href="/contact" onClick={() => setCollectionsOpen(false)} className="hover:text-zinc-500 transition-colors block">{t("nav_arch_orders")}</Link></li>
+              </ul>
+            </div>
+          </div>
+
+          {/* Bottom Architectural Highlight Strip */}
+          <div className="mt-7 pt-5 border-t border-zinc-100 grid grid-cols-3 gap-6">
+            <Link
+              href="/shop?collection=mughal-super"
+              onClick={() => setCollectionsOpen(false)}
+              className="group flex items-center space-x-3.5"
+            >
+              <div className="w-14 h-16 overflow-hidden bg-zinc-100 border border-zinc-200 flex-shrink-0">
                 <img
                   src="/images/mughal-super/01-kashan-p109-red-cream.jpg"
-                  alt="Featured Heirloom"
-                  className="w-full h-full object-cover hover:scale-105 transition-transform duration-700 ease-out"
+                  alt="Signature Heirlooms"
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
               </div>
-              <div className="space-y-1.5">
-                <div className="text-[12.5px] uppercase font-bold tracking-[0.22em] text-[#0F2C59]">
-                  Curated Collection · 2026 Archive
+              <div>
+                <div className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[#1C1C1C] group-hover:text-zinc-500 transition-colors">
+                  Signature Heirlooms
                 </div>
-                <h4 className="text-sm font-semibold tracking-[0.01em] text-[#1C1C1C]">
-                  Palatial Hand-Knotted Masterworks
-                </h4>
-                <p className="text-[12.5px] text-[#1C1C1C] leading-relaxed">
-                  Pure highland virgin wool and natural vegetal dyes engineered to endure for centuries.
-                </p>
+                <div className="text-[12px] text-[#1C1C1C] mt-0.5">
+                  Mughal Super fine-knot masterworks.
+                </div>
               </div>
-              <Link
-                href="/shop"
-                onClick={() => setCollectionsOpen(false)}
-                className="inline-flex items-center justify-center w-full py-2.5 px-4 text-[12.5px] font-bold uppercase tracking-[0.16em] bg-white text-[#1C1C1C] border-2 border-[#1C1C1C] hover:bg-[#1C1C1C] hover:text-white transition-all duration-300 ease-out shadow-xs"
-              >
-                Browse Full Collection
-              </Link>
-            </div>
+            </Link>
+
+            <Link
+              href="/shop?collection=kazzak"
+              onClick={() => setCollectionsOpen(false)}
+              className="group flex items-center space-x-3.5"
+            >
+              <div className="w-14 h-16 overflow-hidden bg-zinc-100 border border-zinc-200 flex-shrink-0">
+                <img
+                  src="/images/kazzak/kazzak_01.jpg"
+                  alt="Archival Tribal Weaves"
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                />
+              </div>
+              <div>
+                <div className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[#1C1C1C] group-hover:text-zinc-500 transition-colors">
+                  Archival Tribal Weaves
+                </div>
+                <div className="text-[12px] text-[#1C1C1C] mt-0.5">
+                  Hand-knotted Caucasian geometry.
+                </div>
+              </div>
+            </Link>
+
+            <Link
+              href="/contact"
+              onClick={() => setCollectionsOpen(false)}
+              className="group flex items-center space-x-3.5"
+            >
+              <div className="w-14 h-16 overflow-hidden bg-zinc-100 border border-zinc-200 flex-shrink-0">
+                <img
+                  src="/images/tufted/11-tufted-circle-motif.jpg"
+                  alt="Bespoke Commissions"
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                />
+              </div>
+              <div>
+                <div className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[#1C1C1C] group-hover:text-zinc-500 transition-colors">
+                  Bespoke &amp; Trade
+                </div>
+                <div className="text-[12px] text-[#1C1C1C] mt-0.5">
+                  Custom sizes &amp; architectural orders.
+                </div>
+              </div>
+            </Link>
           </div>
         </div>
       </div>
@@ -857,15 +851,15 @@ export function Navbar() {
           <Link
             href="/shop"
             onClick={() => setMobileOpen(false)}
-            className="py-2.5 border-b border-zinc-100 flex items-center justify-between hover:text-[#0F2C59] transition-colors"
+            className="py-2.5 border-b border-zinc-100 flex items-center justify-between hover:text-zinc-500 transition-colors"
           >
             <span>{t("nav_collections")} (55 Pieces)</span>
-            <span className="text-[#0F2C59]">→</span>
+            <span className="text-[#1C1C1C]">→</span>
           </Link>
           <Link
             href="/about"
             onClick={() => setMobileOpen(false)}
-            className="py-2.5 border-b border-zinc-100 flex items-center justify-between hover:text-[#0F2C59] transition-colors"
+            className="py-2.5 border-b border-zinc-100 flex items-center justify-between hover:text-zinc-500 transition-colors"
           >
             <span>{t("nav_explore")} · Six Generations</span>
             <span className="text-zinc-400">→</span>
@@ -873,7 +867,7 @@ export function Navbar() {
           <Link
             href="/founder"
             onClick={() => setMobileOpen(false)}
-            className="py-2.5 border-b border-zinc-100 flex items-center justify-between hover:text-[#0F2C59] transition-colors"
+            className="py-2.5 border-b border-zinc-100 flex items-center justify-between hover:text-zinc-500 transition-colors"
           >
             <span>Founder Biography · Haji Jalil</span>
             <span className="text-zinc-400">→</span>
@@ -881,7 +875,7 @@ export function Navbar() {
           <Link
             href="/news"
             onClick={() => setMobileOpen(false)}
-            className="py-2.5 border-b border-zinc-100 flex items-center justify-between hover:text-[#0F2C59] transition-colors"
+            className="py-2.5 border-b border-zinc-100 flex items-center justify-between hover:text-zinc-500 transition-colors"
           >
             <span>{t("nav_journal")} · Stories</span>
             <span className="text-zinc-400">→</span>
@@ -889,7 +883,7 @@ export function Navbar() {
           <Link
             href="/care"
             onClick={() => setMobileOpen(false)}
-            className="py-2.5 border-b border-zinc-100 flex items-center justify-between hover:text-[#0F2C59] transition-colors"
+            className="py-2.5 border-b border-zinc-100 flex items-center justify-between hover:text-zinc-500 transition-colors"
           >
             <span>Carpet Care & Restoration</span>
             <span className="text-zinc-400">→</span>
@@ -897,7 +891,7 @@ export function Navbar() {
           <Link
             href="/contact"
             onClick={() => setMobileOpen(false)}
-            className="py-2.5 border-b border-zinc-100 flex items-center justify-between hover:text-[#0F2C59] transition-colors"
+            className="py-2.5 border-b border-zinc-100 flex items-center justify-between hover:text-zinc-500 transition-colors"
           >
             <span>{t("nav_contact")} & Bespoke Inquiries</span>
             <span className="text-zinc-400">→</span>
@@ -905,10 +899,10 @@ export function Navbar() {
           <Link
             href="/admin"
             onClick={() => setMobileOpen(false)}
-            className="py-2.5 text-[#0F2C59] font-semibold flex items-center justify-between hover:underline"
+            className="py-2.5 text-[#1C1C1C] font-semibold flex items-center justify-between hover:underline"
           >
             <span>{t("nav_admin")} Portal</span>
-            <span className="text-[#0F2C59]">→</span>
+            <span className="text-[#1C1C1C]">→</span>
           </Link>
         </div>
 
@@ -921,14 +915,14 @@ export function Navbar() {
             aria-expanded={mobileLangOpen}
           >
             <div className="flex items-center space-x-2">
-              <Globe className="w-3.5 h-3.5 text-[#0F2C59]" />
+              <Globe className="w-3.5 h-3.5 text-[#1C1C1C]" />
               <span className="text-[11.5px] uppercase font-semibold text-[#767676] group-hover:text-[#1C1C1C] tracking-wider">
                 Select Language ({currentOption?.nativeName || "English"})
               </span>
             </div>
             <ChevronDown
               className={`w-3.5 h-3.5 text-[#1C1C1C] transition-transform duration-300 ${
-                mobileLangOpen ? "rotate-180 text-[#0F2C59]" : ""
+                mobileLangOpen ? "rotate-180 text-[#1C1C1C]" : ""
               }`}
             />
           </button>
@@ -954,7 +948,7 @@ export function Navbar() {
                     }}
                     className={`py-2 px-2.5 text-xs rounded-lg flex items-center justify-between border transition-all ${
                       isSelected
-                        ? "border-[#0F2C59] bg-[#0F2C59] text-white font-semibold shadow-xs"
+                        ? "border-[#1C1C1C] bg-[#1C1C1C] text-white font-semibold shadow-xs"
                         : "border-zinc-200 bg-zinc-50 text-zinc-700 hover:bg-zinc-100"
                     }`}
                   >

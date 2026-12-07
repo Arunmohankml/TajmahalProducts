@@ -21,15 +21,22 @@ export default function AboutPage() {
   return (
     <div className="bg-white text-[#1C1C1C]">
       {/* Top Banner / Breadcrumb Header */}
-      <section className="relative bg-[#F8F9FA] border-b border-[#EBEBEB] py-14 sm:py-20 text-center overflow-hidden">
+      <section className="relative w-full min-h-[340px] sm:min-h-[420px] flex items-center justify-center bg-[#1C1C1C] text-white border-b border-[#EBEBEB] py-16 sm:py-24 text-center overflow-hidden">
+        <img
+          src="/hmc_assets/hmc-new2.jpg"
+          alt="Master artisan weaving at upright loom in Bhadohi"
+          className="absolute inset-0 w-full h-full object-cover object-[center_28%] filter brightness-[0.65] contrast-105"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/35 to-black/45" />
+
         <div className="max-w-4xl mx-auto px-4 space-y-3 relative z-10">
-          <div className="text-[11.5px] sm:text-[12.5px] font-semibold tracking-[0.25em] uppercase text-[#0F2C59]">
+          <div className="text-[11.5px] sm:text-[12.5px] font-semibold tracking-[0.25em] uppercase text-[#E8D39D]">
             Since 1967 · Bhadohi, India
           </div>
-          <h1 className="text-3xl sm:text-5xl font-normal uppercase tracking-[0.2em] text-[#1C1C1C]">
-            Our Heritage & Legacy
+          <h1 className="text-3xl sm:text-5xl font-normal uppercase tracking-[0.2em] text-white">
+            Our Heritage &amp; Legacy
           </h1>
-          <p className="text-xs sm:text-sm text-[#1C1C1C] max-w-2xl mx-auto leading-relaxed pt-2">
+          <p className="text-xs sm:text-sm text-zinc-100 max-w-2xl mx-auto leading-relaxed pt-2">
             Tajmahal Products is a sixth-generation, family-owned manufacturer and exporter of handmade carpets and rugs, based in Bhadohi, the historic epicenter of Indian handcraftsmanship.
           </p>
         </div>
@@ -156,46 +163,32 @@ export default function AboutPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-10 items-center">
             <div className="md:col-span-5 text-center">
-              <div className="relative max-w-xs mx-auto border border-[#EBEBEB] overflow-hidden bg-white">
+              <div className="relative max-w-xs mx-auto">
                 <img
                   src="/images/site/Late_Haji_Jalil_Ahmad_Ansari__found.jpg"
                   alt="Late Haji Jalil Ahmad Ansari"
-                  className="w-full h-auto object-cover"
+                  className="w-full h-auto object-cover border border-[#EBEBEB]"
                 />
-                <div className="p-4 bg-white border-t border-[#EBEBEB]">
+                <div className="pt-3.5 text-center">
                   <div className="text-sm font-semibold uppercase tracking-wider text-[#1C1C1C]">
                     Late Haji Jalil Ahmad Ansari
                   </div>
-                  <div className="text-[11.5px] uppercase tracking-[0.2em] text-[#0F2C59] font-medium mt-0.5">
-                    Founder & Master Craftsman
+                  <div className="text-[11.5px] uppercase tracking-[0.2em] text-[#767676] font-medium mt-0.5">
+                    Founder &amp; Master Craftsman
                   </div>
                 </div>
               </div>
             </div>
 
-            <div className="md:col-span-7 space-y-5">
-              <div className="text-[11.5px] sm:text-[12.5px] font-semibold tracking-[0.25em] uppercase text-[#0F2C59]">
-                The Visionary Founder
-              </div>
-              <h2 className="text-2xl sm:text-4xl font-normal uppercase tracking-[0.14em] text-[#1C1C1C] leading-tight">
+            <div className="md:col-span-7 text-center flex flex-col items-center space-y-5">
+              <h2 className="text-2xl sm:text-4xl font-normal uppercase tracking-[0.14em] text-[#1C1C1C] leading-tight max-w-2xl">
                 Six Decades of Leadership in Indian Carpet Export
               </h2>
-              <p className="text-xs sm:text-sm text-[#1C1C1C] leading-relaxed">
-                Beginning his journey in carpet weaving from boyhood, Late Haji Jalil Ahmad Ansari acquired complete mastery over every nuance of the craft: raw wool grading, vegetal dyeing, loom drafting, warp tensioning, clipping, washing, and finishing.
+              <p className="text-xs sm:text-sm text-[#1C1C1C] leading-relaxed max-w-2xl">
+                Beginning his journey in carpet weaving from boyhood, Late Haji Jalil Ahmad Ansari acquired complete mastery over every nuance of the craft: raw wool grading, vegetal dyeing, loom drafting, warp tensioning, clipping, washing, and finishing. His leadership left an indelible mark on the Indian handmade carpet industry, serving as the Honorary Secretary of the All India Carpet Manufacturers Association for four consecutive terms, All India Carpet Trade Fair President for six terms, and a CEPC Committee of Administration Member for over 18 years.
               </p>
-              <p className="text-xs sm:text-sm text-[#1C1C1C] leading-relaxed">
-                His leadership left an indelible mark on the Indian handmade carpet industry. He served as the Honorary Secretary of the All India Carpet Manufacturers Association for four consecutive terms, President of the All India Carpet Trade Fair Committee for six consecutive terms, and an elected member of the Committee of Administration of the Carpet Export Promotion Council (CEPC) for more than 18 years.
-              </p>
-              <div className="pt-2 flex flex-wrap gap-2.5 sm:gap-3 text-xs text-[#1C1C1C]">
-                <span className="px-3 py-1.5 border border-zinc-300 tracking-wide font-normal">
-                  CEPC Administration Member (18+ Years)
-                </span>
-                <span className="px-3 py-1.5 border border-zinc-300 tracking-wide font-normal">
-                  All India Carpet Trade Fair President (6 Terms)
-                </span>
-              </div>
 
-              <div className="pt-2">
+              <div className="pt-4 sm:pt-5">
                 <motion.div
                   whileHover={{ scale: 1.02, y: -2 }}
                   whileTap={{ scale: 0.98 }}
@@ -203,9 +196,9 @@ export default function AboutPage() {
                 >
                   <Link
                     href="/founder"
-                    className="group relative inline-flex items-center space-x-2.5 px-6 sm:px-7 py-3 border border-[#1C1C1C] text-[#1C1C1C] hover:bg-[#1C1C1C] hover:text-white transition-all duration-300 text-xs font-semibold uppercase tracking-[0.2em] shadow-xs hover:shadow-md"
+                    className="group relative inline-flex items-center space-x-2 px-7 py-2.5 border border-[#1C1C1C] text-[#1C1C1C] hover:bg-[#1C1C1C] hover:text-white transition-all duration-300 text-xs font-semibold uppercase tracking-[0.2em] shadow-xs hover:shadow-md"
                   >
-                    <span>Read Full Biography & Archival Chronicle</span>
+                    <span>View More</span>
                     <ArrowRight className="w-3.5 h-3.5 transform group-hover:translate-x-1.5 transition-transform duration-300" />
                   </Link>
                 </motion.div>
@@ -281,26 +274,32 @@ export default function AboutPage() {
             </div>
           </div>
         </section>
+      </div>
 
-        {/* Guiding Pillars - Flowing Editorial Style */}
-        <section id="pillars" className="text-center max-w-4xl mx-auto space-y-6 sm:space-y-8 py-8 sm:py-14 scroll-mt-24">
-          <div className="space-y-2">
-            <div className="text-[11.5px] uppercase tracking-[0.25em] text-[#0F2C59] font-semibold">
-              Foundational Principles · Bhadohi, India
-            </div>
-            <h2 className="text-2xl sm:text-4xl font-normal uppercase tracking-[0.16em] text-[#1C1C1C]">
-              Our Guiding Pillars
-            </h2>
-          </div>
+      {/* Guiding Pillars - Full Width Sunlit Loom Photographic Banner */}
+      <section id="pillars" className="relative w-full overflow-hidden bg-[#3A2F22] text-white py-20 sm:py-28 scroll-mt-24">
+        <img
+          src="/hmc_assets/legacy-woven-ine-every-thread.jpg"
+          alt="Sunlight across vertical warp threads and hand-knotted wool carpet on the loom"
+          className="absolute inset-0 w-full h-full object-cover object-center"
+        />
+        <div className="absolute inset-0 bg-black/35" />
 
-          <div className="max-w-3xl mx-auto text-sm sm:text-base text-[#3C3C3C] leading-relaxed">
+        <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6 sm:space-y-8">
+          <h2 className="text-2xl sm:text-4xl font-normal uppercase tracking-[0.16em] text-white drop-shadow-[0_1px_4px_rgba(0,0,0,0.45)]">
+            Our Guiding Pillars
+          </h2>
+
+          <div className="max-w-3xl mx-auto text-sm sm:text-base text-white/95 font-normal leading-relaxed drop-shadow-[0_1px_3px_rgba(0,0,0,0.45)]">
             <p className="leading-relaxed sm:leading-loose">
               Our atelier&apos;s standards are defined by four fundamental principles: the uncompromising purity of high-altitude virgin wool, generational knot fidelity, artisan welfare through equitable trade, and bespoke precision for international trade partners. From manual raw fleece sorting to botanical immersion baths cured under the Indian sun, each step preserves the natural lanolin and luster of the fiber. We don&apos;t produce disposable furnishings; we build generational centerpieces created to endure in luxury residences, embassies, and private estates around the world.
             </p>
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* Global Export Call to Action */}
+      {/* Global Export Call to Action */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
         <section id="commissions" className="bg-[#1C1C1C] text-white p-8 sm:p-14 text-center space-y-6 scroll-mt-24">
           <div className="max-w-2xl mx-auto space-y-3">
             <div className="text-[11.5px] uppercase tracking-[0.25em] text-[#E8D39D] font-semibold">

@@ -161,6 +161,44 @@ export default function ContactPage() {
                   </div>
                 </div>
               </div>
+
+              {/* Stacked Direct Action Buttons */}
+              <div className="space-y-2.5 pt-2">
+                <a
+                  href={`tel:${COMPANY_PROFILE.phoneNumbers[0].replace(/\s+/g, "")}`}
+                  className="w-full py-3 px-4 bg-[#1C1C1C] hover:bg-white text-white hover:text-[#1C1C1C] border border-[#1C1C1C] text-xs font-semibold uppercase tracking-[0.14em] flex items-center justify-center space-x-2 transition-all duration-200"
+                >
+                  <Phone className="w-3.5 h-3.5 flex-shrink-0" />
+                  <span>Call Right Now</span>
+                </a>
+                <a
+                  href={`https://wa.me/${COMPANY_PROFILE.whatsappNumber}?text=${encodeURIComponent(
+                    "Namaste Tajmahal Products, I would like to inquire about your handmade carpets."
+                  )}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full py-3 px-4 bg-white hover:bg-[#1C1C1C] text-[#1C1C1C] hover:text-white border border-[#1C1C1C] text-xs font-semibold uppercase tracking-[0.14em] flex items-center justify-center space-x-2 transition-all duration-200"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    aria-hidden="true"
+                    className="w-3.5 h-3.5 flex-shrink-0"
+                  >
+                    <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5.016L2 22l5.156-1.344a9.923 9.923 0 0 0 4.875 1.281c5.516 0 9.969-4.453 9.969-9.969C22 6.453 17.547 2 12.031 2Zm5.844 14.078c-.25.703-1.453 1.344-2 1.422-.516.078-1.156.109-1.875-.125-.438-.141-.984-.328-1.703-.641-3-1.297-4.969-4.328-5.125-4.531-.141-.203-1.219-1.625-1.219-3.094s.766-2.203 1.047-2.5c.266-.297.594-.375.781-.375.203 0 .391 0 .563.016.188 0 .422-.078.656.5.25.594.844 2.063.922 2.219.078.156.125.344.016.547-.094.203-.141.328-.297.5-.141.172-.313.391-.438.516-.156.156-.313.328-.141.641.188.313.797 1.313 1.703 2.125 1.172 1.047 2.156 1.375 2.469 1.531.313.156.5.125.688-.078.188-.219.797-.938 1.016-1.25.203-.313.422-.266.703-.156.281.094 1.797.844 2.109 1s.516.234.594.359c.078.141.078.797-.172 1.5Z" />
+                  </svg>
+                  <span>Message on WhatsApp</span>
+                </a>
+                <a
+                  href={`mailto:${COMPANY_PROFILE.emails[0]}?subject=${encodeURIComponent(
+                    "Carpet Trade & Commission Inquiry"
+                  )}`}
+                  className="w-full py-3 px-4 bg-white hover:bg-[#1C1C1C] text-[#1C1C1C] hover:text-white border border-[#1C1C1C] text-xs font-semibold uppercase tracking-[0.14em] flex items-center justify-center space-x-2 transition-all duration-200"
+                >
+                  <Mail className="w-3.5 h-3.5 flex-shrink-0" />
+                  <span>Send Mail</span>
+                </a>
+              </div>
             </div>
 
             {/* Inset Divider Line in the Middle (Does NOT touch top or bottom) */}

@@ -14,9 +14,73 @@ import {
   RotateCcw,
   UploadCloud,
   Link as LinkIcon,
+  ChevronDown,
 } from "lucide-react";
 import { CarpetProduct, COLLECTIONS_DATA } from "@/lib/tajmahal_data";
 import { tajmahalDb } from "@/lib/tajmahal_db";
+
+const WEAVE_OPTIONS = [
+  "Hand-Knotted",
+  "Hand-Knotted, Fine Knot Count",
+  "Hand-Knotted, Highest Knot Density",
+  "Hand-Knotted, Low Knot Density",
+  "Hand-Tufted",
+  "Hand-Woven",
+];
+
+const MATERIAL_OPTIONS = [
+  "100% Hand-Spun Wool",
+  "100% Highland Wool",
+  "Wool / Wool-Blend",
+  "Wool with Silk Highlights",
+  "Premium Blended Wool & Natural Silk",
+  "100% Natural Silk",
+];
+
+const SIZE_OPTIONS = [
+  "Custom & Architectural Sizes (5x7 to 12x15 ft)",
+  "Bespoke / Standard (6x9, 8x10, 9x12 ft)",
+  "Available in 8x10, 9x12, 10x14 ft & Bespoke",
+  "Master Heirloom Sizes (9x12 to 14x20 ft & Custom)",
+  "Standard & Custom Contract Sizes",
+  "Bespoke Sizes upon Consultation",
+];
+
+const COLOR_PRESETS = [
+  "Red",
+  "Cream",
+  "Navy",
+  "Charcoal",
+  "Gold",
+  "Ivory",
+  "Beige",
+  "Grey",
+  "Blue",
+  "Rust",
+  "Burgundy",
+  "Sage Green",
+  "Olive",
+  "Teal",
+  "Black",
+  "Tan",
+  "Ochre",
+  "Multi-tone",
+];
+
+function parseColors(raw?: string): string[] {
+  if (!raw || !raw.trim()) return [];
+  return raw
+    .split(/\s*(?:,|&|\band\b)\s*/i)
+    .map((c) => c.trim())
+    .filter(Boolean);
+}
+
+function formatColors(list: string[]): string {
+  if (list.length === 0) return "";
+  if (list.length === 1) return list[0];
+  if (list.length === 2) return `${list[0]} & ${list[1]}`;
+  return `${list.slice(0, -1).join(", ")} & ${list[list.length - 1]}`;
+}
 
 export default function AdminProductsPage() {
   const [products, setProducts] = useState<CarpetProduct[]>([]);
@@ -32,6 +96,11 @@ export default function AdminProductsPage() {
   const [isMounted, setIsMounted] = useState(false);
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
   const [confirmReset, setConfirmReset] = useState(false);
+  const [colorDropdownOpen, setColorDropdownOpen] = useState(false);
+  const [customColorInput, setCustomColorInput] = useState("");
+  const [useCustomSize, setUseCustomSize] = useState(false);
+  const [formError, setFormError] = useState("");
+  const colorDropdownRef = useRef<HTMLDivElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -52,6 +121,17 @@ export default function AdminProductsPage() {
       document.body.style.overflow = "";
     };
   }, [isEditing]);
+
+  useEffect(() => {
+    if (!colorDropdownOpen) return;
+    const handleClickOutside = (e: MouseEvent) => {
+      if (colorDropdownRef.current && !colorDropdownRef.current.contains(e.target as Node)) {
+        setColorDropdownOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, [colorDropdownOpen]);
 
   const loadProducts = async () => {
     const list = await tajmahalDb.getProducts();
@@ -129,19 +209,23 @@ export default function AdminProductsPage() {
 
   const handleOpenAdd = () => {
     setUploadError("");
+    setFormError("");
+    setColorDropdownOpen(false);
+    setCustomColorInput("");
+    setUseCustomSize(false);
     setEditingProduct({
       id: "",
       title: "",
       collection_id: "kazzak",
       collection_name: "Kazzak",
       order_code: `TM-${Date.now().toString().slice(-4)}`,
-      color: "Ruby red & cream",
-      size: "Custom & Standard (5x7 to 12x15 ft)",
-      material: "100% Hand-Spun Wool",
-      weave: "Hand-Knotted",
+      color: "Red & Cream",
+      size: SIZE_OPTIONS[0],
+      material: MATERIAL_OPTIONS[0],
+      weave: WEAVE_OPTIONS[0],
       finish: "Hand-Washed, Natural Sheen",
       style: "Traditional",
-      description: "Handcrafted rug woven by master artisans in Bhadohi, India.",
+      description: "Handcrafted rug woven by skilled artisans in Bhadohi, India.",
       image_url: "/images/kazzak/kazzak_01.jpg",
       is_featured: false,
       stock_status: "Available to Order",
@@ -152,14 +236,49 @@ export default function AdminProductsPage() {
 
   const handleOpenEdit = (prod: CarpetProduct) => {
     setUploadError("");
+    setFormError("");
+    setColorDropdownOpen(false);
+    setCustomColorInput("");
+    setUseCustomSize(Boolean(prod.size && !SIZE_OPTIONS.includes(prod.size)));
     setEditingProduct({ ...prod });
     setImageInputMode("upload");
     setIsEditing(true);
   };
 
+  const selectedColors = parseColors(editingProduct?.color);
+
+  const toggleColor = (colorName: string) => {
+    if (!editingProduct) return;
+    const exists = selectedColors.some((c) => c.toLowerCase() === colorName.toLowerCase());
+    const updated = exists
+      ? selectedColors.filter((c) => c.toLowerCase() !== colorName.toLowerCase())
+      : [...selectedColors, colorName];
+    setEditingProduct({ ...editingProduct, color: formatColors(updated) });
+    setFormError("");
+  };
+
+  const handleAddCustomColor = () => {
+    const trimmed = customColorInput.trim();
+    if (!trimmed || !editingProduct) return;
+    const exists = selectedColors.some((c) => c.toLowerCase() === trimmed.toLowerCase());
+    if (!exists) {
+      setEditingProduct({
+        ...editingProduct,
+        color: formatColors([...selectedColors, trimmed]),
+      });
+    }
+    setCustomColorInput("");
+    setFormError("");
+  };
+
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!editingProduct || !editingProduct.title) return;
+    if (!editingProduct.color || !editingProduct.color.trim()) {
+      setFormError("Please choose at least one main color.");
+      return;
+    }
+    setFormError("");
 
     const collMeta = COLLECTIONS_DATA[editingProduct.collection_id || "kazzak"];
     const collName = collMeta ? collMeta.name : "Custom";
@@ -622,51 +741,151 @@ export default function AdminProductsPage() {
                         </select>
                       </div>
 
-                      <div>
+                      <div className="relative" ref={colorDropdownRef}>
                         <label className="block text-xs font-semibold text-black mb-1.5">
                           Main Colors *
                         </label>
-                        <input
-                          type="text"
-                          value={editingProduct.color || ""}
-                          onChange={(e) =>
-                            setEditingProduct({ ...editingProduct, color: e.target.value })
-                          }
-                          className="w-full px-3.5 py-2.5 bg-white border border-black/25 text-sm text-black focus:outline-none focus:border-black"
-                          placeholder="e.g. Red, Cream & Navy"
-                        />
+                        <button
+                          type="button"
+                          onClick={() => setColorDropdownOpen(!colorDropdownOpen)}
+                          className="w-full px-3.5 py-2.5 bg-white border border-black/25 hover:border-black text-sm text-black focus:outline-none focus:border-black flex items-center justify-between gap-2 text-left"
+                        >
+                          <span className="truncate">
+                            {editingProduct.color || "Choose colors..."}
+                          </span>
+                          <ChevronDown
+                            className={`w-4 h-4 flex-shrink-0 transition-transform duration-200 ${
+                              colorDropdownOpen ? "rotate-180" : ""
+                            }`}
+                          />
+                        </button>
+
+                        {colorDropdownOpen && (
+                          <div className="absolute left-0 right-0 top-full mt-1 z-30 bg-white border border-black p-3 shadow-lg space-y-3">
+                            {selectedColors.length > 0 && (
+                              <div className="flex flex-wrap gap-1.5 pb-2.5 border-b border-black/10">
+                                {selectedColors.map((col) => (
+                                  <button
+                                    key={col}
+                                    type="button"
+                                    onClick={() => toggleColor(col)}
+                                    className="px-2 py-1 bg-black text-white text-xs font-medium inline-flex items-center gap-1"
+                                  >
+                                    <span>{col}</span>
+                                    <X className="w-3 h-3" />
+                                  </button>
+                                ))}
+                              </div>
+                            )}
+
+                            <div className="grid grid-cols-2 sm:grid-cols-3 gap-1.5 max-h-44 overflow-y-auto no-scrollbar">
+                              {COLOR_PRESETS.map((preset) => {
+                                const checked = selectedColors.some(
+                                  (c) => c.toLowerCase() === preset.toLowerCase()
+                                );
+                                return (
+                                  <label
+                                    key={preset}
+                                    className="flex items-center space-x-2 px-2 py-1.5 text-xs text-black cursor-pointer hover:bg-[#F5F5F5] select-none"
+                                  >
+                                    <input
+                                      type="checkbox"
+                                      checked={checked}
+                                      onChange={() => toggleColor(preset)}
+                                      className="w-3.5 h-3.5 accent-black border-black"
+                                    />
+                                    <span className="truncate">{preset}</span>
+                                  </label>
+                                );
+                              })}
+                            </div>
+
+                            <div className="pt-2 border-t border-black/10 flex items-center gap-2">
+                              <input
+                                type="text"
+                                value={customColorInput}
+                                onChange={(e) => setCustomColorInput(e.target.value)}
+                                onKeyDown={(e) => {
+                                  if (e.key === "Enter") {
+                                    e.preventDefault();
+                                    handleAddCustomColor();
+                                  }
+                                }}
+                                placeholder="Add custom color..."
+                                className="flex-1 min-w-0 px-2.5 py-1.5 bg-white border border-black/25 text-xs text-black focus:outline-none focus:border-black"
+                              />
+                              <button
+                                type="button"
+                                onClick={handleAddCustomColor}
+                                className="px-3 py-1.5 bg-black text-white text-xs font-semibold flex-shrink-0"
+                              >
+                                Add
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => setColorDropdownOpen(false)}
+                                className="px-3 py-1.5 border border-black text-black text-xs font-semibold flex-shrink-0"
+                              >
+                                Done
+                              </button>
+                            </div>
+                          </div>
+                        )}
                       </div>
                     </div>
+
+                    {formError && (
+                      <div className="p-2.5 border-2 border-black bg-white text-black text-xs font-semibold">
+                        {formError}
+                      </div>
+                    )}
 
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                       <div>
                         <label className="block text-xs font-semibold text-black mb-1.5">
                           How It&apos;s Made
                         </label>
-                        <input
-                          type="text"
-                          value={editingProduct.weave || ""}
+                        <select
+                          value={editingProduct.weave || WEAVE_OPTIONS[0]}
                           onChange={(e) =>
                             setEditingProduct({ ...editingProduct, weave: e.target.value })
                           }
                           className="w-full px-3.5 py-2.5 bg-white border border-black/25 text-sm text-black focus:outline-none focus:border-black"
-                          placeholder="Hand-Knotted"
-                        />
+                        >
+                          {editingProduct.weave && !WEAVE_OPTIONS.includes(editingProduct.weave) && (
+                            <option value={editingProduct.weave}>{editingProduct.weave}</option>
+                          )}
+                          {WEAVE_OPTIONS.map((opt) => (
+                            <option key={opt} value={opt}>
+                              {opt}
+                            </option>
+                          ))}
+                        </select>
                       </div>
 
                       <div>
                         <label className="block text-xs font-semibold text-black mb-1.5">
                           Material
                         </label>
-                        <input
-                          type="text"
-                          value={editingProduct.material || ""}
+                        <select
+                          value={editingProduct.material || MATERIAL_OPTIONS[0]}
                           onChange={(e) =>
                             setEditingProduct({ ...editingProduct, material: e.target.value })
                           }
                           className="w-full px-3.5 py-2.5 bg-white border border-black/25 text-sm text-black focus:outline-none focus:border-black"
-                          placeholder="100% Pure Wool"
-                        />
+                        >
+                          {editingProduct.material &&
+                            !MATERIAL_OPTIONS.includes(editingProduct.material) && (
+                              <option value={editingProduct.material}>
+                                {editingProduct.material}
+                              </option>
+                            )}
+                          {MATERIAL_OPTIONS.map((opt) => (
+                            <option key={opt} value={opt}>
+                              {opt}
+                            </option>
+                          ))}
+                        </select>
                       </div>
 
                       <div>
@@ -691,15 +910,36 @@ export default function AdminProductsPage() {
                       <label className="block text-xs font-semibold text-black mb-1.5">
                         Available Sizes
                       </label>
-                      <input
-                        type="text"
-                        value={editingProduct.size || ""}
-                        onChange={(e) =>
-                          setEditingProduct({ ...editingProduct, size: e.target.value })
-                        }
+                      <select
+                        value={useCustomSize ? "__custom__" : editingProduct.size || SIZE_OPTIONS[0]}
+                        onChange={(e) => {
+                          if (e.target.value === "__custom__") {
+                            setUseCustomSize(true);
+                          } else {
+                            setUseCustomSize(false);
+                            setEditingProduct({ ...editingProduct, size: e.target.value });
+                          }
+                        }}
                         className="w-full px-3.5 py-2.5 bg-white border border-black/25 text-sm text-black focus:outline-none focus:border-black"
-                        placeholder="e.g. Custom & Standard (5x7 to 12x15 ft)"
-                      />
+                      >
+                        {SIZE_OPTIONS.map((opt) => (
+                          <option key={opt} value={opt}>
+                            {opt}
+                          </option>
+                        ))}
+                        <option value="__custom__">Custom Size...</option>
+                      </select>
+                      {useCustomSize && (
+                        <input
+                          type="text"
+                          value={editingProduct.size || ""}
+                          onChange={(e) =>
+                            setEditingProduct({ ...editingProduct, size: e.target.value })
+                          }
+                          className="w-full mt-2 px-3.5 py-2.5 bg-white border border-black/25 text-sm text-black focus:outline-none focus:border-black"
+                          placeholder="Enter custom sizes (e.g. 10x14 ft & Bespoke)"
+                        />
+                      )}
                     </div>
 
                     <div>
