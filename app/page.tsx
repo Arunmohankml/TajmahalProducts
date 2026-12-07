@@ -322,31 +322,25 @@ export default function HomePage() {
       <section className="py-14 sm:py-20 bg-[#F8F9FA] border-b border-[#EBEBEB]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-            {/* Left Column: Editorial Headline, Blended Heritage Copy & CTAs */}
-            <div className="lg:col-span-7 text-center lg:text-left">
+            {/* Left Column: Centered Editorial Headline, Copy & About Us CTA */}
+            <div className="lg:col-span-7 text-center flex flex-col items-center">
               <div className="space-y-4">
-                <h3 className="text-xl sm:text-2xl lg:text-[25px] font-normal uppercase tracking-[0.07em] sm:tracking-[0.09em] text-[#1C1C1C] leading-snug max-w-xl mx-auto lg:mx-0">
+                <h3 className="text-xl sm:text-2xl lg:text-[25px] font-normal uppercase tracking-[0.07em] sm:tracking-[0.09em] text-[#1C1C1C] leading-snug max-w-xl mx-auto">
                   <span className="block">Generational Artistry</span>
                   <span className="block">in Every Hand-Tied Knot</span>
                 </h3>
-                <p className="text-xs sm:text-sm text-[#1C1C1C] max-w-2xl mx-auto lg:mx-0 leading-relaxed font-normal">
+                <p className="text-xs sm:text-sm text-[#1C1C1C] max-w-2xl mx-auto leading-relaxed font-normal">
                   Established in 1967, our Government-recognised Star Export House and Label STEP fair-trade atelier weaves 100% hand-knotted and hand-tufted rugs, tying hundreds of thousands of individual knots by hand over months of exacting discipline to preserve India&apos;s most revered carpet-weaving heritage.
                 </p>
               </div>
 
-              {/* Action Buttons */}
-              <div className="mt-7 sm:mt-8 flex flex-wrap items-center justify-center lg:justify-start gap-4">
+              <div className="pt-6 sm:pt-7">
                 <Link
-                  href="/founder"
-                  className="btn-fill-dark-to-stroke px-7 sm:px-8 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] shadow-sm inline-block"
+                  href="/about"
+                  className="group inline-flex items-center space-x-2 px-7 py-2.5 border border-[#1C1C1C] text-[#1C1C1C] hover:bg-[#1C1C1C] hover:text-white transition-all duration-300 text-xs font-semibold uppercase tracking-[0.2em]"
                 >
-                  Discover Founder Lineage
-                </Link>
-                <Link
-                  href="/shop"
-                  className="btn-stroke-dark px-7 sm:px-8 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] inline-block"
-                >
-                  Browse Masterpieces
+                  <span>About Us</span>
+                  <ArrowRight className="w-3.5 h-3.5 transform group-hover:translate-x-1 transition-transform duration-300" />
                 </Link>
               </div>
             </div>
